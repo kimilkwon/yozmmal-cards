@@ -1,0 +1,6 @@
+tts_model/
+.frames_*/
+.tts_*/
+*.mp4
+*.zip
+node_modules/
