@@ -68,7 +68,7 @@ function slides(t) {
   const panel = (label, inner) => `<div class="panel"><div class="label">${label}</div><div class="small">「${t.word}」</div>${inner}</div>
     <div class="spark" style="right:70px;bottom:150px;transform:rotate(12deg)">✦</div>`;
   return [
-    page(t, 'cover', `<div class="q">이게 무슨 말이에요?</div><div class="word">${t.word}</div>
+    page(t, 'cover', `<div class="q">이게 무슨 말이에요?</div><div class="word" style="font-size:${[...t.word].length <= 3 ? 270 : [...t.word].length === 4 ? 215 : 170}px">${t.word}</div>
       <div class="hook"><span>${t.hook}</span></div>
       <div class="spark" style="right:90px;top:210px;transform:rotate(-10deg)">✦</div>
       <div class="stamp"><div class="k">우리가<br>써도 될까?</div><div class="v">${t.verdict}</div></div>`, 1),
