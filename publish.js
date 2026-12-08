@@ -14,6 +14,7 @@ const [dir, slug, flag] = process.argv.slice(2);
 const data = JSON.parse(fs.readFileSync(path.join(dir, 'cards.json'), 'utf8'));
 const topic = data.topics.find(t => t.slug === slug);
 if (!topic) throw new Error('주제를 찾을 수 없습니다: ' + slug);
+if (topic.posted) { console.log('이미 게시된 주제입니다:', topic.posted); process.exit(1); }
 const rel = path.relative(__dirname, path.resolve(dir)).split(path.sep).join('/');
 const urls = [1, 2, 3, 4, 5].map(i => `${RAW}/${rel}/cards/${slug}_${i}.jpg`);
 
@@ -40,4 +41,6 @@ for (let i = 0; i < 20; i++) {                      // 컨테이너 준비될 �
 }
 const post = call('POST', `${IG_ID}/media_publish`, { creation_id: carousel });
 const link = call('GET', post.id, { fields: 'permalink' }).permalink;
+topic.posted = link;
+fs.writeFileSync(path.join(dir, 'cards.json'), JSON.stringify(data, null, 2));
 console.log('게시 완료:', link);
