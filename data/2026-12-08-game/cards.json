@@ -6,7 +6,7 @@
     {
       "slug": "01_jwejweiya",
       "word": "줴줴이야",
-      "accent": "#C4F53A",
+      "accent": "#5CC8FF",
       "hook": "\"망했다\"를 웃으면서 하는 말",
       "verdict": "써도 OK",
       "verdict_level": "ok",
@@ -28,7 +28,7 @@
     {
       "slug": "02_eom",
       "word": "엄",
-      "accent": "#FF5FA2",
+      "accent": "#FF9A3D",
       "hook": "한 글자로 끝내는 \"할 말이 없네\"",
       "verdict": "조심해서",
       "verdict_level": "warn",
@@ -50,7 +50,7 @@
     {
       "slug": "03_tiwon",
       "word": "티~원",
-      "accent": "#A78BFF",
+      "accent": "#3FE0A5",
       "hook": "응원처럼 들리지만 아닐 수도",
       "verdict": "조심해서",
       "verdict_level": "warn",
