@@ -24,14 +24,14 @@ fs.mkdirSync(tmp, { recursive: true });
 let dur = {};
 const lines = [];
 if (useVoice) {
-  const V = d.voices, sp = d.voice_speed || 1.05;
+  const V = d.voices, sp = d.voice_speed || 1.0;
   lines.push({ id: 'intro', sid: V.narr, say: d.voice.intro, speed: sp });
   d.messages.forEach((m, i) => m.say && lines.push({ id: 'm' + i, sid: V[m.who], say: m.say, speed: sp }));
   explains.forEach((e, i) => e.say && lines.push({ id: 'e' + i, sid: V.narr, say: e.say, speed: sp }));
   lines.push({ id: 'end', sid: V.narr, say: d.voice.end, speed: sp });
   fs.writeFileSync(path.join(tmp, 'lines.json'), JSON.stringify(lines));
   dur = JSON.parse(execFileSync('python3', ['-I', path.join(__dirname, 'tts.py'), path.join(__dirname, 'tts_model'),
-    path.join(tmp, 'lines.json'), tmp], { stdio: ['ignore', 'pipe', 'ignore'] }).toString());
+    path.join(tmp, 'lines.json'), tmp], { stdio: ['ignore', 'pipe', 'inherit'] }).toString());
 }
 const D = (id, fallback) => (dur[id] !== undefined ? dur[id] : fallback);
 
