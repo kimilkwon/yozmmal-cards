@@ -9,3 +9,8 @@
 - toast_egg.jpg: "Toasted Russian sandwich tomatoes, meat", None, CC0, https://www.rawpixel.com/image/3294156/free-photo-image-sandwich-russia-apple
 - toast_plate.jpg: "Toasted sandwich with pickles", Jakub Kapusnak, CC0, https://www.rawpixel.com/image/448388/free-photo-image-sandwich-brunch-foodie
 - isaac_stock_graphic.jpg: 직접 그린 그림(실제 주가 차트 아님). 수치 출처: 서울경제, 서플
+- christmas_mug_tree.jpg: "Christmas Background", Kelly Ishmael, CC0, https://stocksnap.io/photo/christmas-background-WTUVPDZYPO
+- festive_mugs.jpg: "Cozy Mug", Travel Photographer, CC0, https://stocksnap.io/photo/cozy-mug-DSBPDFSB3H
+- long_queue.jpg: "Long queue", freestocks.org, CC0, https://www.flickr.com/photos/135396164@N05/27705649093
+- swiss_roll.jpg: "Black Sesame Swiss Roll from Janice Cake Shop - Roland in Vancouver 1949", roland, CC0, https://www.flickr.com/photos/35034347371@N01/129222667
+- pavlova_berries.jpg: "Pavlova", AnneCN, CC BY 2.0, https://www.flickr.com/photos/39551578@N00/5401455835
