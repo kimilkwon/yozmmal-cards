@@ -1,0 +1,35 @@
+{
+  "handle": "@yozmmal",
+  "tagline": "세대 사이, 대신 통역해 드려요",
+  "topic": "전화 거는 법",
+  "accent": "#FF9A3D",
+  "accent2": "#5CC8FF",
+  "intro": { "tag": "요즘 애들은 이거 알까?", "sub": "전화 거는 법 ☎️", "say": "요즘 애들은 이거 알까요? 그때와 지금, 전화 거는 법." },
+  "then": {
+    "label": "그때", "name": "공중전화", "photo": "data/photos/payphones_yellow.jpg",
+    "points": ["동전·전화카드 필수", "급할 땐 줄 서서 기다림"],
+    "say": "그때는 공중전화였어요. 동전이나 전화카드를 챙기고, 급할 땐 줄을 서서 기다렸죠."
+  },
+  "now": {
+    "label": "지금", "name": "스마트폰", "photo": "data/photos/smartphone_hand.jpg",
+    "points": ["언제 어디서나 통화", "얼굴 보며 영상통화까지"],
+    "say": "지금은 스마트폰이죠. 언제 어디서나 걸고, 얼굴을 보며 영상통화까지 합니다."
+  },
+  "fact": {
+    "title": "공중전화는 지금?",
+    "line1": "5만 9천 대 → 약 9천 대",
+    "line2": "2018년에서 2025년 사이<br>6분의 1 수준으로",
+    "src": "KT 자료 (전자신문 · 파이낸셜뉴스 보도)",
+    "photo": "data/photos/payphones_wall.jpg",
+    "say": "공중전화는 이천십팔 년 약 오만 구천 대에서, 이천이십오 년 약 구천 대로 줄었어요. 케이티 자료를 인용한, 전자신문과 파이낸셜뉴스 보도입니다."
+  },
+  "end": {
+    "question": "공중전화,<br>마지막으로 쓴 게<br>언제인가요?",
+    "say": "공중전화, 마지막으로 쓴 게 언제인가요? 댓글로 알려 주세요. 요즘말 통역소를 팔로우해 주세요."
+  },
+  "sources": [
+    "전자신문: https://www.etnews.com/20240911000333",
+    "파이낸셜뉴스: https://www.fnnews.com/news/202611280706563731",
+    "뉴시스: https://www.newsis.com/view/NISX20241115_0002961033"
+  ]
+}

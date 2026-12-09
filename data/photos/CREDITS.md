@@ -3,3 +3,6 @@
 - korean_table.jpg: "Free Korean cuisine set table", CC0, https://www.rawpixel.com/image/5921703/photo-image-public-domain-food-free
 - baseball_stadium.jpg: "Baseball Stadium", Rob Bye, CC0, https://stocksnap.io/photo/baseball-stadium-P5L5LP8PN4
 - coffee_cake.jpg: "Coffee, chocolate cake and an analog camera", freestocks.org, CC0, https://www.flickr.com/photos/135396164@N05/43636665661
+- payphones_yellow.jpg: "Telephones Payphones", Jay Mantri, CC0, https://stocksnap.io/photo/telephones-payphones-125C5C398B
+- payphones_wall.jpg: "Three Payphones Hung on a Wall", Image Catalog, CC0, https://www.flickr.com/photos/132795455@N08/17798083059
+- smartphone_hand.jpg: "Iphone Smartphone", Adrianna Calvo, CC0, https://stocksnap.io/photo/iphone-smartphone-ODN23L0AC9
