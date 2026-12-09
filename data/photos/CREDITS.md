@@ -8,3 +8,4 @@
 - smartphone_hand.jpg: "Iphone Smartphone", Adrianna Calvo, CC0, https://stocksnap.io/photo/iphone-smartphone-ODN23L0AC9
 - toast_egg.jpg: "Toasted Russian sandwich tomatoes, meat", None, CC0, https://www.rawpixel.com/image/3294156/free-photo-image-sandwich-russia-apple
 - toast_plate.jpg: "Toasted sandwich with pickles", Jakub Kapusnak, CC0, https://www.rawpixel.com/image/448388/free-photo-image-sandwich-brunch-foodie
+- isaac_stock_graphic.jpg: 직접 그린 그림(실제 주가 차트 아님). 수치 출처: 서울경제, 서플
