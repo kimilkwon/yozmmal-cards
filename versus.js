@@ -22,7 +22,7 @@ fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp, { recursive:
 const parts = [['intro', d.intro.say], ['then', d.then.say], ['now', d.now.say], ['fact', d.fact.say], ['end', d.end.say]];
 let dur = {};
 if (useVoice) {
-  fs.writeFileSync(path.join(tmp, 'lines.json'), JSON.stringify(parts.map(([id, say]) => ({ id, say, sid: d.voice_sid ?? 3, speed: 1.0 }))));
+  fs.writeFileSync(path.join(tmp, 'lines.json'), JSON.stringify(parts.map(([id, say]) => ({ id, say, sid: d.voice_sid ?? 3, speed: 1.0, tempo: d.voice_tempo || 1.3 }))));
   dur = JSON.parse(execFileSync('python3', ['-I', path.join(__dirname, 'tts.py'), path.join(__dirname, 'tts_model'),
     path.join(tmp, 'lines.json'), tmp], { stdio: ['ignore', 'pipe', 'inherit'] }).toString());
 }

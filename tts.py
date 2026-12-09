@@ -2,7 +2,7 @@
 """대사 목록(JSON) -> 대사별 WAV. Supertonic 3 (한국어, 목소리 10개: sid 0~9) 사용.
 준비: bash setup_tts.sh   (모델 내려받기 + sherpa-onnx 설치)
 사용법: python3 -I tts.py <모델폴더> <lines.json> <출력폴더>   (표준출력: {id: 길이(초)})
-lines.json 항목: {"id": "m0", "say": "읽을 문장", "sid": 9, "speed": 1.0}
+lines.json 항목: {"id": "m0", "say": "읽을 문장", "sid": 9, "speed": 1.0, "tempo": 1.0}
 """
 import json, re, subprocess, sys, wave
 import numpy as np
@@ -58,6 +58,10 @@ for line in json.load(open(lines_path, encoding="utf-8")):
         x, voiced = trim(x)
     elif rate < 0.15:                                    # 급하게 읽힌 문장: 보통 말 속도로
         x = stretch(x, min(1.4, 0.17 / rate), out)
+        x, voiced = trim(x)
+    tempo = float(line.get("tempo", 1.0))                # 마지막에 전체 빠르기 조절(음높이 유지). 1.3 = 1.3배 빠르게
+    if abs(tempo - 1.0) > 0.01:
+        x = stretch(x, 1.0 / tempo, out)
         x, voiced = trim(x)
     save(f"{out}/{line['id']}.wav", x)
     dur[line["id"]] = len(x) / SR
