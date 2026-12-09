@@ -1,0 +1,62 @@
+{
+  "channel": "요즘말 통역소",
+  "handle": "@yozmmal",
+  "tagline": "요즘 화제, 대신 통역해 드려요",
+  "word": "이삭토스트 이순채",
+  "intro_word": "이삭토스트<br>이순채",
+  "labels": { "intro_tag": "요즘 왜 난리?", "intro_sub": "무슨 일이길래 👇", "end_q": "한 줄 정리" },
+  "accent": "#FF5FA2",
+  "room": "마케팅팀 단톡방",
+  "members": 8,
+  "me": "none",
+  "verdict": "성실함이 통했다",
+  "verdict_icon": "👏",
+  "people": {
+    "boss": { "name": "정부장", "face": "👨‍💼", "bg": "#FFE08A" },
+    "jr": { "name": "다은 사원", "face": "🙋‍♀️", "bg": "#BDE8FF" }
+  },
+  "messages": [
+    { "who": "boss", "text": "요즘 다들 이삭토스트 얘기만 하네요?", "say": "요즘 다들 이삭토스트 얘기만 하네요?" },
+    { "who": "jr", "text": "이순채 님 영상 때문이에요!", "big": true, "say": "이순채 님 영상 때문이에요." },
+    { "who": "boss", "text": "이순채? 새로 나온 메뉴예요?", "say": "이순채? 새로 나온 메뉴예요?" },
+    { "who": "jr", "text": "혼자서 주문을 척척 해내는 알바생이에요", "say": "혼자서 주문을 척척 해내는 알바생이에요." },
+    { "who": "boss", "text": "본사에서는 뭐라고 했대요?", "say": "본사에서는 뭐라고 했대요?" },
+    { "who": "jr", "text": "덕분에 전국 매장에 주문이 몰렸대요", "say": "덕분에 전국 매장에 주문이 몰렸대요." },
+    { "who": "boss", "text": "오늘 점심은 토스트로 합시다 🥪", "say": "오늘 점심은 토스트로 합시다." }
+  ],
+  "explains": [
+    {
+      "after": 2,
+      "title": "무슨 일이냐면",
+      "line1": "근무 영상 2,500만 뷰",
+      "line2": "4년 차 알바생이 혼자 조리·포장하는<br>1인칭 영상 두 편",
+      "src": "뉴스1 · 시사저널",
+      "say": "이삭토스트에서 사 년째 일하는 알바생이, 혼자 조리하고 포장하는 영상을 올렸는데요. 두 편의 조회수가 이천오백만 회를 넘었습니다. 뉴스원과 시사저널 보도입니다.",
+      "photos": [
+        { "file": "data/photos/toast_egg.jpg", "cap": "토스트 (자료 사진)" },
+        { "file": "data/photos/toast_plate.jpg", "cap": "토스트 (자료 사진)" }
+      ]
+    },
+    {
+      "after": 4,
+      "title": "본사의 반응",
+      "line1": "상금 500만 원 '일당백상'",
+      "line2": "일하는 매장에도<br>100만 원 상당 선물",
+      "src": "헤럴드경제 · 한국경제",
+      "say": "본사는 매장을 직접 찾아가, 일당백상과 상금 오백만 원을 전했어요. 헤럴드경제와 한국경제 보도입니다."
+    }
+  ],
+  "voices": { "narr": 3, "boss": 9, "jr": 1 },
+  "voice": {
+    "intro": "요즘 왜 난리일까요? 이삭토스트 알바생, 이순채 님 이야기입니다.",
+    "end": "묵묵히 일하는 모습이, 가장 큰 화제가 됐습니다. 요즘말 통역소를 팔로우해 주세요."
+  },
+  "sources": [
+    "뉴스1: https://www.news1.kr/society/general-society/6380585",
+    "시사저널: https://www.sisajournal.com/news/articleView.html?idxno=396865",
+    "헤럴드경제: https://biz.heraldcorp.com/article/10960115",
+    "한국경제: https://www.hankyung.com/article/2026120867797",
+    "서울신문: https://seoul.co.kr/news/economy/distribution/2026/12/07/20261207500112"
+  ],
+  "caption": "\"이순채\"가 새로 나온 메뉴인 줄 안 부장님 🥪\n\n끝까지 보면 무슨 일인지 나와요 👀\n공감되면 저장 필수 🔖\n\n#요즘말통역소 #이삭토스트 #이순채 #요즘왜난리 #화제 #알바생 #일당백상"
+}

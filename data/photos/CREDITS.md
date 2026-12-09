@@ -6,3 +6,5 @@
 - payphones_yellow.jpg: "Telephones Payphones", Jay Mantri, CC0, https://stocksnap.io/photo/telephones-payphones-125C5C398B
 - payphones_wall.jpg: "Three Payphones Hung on a Wall", Image Catalog, CC0, https://www.flickr.com/photos/132795455@N08/17798083059
 - smartphone_hand.jpg: "Iphone Smartphone", Adrianna Calvo, CC0, https://stocksnap.io/photo/iphone-smartphone-ODN23L0AC9
+- toast_egg.jpg: "Toasted Russian sandwich tomatoes, meat", None, CC0, https://www.rawpixel.com/image/3294156/free-photo-image-sandwich-russia-apple
+- toast_plate.jpg: "Toasted sandwich with pickles", Jakub Kapusnak, CC0, https://www.rawpixel.com/image/448388/free-photo-image-sandwich-brunch-foodie
