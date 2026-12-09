@@ -12,6 +12,13 @@ const font = fs.readFileSync(path.join(__dirname, 'fonts/PretendardVariable.woff
 const FPS = 30;
 const SAFE_BOTTOM = 1500; // 이 아래는 인스타 화면의 문구·버튼에 가려짐
 const base = path.basename(src, '.json');
+// --youtube: 끝 멘트를 "구독"으로 바꾸고 data/youtube/ 에 따로 저장 (유튜브 쇼츠용)
+const YT = process.argv.includes('--youtube');
+const outBase = YT ? path.join(__dirname, 'data', 'youtube', base) : src.replace(/\.json$/, '');
+if (YT) {
+  fs.mkdirSync(path.dirname(outBase), { recursive: true });
+  if (d.voice) d.voice.end = d.voice.end.replace('팔로우해 주세요', '구독해 주세요');
+}
 const tmp = path.join(path.dirname(src), '.tts_' + base);
 const explains = d.explains || (d.explain ? [d.explain] : []);
 const useVoice = !!d.voice && !!d.voices && !process.argv.includes('--silent') && fs.existsSync(path.join(__dirname, 'tts_model', 'voice.bin'));
@@ -136,7 +143,7 @@ ${explains.map(e => `<div class="layer dim" style="animation:fadein .3s ${e.at}s
 <div class="layer end" style="animation:fadein .35s ${d.end_at}s both">
   <div class="q pop" style="animation-delay:${d.end_at + 0.2}s">우리가 써도 될까?</div>
   <div class="v pop" style="animation-delay:${d.end_at + 0.7}s"><div class="i">${d.verdict_icon}</div><div class="x">${d.verdict}</div></div>
-  <div class="h pop" style="animation-delay:${d.end_at + 1.3}s">${d.handle} 팔로우</div>
+  <div class="h pop" style="animation-delay:${d.end_at + 1.3}s">${YT ? '요즘말 통역소 구독' : d.handle + ' 팔로우'}</div>
   <div class="f pop" style="animation-delay:${d.end_at + 1.6}s">${d.tagline || '요즘말, 대신 통역해 드려요'}</div></div>
 </body></html>`;
 
@@ -168,7 +175,7 @@ ${explains.map(e => `<div class="layer dim" style="animation:fadein .3s ${e.at}s
     await p.screenshot({ path: path.join(frames, String(i).padStart(5, '0') + '.jpg'), type: 'jpeg', quality: 92 });
   }
   await b.close();
-  const out = src.replace(/\.json$/, '.mp4');
+  const out = outBase + '.mp4';
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(frames, '%05d.jpg'), '-i', audio,
     '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-c:a', 'aac', '-shortest', '-movflags', '+faststart', out]);
   // 확인용 장면 모음
@@ -177,7 +184,7 @@ ${explains.map(e => `<div class="layer dim" style="animation:fadein .3s ${e.at}s
   const picks = times.map(s => path.join(frames, String(Math.min(n - 1, Math.round(s * FPS))).padStart(5, '0') + '.jpg'));
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...picks.flatMap(f => ['-i', f]),
     '-filter_complex', picks.map((_, i) => `[${i}]scale=360:640[s${i}]`).join(';') + ';' + picks.map((_, i) => `[s${i}]`).join('') + `hstack=inputs=${picks.length}`,
-    src.replace(/\.json$/, '_scenes.jpg')]);
+    outBase + '_scenes.jpg']);
   fs.rmSync(frames, { recursive: true, force: true });
   fs.rmSync(tmp, { recursive: true, force: true });
   console.log('done', out, d.duration.toFixed(1) + 's', useVoice ? '(음성)' : '(무음)');
