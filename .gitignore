@@ -5,3 +5,4 @@ tts_model/
 *.zip
 node_modules/
 *_scenes.jpg
+data/youtube/
