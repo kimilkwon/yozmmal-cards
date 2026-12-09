@@ -14,3 +14,7 @@
 - long_queue.jpg: "Long queue", freestocks.org, CC0, https://www.flickr.com/photos/135396164@N05/27705649093
 - swiss_roll.jpg: "Black Sesame Swiss Roll from Janice Cake Shop - Roland in Vancouver 1949", roland, CC0, https://www.flickr.com/photos/35034347371@N01/129222667
 - pavlova_berries.jpg: "Pavlova", AnneCN, CC BY 2.0, https://www.flickr.com/photos/39551578@N00/5401455835
+- coffee_break_desk.jpg: "Developer's essentials.", mkniebes, CC0, https://www.flickr.com/photos/76696276@N00/47197293862
+- phone_messaging.jpg: "Messaging on smartphone", StockyPics, CC0, https://www.flickr.com/photos/135371437@N04/22389367255
+- texting_outdoor.jpg: "Woman with smartphone, Moscow", Artem Beliaikin, CC0, https://www.flickr.com/photos/157635012@N07/40851099253
+- gift_ribbon.jpg: "Christmas Holiday", Negative Space, CC0, https://stocksnap.io/photo/christmas-holiday-N48V8SK5K3

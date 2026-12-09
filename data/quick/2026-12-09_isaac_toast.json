@@ -1,0 +1,51 @@
+{
+  "handle": "@yozmmal",
+  "tag": "요즘 왜 난리?",
+  "topic": "이삭토스트 이순채",
+  "accent": "#FF5FA2",
+  "hook": {
+    "title": "이삭토스트<br>이순채",
+    "say": "이삭토스트 알바생 영상이, 왜 난리일까요?"
+  },
+  "scenes": [
+    {
+      "photo": "data/photos/toast_egg.jpg",
+      "cap": "토스트 (자료 사진)",
+      "head": "근무 영상 2,500만 뷰",
+      "sub": "4년 차 알바생이 혼자 조리·포장",
+      "src": "뉴스1 · 시사저널",
+      "say": "사 년 차 알바생이 혼자 일하는 영상이, 이천오백만 뷰를 넘었어요."
+    },
+    {
+      "photo": "data/photos/gift_ribbon.jpg",
+      "cap": "선물 (자료 사진)",
+      "head": "본사가 상금 500만 원",
+      "sub": "매장을 찾아가 '일당백상' 전달",
+      "src": "헤럴드경제 · 한국경제",
+      "say": "본사는 매장을 찾아가, 일당백상과 상금 오백만 원을 전했습니다."
+    },
+    {
+      "photo": "data/photos/isaac_stock_graphic.jpg",
+      "cap": "이해를 돕는 그림 (실제 차트 아님)",
+      "head": "이삭엔지니어링 상한가",
+      "sub": "토스트와 관련 없는 회사 · 하루 29.87%↑",
+      "src": "서울경제 · 서플",
+      "say": "이름만 비슷한 이삭엔지니어링은, 관련도 없는데 상한가를 쳤어요."
+    }
+  ],
+  "end": {
+    "label": "한 줄 정리",
+    "verdict": "성실함이 통했다",
+    "icon": "🥪",
+    "say": "성실함이 통했다. 뉴스원과 서울경제 보도였습니다. 요즘말 통역소를 팔로우해 주세요."
+  },
+  "sources": [
+    "뉴스1: https://www.news1.kr/society/general-society/6380585",
+    "시사저널: https://www.sisajournal.com/news/articleView.html?idxno=396865",
+    "헤럴드경제: https://biz.heraldcorp.com/article/10960115",
+    "한국경제: https://www.hankyung.com/article/2026120867797",
+    "서울경제: https://m.sedaily.com/article/20124675",
+    "서플: https://supple.kr/news/cmxfng8qeq9x6dgw0s555iu23"
+  ],
+  "caption": "이삭토스트 알바생 영상이 왜 난리일까요? 🥪\n\n끝까지 보면 무슨 일인지 나와요 👀\n공감되면 저장 필수 🔖\n\n출처: 뉴스1, 시사저널, 헤럴드경제, 한국경제, 서울경제, 서플\n사진: 자료 사진 · 주가 그림은 이해를 돕는 그림(실제 차트 아님)\n※ 투자 권유가 아닙니다.\n\n#요즘말통역소 #이삭토스트 #이순채 #요즘왜난리 #화제 #알바생 #일당백상"
+}
