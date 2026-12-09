@@ -72,6 +72,7 @@ if (useVoice) {
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-t', d.duration.toFixed(2), audio]);
 }
 
+const L = d.labels || {}; // 다른 코너용 고정 문구 바꾸기 (선택)
 const introWord = d.intro_word || d.word;
 const introLen = Math.max(...introWord.split('<br>').map(s => [...s].length));
 const introSize = introWord.includes('<br>') ? 190 : introLen <= 3 ? 300 : introLen === 4 ? 230 : 180;
@@ -134,14 +135,14 @@ const msg = (m) => {
     <div><div class="nm">${p.name}</div><div class="b${m.big ? ' big shk' : ''}"${m.big ? ` style="animation-delay:${m.at + 0.5}s"` : ''}>${m.text}</div></div></div>`;
 };
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>
-<div class="layer intro"><div class="tag">오늘의 요즘말 · 실전편</div><div class="w">${introWord}</div><div class="s">이럴 때 씁니다 👇</div></div>
+<div class="layer intro"><div class="tag">${L.intro_tag || '오늘의 요즘말 · 실전편'}</div><div class="w">${introWord}</div><div class="s">${L.intro_sub || '이럴 때 씁니다 👇'}</div></div>
 <div class="layer"><div class="head"><span>${d.room}<small>${d.members}</small></span><span class="ch">${d.channel}</span></div></div>
 <div class="view"><div class="msgs">${d.messages.map(msg).join('')}</div></div>
 ${explains.map(e => `<div class="layer dim" style="animation:fadein .3s ${e.at}s both, fadeout .3s ${e.until}s forwards"></div>
 <div class="ex" style="animation:popR .5s ${e.at}s cubic-bezier(.2,.9,.3,1.2) both, out .3s ${e.until}s forwards">
-  <div class="lab">통역해 드립니다</div><div class="t">${e.title}</div><div class="l1">${e.line1}</div>${e.line2 ? `<div class="l2">${e.line2}</div>` : ''}</div>`).join('')}
+  <div class="lab">통역해 드립니다</div><div class="t"${[...e.title].length > 5 ? ' style="font-size:104px;letter-spacing:-3px"' : ''}>${e.title}</div><div class="l1">${e.line1}</div>${e.line2 ? `<div class="l2">${e.line2}</div>` : ''}</div>`).join('')}
 <div class="layer end" style="animation:fadein .35s ${d.end_at}s both">
-  <div class="q pop" style="animation-delay:${d.end_at + 0.2}s">우리가 써도 될까?</div>
+  <div class="q pop" style="animation-delay:${d.end_at + 0.2}s">${L.end_q || '우리가 써도 될까?'}</div>
   <div class="v pop" style="animation-delay:${d.end_at + 0.7}s"><div class="i">${d.verdict_icon}</div><div class="x">${d.verdict}</div></div>
   <div class="h pop" style="animation-delay:${d.end_at + 1.3}s">${YT ? '요즘말 통역소 구독' : d.handle + ' 팔로우'}</div>
   <div class="f pop" style="animation-delay:${d.end_at + 1.6}s">${d.tagline || '요즘말, 대신 통역해 드려요'}</div></div>
