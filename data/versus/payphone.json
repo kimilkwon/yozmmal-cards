@@ -4,15 +4,30 @@
   "topic": "전화 거는 법",
   "accent": "#FF9A3D",
   "accent2": "#5CC8FF",
-  "intro": { "tag": "요즘 애들은 이거 알까?", "sub": "전화 거는 법 ☎️", "say": "요즘 애들은 이거 알까요? 그때와 지금, 전화 거는 법." },
+  "intro": {
+    "tag": "그때 vs 지금",
+    "title": "요즘 애들<br>공중전화를<br>알까?",
+    "sub": "전화 거는 법 ☎️",
+    "say": "요즘 애들, 공중전화를 알까요? 그때와 지금, 전화 거는 법."
+  },
   "then": {
-    "label": "그때", "name": "공중전화", "photo": "data/photos/payphones_yellow.jpg",
-    "points": ["동전·전화카드 필수", "급할 땐 줄 서서 기다림"],
+    "label": "그때",
+    "name": "공중전화",
+    "photo": "data/photos/payphones_yellow.jpg",
+    "points": [
+      "동전·전화카드 필수",
+      "급할 땐 줄 서서 기다림"
+    ],
     "say": "그때는 공중전화였어요. 동전이나 전화카드를 챙기고, 급할 땐 줄을 서서 기다렸죠."
   },
   "now": {
-    "label": "지금", "name": "스마트폰", "photo": "data/photos/smartphone_hand.jpg",
-    "points": ["언제 어디서나 통화", "얼굴 보며 영상통화까지"],
+    "label": "지금",
+    "name": "스마트폰",
+    "photo": "data/photos/smartphone_hand.jpg",
+    "points": [
+      "언제 어디서나 통화",
+      "얼굴 보며 영상통화까지"
+    ],
     "say": "지금은 스마트폰이죠. 언제 어디서나 걸고, 얼굴을 보며 영상통화까지 합니다."
   },
   "fact": {

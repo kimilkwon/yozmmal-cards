@@ -45,7 +45,7 @@
 
 ## 그때 vs 지금 만들기 (운영자가 이 코너 후보를 골랐을 때)
 1. 대본: `data/versus/YYYY-MM-DD_영문표기.json`. 본보기는 `data/versus/payphone.json`.
-   - `topic`(비교 주제), `intro`(tag "요즘 애들은 이거 알까?", sub, say), `then`·`now`(label, name, photo, points 2개, say), `fact`("알고 계셨나요?" 스티커: title, line1, line2, src, photo, say), `end`(question, say), `sources`.
+   - `topic`(비교 주제), `intro`(tag "그때 vs 지금", title "요즘 애들<br>○○을<br>알까?"처럼 주제를 넣은 질문, sub, say), `then`·`now`(label, name, photo, points 2개, say), `fact`("알고 계셨나요?" 스티커: title, line1, line2, src, photo, say), `end`(question, say), `sources`.
    - 근거 규칙은 같습니다: `fact.src`가 화면에 "출처: …"로 뜨고, `fact.say`에서 출처 이름을 말하고, `sources`와 설명란에 적습니다. `fact.src`가 없으면 영상이 만들어지지 않습니다. 집계 기준이 다른 수치를 한 줄로 비교하지 않습니다.
    - 사진은 그때 1장, 지금 1장, 스티커 1장(선택)으로 `photos.py`에서 고릅니다. 맞는 사진이 없으면 주제를 바꾸고 그 사실을 알립니다.
    - `accent`(그때 칸), `accent2`(지금 칸)는 서로 다른 색. `end.say`는 "요즘말 통역소를 팔로우해 주세요."로 끝냅니다.

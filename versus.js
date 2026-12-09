@@ -69,7 +69,7 @@ body{width:1080px;height:1920px;font-family:P,'Noto Color Emoji',sans-serif;colo
 .intro,.end{background-color:var(--a);background-image:inherit;background-size:54px 54px;align-items:center;justify-content:center;text-align:center}
 .intro{z-index:7;animation:fadeout .35s ${T.introEnd}s both}
 .tag{background:#fff;border:7px solid var(--ink);border-radius:30px;padding:18px 40px;font-size:60px;font-weight:900;box-shadow:9px 9px 0 var(--ink);transform:rotate(-3deg)}
-.w{margin-top:70px;font-size:170px;line-height:1.15;font-weight:900;letter-spacing:-6px;color:#fff;-webkit-text-stroke:12px var(--ink);paint-order:stroke fill;text-shadow:14px 14px 0 var(--ink)}
+.w{margin-top:70px;font-size:${Math.max(...d.intro.title.split('<br>').map(x => [...x].length)) > 5 ? 140 : 170}px;line-height:1.15;font-weight:900;letter-spacing:-6px;color:#fff;-webkit-text-stroke:12px var(--ink);paint-order:stroke fill;text-shadow:14px 14px 0 var(--ink)}
 .w small{display:block;font-size:110px;letter-spacing:0;color:var(--ink);-webkit-text-stroke:0;text-shadow:none}
 .s{margin-top:70px;background:var(--ink);color:#fff;font-size:68px;font-weight:900;padding:14px 44px;border-radius:20px}
 .top{position:absolute;left:0;right:0;top:120px;text-align:center;z-index:1}
@@ -104,7 +104,7 @@ body{width:1080px;height:1920px;font-family:P,'Noto Color Emoji',sans-serif;colo
 `;
 const f = d.fact;
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>
-<div class="layer intro"><div class="tag">${d.intro.tag}</div><div class="w">그때 <small>vs</small> 지금</div><div class="s">${d.intro.sub}</div></div>
+<div class="layer intro"><div class="tag">${d.intro.tag}</div><div class="w">${d.intro.title}</div><div class="s">${d.intro.sub}</div></div>
 <div class="top"><span>${d.intro.tag} · ${d.topic}</span></div>
 ${panel('then', d.then, T.then, D('then'))}
 <div class="vs pop" style="animation-delay:${T.now - 0.2}s">VS</div>
