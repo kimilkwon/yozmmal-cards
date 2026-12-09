@@ -77,6 +77,8 @@ const introWord = d.intro_word || d.word;
 const introLen = Math.max(...introWord.split('<br>').map(s => [...s].length));
 const introSize = introWord.includes('<br>') ? 190 : introLen <= 3 ? 300 : introLen === 4 ? 230 : 180;
 
+// 통역 스티커와 함께 뜨는 사진(최대 3장) 위치: 위 왼쪽, 위 오른쪽, 아래 가운데
+const PH_POS = ['left:50px;top:170px;transform:rotate(-4deg)', 'right:50px;top:200px;transform:rotate(4deg)', 'left:300px;top:1330px;transform:rotate(-2deg)'];
 const css = `
 @font-face{font-family:P;src:url(data:font/woff2;base64,${font}) format('woff2');font-weight:100 900}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -118,6 +120,11 @@ body{width:1080px;height:1920px;font-family:P,'Noto Color Emoji',sans-serif;colo
 .ex .t{font-size:150px;font-weight:900;letter-spacing:-5px;line-height:1.1}
 .ex .l1{margin-top:24px;display:inline-block;background:var(--a);border:6px solid var(--ink);border-radius:20px;padding:8px 30px;font-size:62px;font-weight:900;line-height:1.3}
 .ex .l2{margin-top:30px;font-size:50px;font-weight:700;line-height:1.4}
+.ex .src{margin-top:22px;font-size:34px;font-weight:700;color:#666}
+.ph{position:absolute;z-index:5}
+.ph .in{background:#fff;border:6px solid var(--ink);border-radius:14px;box-shadow:10px 10px 0 var(--ink);padding:16px 16px 10px;text-align:center}
+.ph img{display:block;width:420px;height:280px;object-fit:cover;border:4px solid var(--ink);border-radius:6px}
+.ph .c{font-size:34px;font-weight:800;margin-top:8px;width:420px;line-height:1.25}
 .end{background-color:var(--a);background-image:inherit;background-size:54px 54px;align-items:center;justify-content:center;z-index:6;opacity:0;text-align:center}
 .end .q{font-size:64px;font-weight:900;background:#fff;border:7px solid var(--ink);border-radius:30px;padding:18px 44px;box-shadow:9px 9px 0 var(--ink)}
 .end .v{margin-top:70px;width:600px;height:600px;border-radius:50%;background:#fff;border:10px solid var(--ink);box-shadow:16px 16px 0 var(--ink);
@@ -140,7 +147,9 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><style>${css}</st
 <div class="view"><div class="msgs">${d.messages.map(msg).join('')}</div></div>
 ${explains.map(e => `<div class="layer dim" style="animation:fadein .3s ${e.at}s both, fadeout .3s ${e.until}s forwards"></div>
 <div class="ex" style="animation:popR .5s ${e.at}s cubic-bezier(.2,.9,.3,1.2) both, out .3s ${e.until}s forwards">
-  <div class="lab">통역해 드립니다</div><div class="t"${[...e.title].length > 5 ? ' style="font-size:104px;letter-spacing:-3px"' : ''}>${e.title}</div><div class="l1">${e.line1}</div>${e.line2 ? `<div class="l2">${e.line2}</div>` : ''}</div>`).join('')}
+  <div class="lab">통역해 드립니다</div><div class="t"${[...e.title].length > 5 ? ' style="font-size:104px;letter-spacing:-3px"' : ''}>${e.title}</div><div class="l1">${e.line1}</div>${e.line2 ? `<div class="l2">${e.line2}</div>` : ''}${e.src ? `<div class="src">출처: ${e.src}</div>` : ''}</div>
+${(e.photos || []).slice(0, 3).map((ph, i) => `<div class="ph" style="${PH_POS[i]}"><div class="in" style="animation:pop .45s ${e.at + 0.9 + i * 0.8}s both, out .3s ${e.until}s forwards">
+  <img src="data:image/jpeg;base64,${fs.readFileSync(path.join(__dirname, ph.file)).toString('base64')}"><div class="c">${ph.cap || ''}</div></div></div>`).join('')}`).join('')}
 <div class="layer end" style="animation:fadein .35s ${d.end_at}s both">
   <div class="q pop" style="animation-delay:${d.end_at + 0.2}s">${L.end_q || '우리가 써도 될까?'}</div>
   <div class="v pop" style="animation-delay:${d.end_at + 0.7}s"><div class="i">${d.verdict_icon}</div><div class="x">${d.verdict}</div></div>
