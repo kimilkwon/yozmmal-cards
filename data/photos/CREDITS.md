@@ -18,3 +18,17 @@
 - phone_messaging.jpg: "Messaging on smartphone", StockyPics, CC0, https://www.flickr.com/photos/135371437@N04/22389367255
 - texting_outdoor.jpg: "Woman with smartphone, Moscow", Artem Beliaikin, CC0, https://www.flickr.com/photos/157635012@N07/40851099253
 - gift_ribbon.jpg: "Christmas Holiday", Negative Space, CC0, https://stocksnap.io/photo/christmas-holiday-N48V8SK5K3
+- coffee_cheers.jpg: "Coffee Hot", Nathan Dumlao, CC0, https://stocksnap.io/photo/coffee-hot-V3RV70YNWK
+- beer_glass_hand.jpg: "Woman hand with glass of beer", Artem Beliaikin, CC0, https://www.flickr.com/photos/157635012@N07/48943369497
+- pub_beer_table.jpg: "Food and beer at the pub", Artem Beliaikin, CC0, https://www.flickr.com/photos/157635012@N07/48943179471
+- steamed_buns_bowl.jpg: "steamed buns", flprograms, 퍼블릭 도메인, https://www.flickr.com/photos/130156419@N03/15872356358
+- steamed_buns_plate.jpg: "Rabbit pau or steamed buns", GeorgeTan#3 - OFF permanently, 퍼블릭 도메인, https://www.flickr.com/photos/190270151@N02/51375339114
+- empty_shelves.jpg: "Empty-Shelves-Rationing-P1630298", citytransportinfo, CC0, https://www.flickr.com/photos/47739225@N08/49811310121
+- osaka_canal_night.jpg: "None", None, CC0, https://www.rawpixel.com/image/5944780/free-public-domain-cc0-photo
+- vest_pattern_fabric.jpg: "Uncut Panels for Man's Vest a Disposition LACMA M.2007.211.824a-d (2 of 4)", Fæ, 퍼블릭 도메인, https://www.flickr.com/photos/50398299@N08/16262916860
+- kimchi_plate.jpg: "Kimchi - Korean Food at HMart on Seymour and Robson - Roland in Vancouver 1264.jpg", roland, CC0, https://www.flickr.com/photos/35034347371@N01/122796092
+- advent_calendar_black.jpg: "Lloyd's Advent Calendar Hand-in", Insure Our Future, 퍼블릭 도메인, https://www.flickr.com/photos/151684872@N02/51846378974
+- tree_ornament.jpg: "Christmas Tree Ornament 2", cclogg, CC0, https://www.flickr.com/photos/46244586@N02/11594972983
+- cassette_player_tape.jpg: "old cassette player tape laying", None, CC0, https://www.rawpixel.com/image/3284949/free-photo-image-tape-parquet-old-cassette
+- phone_earphones.jpg: "Phone, headphones and keys", freestocks.org, CC0, https://www.flickr.com/photos/135396164@N05/27989379864
+- cassette_tapes_stack.jpg: "Cassette Tapes", maci40, 퍼블릭 도메인, https://www.flickr.com/photos/195036472@N08/52050275497
