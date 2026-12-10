@@ -32,3 +32,11 @@
 - cassette_player_tape.jpg: "old cassette player tape laying", None, CC0, https://www.rawpixel.com/image/3284949/free-photo-image-tape-parquet-old-cassette
 - phone_earphones.jpg: "Phone, headphones and keys", freestocks.org, CC0, https://www.flickr.com/photos/135396164@N05/27989379864
 - cassette_tapes_stack.jpg: "Cassette Tapes", maci40, 퍼블릭 도메인, https://www.flickr.com/photos/195036472@N08/52050275497
+- floppy_disks_box.jpg: "Floppy Disks", stiefkind, CC0, https://www.flickr.com/photos/52924836@N00/30179490942
+- floppy_drives_shelf.jpg: "Floppy Disk Drives", stiefkind, CC0, https://www.flickr.com/photos/52924836@N00/29649359394
+- laptop_on_lap.jpg: "Man Holding Laptop Computer Typing While Dog Watches", Image Catalog, CC0, https://www.flickr.com/photos/132795455@N08/17783465600
+- calendar_drawing.jpg: "Blackboard Calendar 02 E", thecmn, 퍼블릭 도메인, https://www.flickr.com/photos/97947597@N00/15085690315
+- piggy_bank_calculator.jpg: "Piggy Bank", Artsy Crafty, CC0, https://stocksnap.io/photo/piggy-bank-ZLEVSWFWZC
+- confetti_dark.jpg: "Confetti", freestocks.org, CC0, https://www.flickr.com/photos/135396164@N05/27888187420
+- confetti_concert.jpg: "Confetti Colorburst. Finale Paul McCartney concert. (2014; Lincoln, NE)", LauraGilchristEdu, CC0, https://www.flickr.com/photos/76060406@N07/14476758230
+- chapel_interior.jpg: "The Choir Chapel The Friars Aylesford", JOHN K THORNE, CC0, https://www.flickr.com/photos/89918055@N05/51999937721

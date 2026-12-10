@@ -1,0 +1,51 @@
+{
+  "handle": "@yozmmal",
+  "tagline": "세대 사이, 대신 통역해 드려요",
+  "topic": "파일 저장하는 법",
+  "accent": "#C4F53A",
+  "accent2": "#5CC8FF",
+  "intro": {
+    "tag": "그때 vs 지금",
+    "title": "요즘 애들<br>디스켓을<br>알까?",
+    "sub": "파일 저장하는 법 💾",
+    "say": "요즘 애들, 디스켓을 알까요? 그때와 지금, 파일 저장하는 법."
+  },
+  "then": {
+    "label": "그때",
+    "name": "플로피 디스크",
+    "photo": "data/photos/floppy_disks_box.jpg",
+    "points": [
+      "한 장에 1.44MB",
+      "넣고 빼며 들고 다님"
+    ],
+    "say": "그때는 디스켓이었어요. 한 장에 일 점 사사 메가바이트가 들어갔죠."
+  },
+  "now": {
+    "label": "지금",
+    "name": "클라우드",
+    "photo": "data/photos/laptop_on_lap.jpg",
+    "points": [
+      "인터넷에 바로 저장",
+      "어디서나 꺼내 봄"
+    ],
+    "say": "지금은 클라우드죠. 인터넷에 올려 두고, 어디서나 꺼내 봅니다."
+  },
+  "fact": {
+    "title": "일본 정부는 언제까지?",
+    "line1": "2024년 6월 폐지",
+    "line2": "디스켓 제출 규정을<br>모두 없앴어요",
+    "src": "일본 디지털청 2024년 발표",
+    "photo": "data/photos/floppy_drives_shelf.jpg",
+    "say": "일본 정부는 이천이십사 년 유월에야, 디스켓 제출 규정을 모두 없앴어요. 일본 디지털청 발표입니다."
+  },
+  "end": {
+    "question": "디스켓에<br>무엇을<br>저장하셨나요?",
+    "say": "디스켓에 무엇을 저장하셨나요? 댓글로 알려 주세요. 요즘말 통역소를 팔로우해 주세요."
+  },
+  "sources": [
+    "일본 디지털청(2024): https://www.digital.go.jp/en/news/d0d894b1-9d2e-4e0a-a538-dab1acee296d",
+    "Popular Science(2024): https://www.popsci.com/technology/floppy-disk-japan/",
+    "Computerworld(2010, 소니 판매 종료 발표): https://www.computerworld.com/article/1549660/sony-to-halt-floppy-disk-sales-in-2011.html"
+  ],
+  "caption": "요즘 애들, 디스켓을 알까요? 💾\n\n디스켓에 무엇을 저장하셨나요?\n댓글로 알려 주세요 👇\n\n출처: 일본 디지털청 2024년 발표\n사진: 모두 자료 사진\n\n#요즘말통역소 #그때vs지금 #디스켓 #플로피디스크 #추억 #세대차이 #라떼는"
+}

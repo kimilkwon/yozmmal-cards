@@ -1,0 +1,48 @@
+{
+  "handle": "@yozmmal",
+  "tag": "오늘의 요즘말",
+  "topic": "할렐야루",
+  "accent": "#5CC8FF",
+  "hook": {
+    "title": "할렐야루",
+    "say": "할렐루야가 아니라, 할렐야루. 무슨 말일까요?"
+  },
+  "scenes": [
+    {
+      "photo": "data/photos/confetti_dark.jpg",
+      "cap": "자료 사진",
+      "head": "기쁠 때 외치는 말",
+      "sub": "'대박', '신난다'와 같은 자리에 써요",
+      "src": "트렌드어워드 · 유가위키",
+      "say": "기쁘거나 신날 때 외치는, 감탄사예요."
+    },
+    {
+      "photo": "data/photos/confetti_concert.jpg",
+      "cap": "자료 사진",
+      "head": "\"칼퇴다, 할렐야루!\"",
+      "sub": "좋은 일에 추임새처럼 붙여요",
+      "src": "트렌드어워드 · 잡플래닛",
+      "say": "칼퇴다, 할렐야루. 이렇게 좋은 일에 붙여요."
+    },
+    {
+      "photo": "data/photos/chapel_interior.jpg",
+      "cap": "자료 사진",
+      "head": "글자 순서가 바뀐 영상",
+      "sub": "한 교회 청년부의 성탄절 카드섹션",
+      "src": "트렌드어워드 · 유가위키",
+      "say": "성탄절 카드섹션에서, 글자 순서가 바뀐 영상이 시작이라고 알려져 있어요."
+    }
+  ],
+  "end": {
+    "label": "우리가 써도 될까?",
+    "verdict": "조심해서",
+    "icon": "🙌",
+    "say": "장난스러운 말이라, 신앙이 있는 분 앞에서는 조심하세요. 트렌드어워드와 유가위키 설명이었습니다. 요즘말 통역소를 팔로우해 주세요."
+  },
+  "sources": [
+    "트렌드어워드(Trend A Word #464): https://maily.so/trendaword/posts/vpzl8wwdrk9",
+    "유가위키: https://www.yugacrew.com/yugawiki/%ED%95%A0%EB%A0%90%EC%95%BC%EB%A3%A8",
+    "잡플래닛: https://www.jobplanet.co.kr/contents/news-7958"
+  ],
+  "caption": "할렐루야가 아니라 \"할렐야루\", 무슨 말일까요? 🙌\n\n끝까지 보면 써도 되는지 나와요 👀\n나중에 써먹으려면 저장 필수 🔖\n\n출처: 트렌드어워드, 유가위키, 잡플래닛\n유래는 그렇게 알려져 있다는 수준입니다.\n사진: 모두 자료 사진\n\n#요즘말통역소 #할렐야루 #할렐야루뜻 #신조어 #유행어 #요즘말 #MZ용어"
+}
