@@ -44,3 +44,8 @@
 - stadium_sunset.jpg: "Comerica Park, Detroit, Michigan", US Embassy Canada, 퍼블릭 도메인, https://www.flickr.com/photos/38144472@N04/6070314649
 - empty_seats_green.jpg: "Green chair lot", None, CC0, https://www.rawpixel.com/image/3286806/free-photo-image-conference-olympic-furniture
 - ballpark_day.jpg: "Play Ball", cogdogblog, CC0, https://www.flickr.com/photos/37996646802@N01/2589677382
+- layered_chocolate_cake.jpg: "slice chocolate cake layer jam", None, CC0, https://www.rawpixel.com/image/3337736/free-photo-image-dessert-chocolate-biscuit
+- layered_cake_drawing.jpg: "Chocolate layer cake png illustration", None, CC0, https://www.rawpixel.com/image/7661872/png-people-illustrations
+- mochi_white.jpg: "peanut mochi", GeorgeTan#2...INACTIVE NOW, 퍼블릭 도메인, https://www.flickr.com/photos/171425013@N02/49568110576
+- mochi_sesame_plate.jpg: "Sesame Mochi", chooyutshing, 퍼블릭 도메인, https://www.flickr.com/photos/25802865@N08/54875985645
+- envelope_stamp.jpg: "Project 365 #237: 250810 Old Versus New", comedy_nose, 퍼블릭 도메인, https://www.flickr.com/photos/23408922@N07/4926893459

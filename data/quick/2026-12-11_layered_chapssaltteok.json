@@ -1,0 +1,77 @@
+{
+  "handle": "@yozmmal",
+  "tag": "요즘 왜 난리? 깊게 보기",
+  "topic": "겹겹이 찹쌀떡",
+  "accent": "#FF9A3D",
+  "hook": {
+    "title": "겹겹이<br>찹쌀떡",
+    "say": "요즘 카페마다 파는 겹겹이 찹쌀떡, 왜 난리일까요?"
+  },
+  "scenes": [
+    {
+      "photo": "data/photos/layered_chocolate_cake.jpg",
+      "cap": "층층이 쌓은 디저트 (자료 사진)",
+      "head": "떡과 초콜릿을 층층이",
+      "sub": "얇은 찹쌀떡과 초콜릿을 번갈아 쌓아요",
+      "src": "마이데일리 · 스페셜타임스",
+      "say": "얇은 찹쌀떡과 초콜릿을, 번갈아 층층이 쌓은 디저트예요."
+    },
+    {
+      "photo": "data/photos/mochi_white.jpg",
+      "cap": "찹쌀떡 (자료 사진)",
+      "head": "입소문 타고 카페로",
+      "sub": "쫀득한 식감이 알려지며 개인 카페로 확산",
+      "src": "스페셜타임스 · 마이데일리",
+      "say": "달콤하고 쫀득한 식감이 입소문을 타면서, 개인 카페들로 퍼졌습니다."
+    },
+    {
+      "photo": "data/photos/mochi_sesame_plate.jpg",
+      "cap": "찹쌀떡 (자료 사진)",
+      "head": "그 전에 찹쌀떡 열풍",
+      "sub": "편의점 찹쌀떡 하나가 누적 70만 개",
+      "src": "스마트투데이 · 스페셜타임스",
+      "say": "그 전에 찹쌀떡 열풍이 있었어요. 편의점 찹쌀떡 하나가 칠십만 개 팔렸거든요."
+    },
+    {
+      "photo": "data/photos/coffee_cake.jpg",
+      "cap": "카페 디저트 (자료 사진)",
+      "head": "프랜차이즈도 줄줄이",
+      "sub": "요아정 6,900원, 카페인중독도 출시",
+      "src": "헤럴드경제 · 시선뉴스",
+      "say": "요아정과 카페인중독 같은 프랜차이즈도, 겹겹이 찹쌀떡을 내놨습니다."
+    },
+    {
+      "photo": "data/photos/envelope_stamp.jpg",
+      "cap": "우편물 (자료 사진)",
+      "head": "원조 다툼도 생겼어요",
+      "sub": "한 업체가 카페 50여 곳에 내용증명",
+      "src": "마이데일리 · 스페셜타임스",
+      "say": "유행이 커지자 원조 다툼도 생겼어요. 한 업체가 카페 오십여 곳에, 내용증명을 보냈습니다."
+    },
+    {
+      "photo": "data/photos/layered_cake_drawing.jpg",
+      "cap": "자료 그림",
+      "head": "쟁점은 겉모양",
+      "sub": "조리법보다 제품 모양이 쟁점이라는 의견",
+      "src": "서플",
+      "say": "전문가는 조리법보다, 제품의 겉모양이 쟁점이라고 봤어요."
+    }
+  ],
+  "end": {
+    "label": "한 줄 정리",
+    "verdict": "식감이 만든 유행",
+    "icon": "🍡",
+    "say": "쫀득한 식감이 만든 유행, 원조 다툼은 지켜봐야 합니다. 마이데일리와 헤럴드경제 보도였습니다. 요즘말 통역소를 팔로우해 주세요."
+  },
+  "sources": [
+    "마이데일리(2026년 12월 4일): https://www.mydaily.co.kr/page/view/2026120408420349910",
+    "스페셜타임스: https://www.specialtimes.co.kr/news/articleView.html?idxno=493996",
+    "서플(원조 공방 쟁점): https://supple.kr/news/cmwmmx9znlyrztevd4mezklit",
+    "헤럴드경제(요아정 겹겹이 찹쌀떡): https://biz.heraldcorp.com/article/10938330",
+    "금강일보(요아정 가격·판매처): https://www.ggilbo.com/news/articleView.html?idxno=1193558",
+    "시선뉴스(카페인중독 출시): https://sisunnews.co.kr/news/articleView.html?idxno=251535",
+    "스마트투데이(한정선 찹쌀떡 누적 70만 개): https://www.smarttoday.co.kr/ko-kr/articles/112869",
+    "스페셜타임스(한정선 찹쌀떡 70만 개): https://www.specialtimes.co.kr/news/articleView.html?idxno=470559"
+  ],
+  "caption": "요즘 카페마다 파는 겹겹이 찹쌀떡, 왜 난리일까요? 🍡\n\n끝까지 보면 무슨 일인지 나와요 👀\n나중에 써먹으려면 저장 필수 🔖\n\n출처: 마이데일리, 스페셜타임스, 헤럴드경제, 시선뉴스, 스마트투데이, 서플 (2026년 12월 초 보도 기준)\n원조 다툼은 어느 쪽이 옳은지 결론이 나지 않은 사안입니다.\n사진: 모두 자료 사진, 실제 제품이 아닙니다.\n\n#요즘말통역소 #요즘왜난리 #겹겹이찹쌀떡 #찹쌀떡 #디저트 #떡지순례 #유행"
+}
