@@ -49,18 +49,21 @@ dur = {}
 for line in json.load(open(lines_path, encoding="utf-8")):
     g = s.GenerationConfig()
     g.sid = int(line.get("sid", 0)); g.speed = float(line.get("speed", 1.0)); g.extra = {"lang": "ko"}
-    g.num_steps = STEPS
+    raw = bool(line.get("raw"))                          # raw: 늘리기·빨리 감기 없이 엔진이 낸 소리 그대로(더 자연스러움)
+    g.num_steps = 32 if raw else STEPS
     x, voiced = trim(np.array(tts.generate(line["say"], g).samples, dtype=np.float32))
     syll = len(re.findall("[가-힣]", line["say"]))
     rate = voiced / syll if syll and voiced else 1
-    if syll <= SHORT_SYLL and rate < TARGET * 0.85:      # 짧은 외침: 넉넉하게 늘림
+    if raw:
+        pass
+    elif syll <= SHORT_SYLL and rate < TARGET * 0.85:      # 짧은 외침: 넉넉하게 늘림
         x = stretch(x, min(2.2, TARGET / rate), out)
         x, voiced = trim(x)
     elif rate < 0.15:                                    # 급하게 읽힌 문장: 보통 말 속도로
         x = stretch(x, min(1.4, 0.17 / rate), out)
         x, voiced = trim(x)
     tempo = float(line.get("tempo", 1.0))                # 마지막에 전체 빠르기 조절(음높이 유지). 1.3 = 1.3배 빠르게
-    if abs(tempo - 1.0) > 0.01:
+    if not raw and abs(tempo - 1.0) > 0.01:
         x = stretch(x, 1.0 / tempo, out)
         x, voiced = trim(x)
     save(f"{out}/{line['id']}.wav", x)
