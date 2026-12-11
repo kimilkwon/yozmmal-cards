@@ -40,3 +40,7 @@
 - confetti_dark.jpg: "Confetti", freestocks.org, CC0, https://www.flickr.com/photos/135396164@N05/27888187420
 - confetti_concert.jpg: "Confetti Colorburst. Finale Paul McCartney concert. (2014; Lincoln, NE)", LauraGilchristEdu, CC0, https://www.flickr.com/photos/76060406@N07/14476758230
 - chapel_interior.jpg: "The Choir Chapel The Friars Aylesford", JOHN K THORNE, CC0, https://www.flickr.com/photos/89918055@N05/51999937721
+- stadium_night_game.jpg: "People Crowd", Adrian Bonifacio, CC0, https://stocksnap.io/photo/people-crowd-98UNR5E1P9
+- stadium_sunset.jpg: "Comerica Park, Detroit, Michigan", US Embassy Canada, 퍼블릭 도메인, https://www.flickr.com/photos/38144472@N04/6070314649
+- empty_seats_green.jpg: "Green chair lot", None, CC0, https://www.rawpixel.com/image/3286806/free-photo-image-conference-olympic-furniture
+- ballpark_day.jpg: "Play Ball", cogdogblog, CC0, https://www.flickr.com/photos/37996646802@N01/2589677382
