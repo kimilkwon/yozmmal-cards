@@ -49,3 +49,15 @@
 - mochi_white.jpg: "peanut mochi", GeorgeTan#2...INACTIVE NOW, 퍼블릭 도메인, https://www.flickr.com/photos/171425013@N02/49568110576
 - mochi_sesame_plate.jpg: "Sesame Mochi", chooyutshing, 퍼블릭 도메인, https://www.flickr.com/photos/25802865@N08/54875985645
 - envelope_stamp.jpg: "Project 365 #237: 250810 Old Versus New", comedy_nose, 퍼블릭 도메인, https://www.flickr.com/photos/23408922@N07/4926893459
+- pager.jpg: 직접 그린 그림(실물 사진 아님)
+- gym_dumbbells.jpg: "Weights Fitness", %u0141ukasz%20Popardowski, CC0, https://stocksnap.io/photo/weights-fitness-3H89EH3WIJ
+- sleep_bed.jpg: "Caturday morning", Lottie's pets & stuff, CC0, https://www.flickr.com/photos/36943025@N07/11476843063
+- planner_notebook.jpg: "Writing Papers", Helloquence, CC0, https://stocksnap.io/photo/writing-papers-Y01VDYAX63
+- office_desk_computer.jpg: "Office Desk Computer", None, CC0, https://www.rawpixel.com/image/5926101/photo-image-background-public-domain-technology
+- factory_line.jpg: "U.S. Department of Agriculture (USDA)", U.S. Department of Agriculture, CC0, https://www.rawpixel.com/image/3307063/free-photo-image-production-line-assembly-production-worker
+- passport.jpg: "Canadian passport stamp", Fancyson2009, 퍼블릭 도메인, https://www.flickr.com/photos/41715453@N04/18888517035
+- departure_board.jpg: "Free airport departure board image", None, CC0, https://www.rawpixel.com/image/5917082/image-light-public-domain-free
+- airport_departure.jpg: "Free airport departure image", None, CC0, https://www.rawpixel.com/image/5914097/image-background-public-domain-people
+- lantern_a.jpg: "Lanterns for mid-autumn festival or lantern festival", GeorgeTan#2...INACTIVE NOW, 퍼블릭 도메인, https://www.flickr.com/photos/171425013@N02/48724430823
+- lantern_b.jpg: "Lanterns for mid-autumn festival or lantern festival", GeorgeTan#2...INACTIVE NOW, 퍼블릭 도메인, https://www.flickr.com/photos/171425013@N02/48724936792
+- lantern_c.jpg: "Lanterns for mid-autumn festival", GeorgeTan#3 - OFF permanently, 퍼블릭 도메인, https://www.flickr.com/photos/190270151@N02/51498605534
