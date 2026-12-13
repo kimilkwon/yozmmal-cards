@@ -90,3 +90,8 @@
 - headphones_white_table.jpg: "Koss headphones", Abdulla Al Muhairi, CC0, https://www.flickr.com/photos/57866029@N00/52459692877
 - microphone_stage_bokeh.jpg: "Microphone", freestocks.org, CC0, https://www.flickr.com/photos/135396164@N05/25862728632
 - laptop_notebook_wood_desk.jpg: "Apple Laptop Computer with Headphones, Camera, and Open Notebook", Image Catalog, CC0, https://www.flickr.com/photos/132795455@N08/17652700524
+- haeundae_beach_day.jpg: "Haeundae beach, Busan", None, CC0, https://www.rawpixel.com/image/6039666/photo-image-public-domain-blue-ocean
+- busan_night_towers.jpg: "Nightscape Haeundae Beach Busan South", None, CC0, https://www.rawpixel.com/image/5964903/nightscape-haeundae-beach-busan-south-korea
+- taipei_101_night.jpg: "Taipei 101 台北101", spongebabyalwaysfull, CC0, https://www.flickr.com/photos/73080909@N03/20427347675
+- korean_soup_pot.jpg: "Beef Rib Stew - Korean Food at HMart on Seymour and Robson - Roland in Vancouver 1263.jpg", roland, CC0, https://www.flickr.com/photos/35034347371@N01/122795962
+- inflight_meal_tray.jpg: "Comistrajos", Daquella manera, CC0, https://www.flickr.com/photos/62518311@N00/209703088
