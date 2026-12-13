@@ -1,0 +1,50 @@
+{
+  "handle": "@yozmmal",
+  "tag": "오늘의 요즘말",
+  "topic": "라을라",
+  "accent": "#FF9A3D",
+  "hook": {
+    "title": "라을라?",
+    "chat": { "room": "영업팀 단톡방", "from": "신입 사원", "avatar": "🙂", "msg": "부장님, 저 방금<br>컵 깼어요. <b>라을라</b>", "reply": "…??" },
+    "say": "신입이 컵을 깼다면서, 라을라라고 보냈습니다. 화내도 될까요?"
+  },
+  "scenes": [
+    {
+      "photo": "data/photos/dog_yawning.jpg",
+      "cap": "자료 사진",
+      "head": "하품 소리 흉내",
+      "sub": "하품할 때 나는 소리를 딴 말",
+      "src": "육아위키 · 인스타공백닷컴",
+      "say": "라을라는, 하품 소리를 흉내 낸 말이에요."
+    },
+    {
+      "photo": "data/photos/desk_laptop_plant.jpg",
+      "cap": "자료 사진",
+      "head": "사무실 하품에서 시작",
+      "sub": "성악가 같은 소리가 났다는 사연",
+      "src": "육아위키 · 인스타공백닷컴",
+      "say": "사무실 하품이 성악가 소리처럼 났다는 사연에서, 퍼졌다고 알려져 있어요."
+    },
+    {
+      "photo": "data/photos/spilled_cup.jpg",
+      "cap": "자료 사진",
+      "head": "실수를 넘기는 말",
+      "sub": "놀리는 말이 아니라 머쓱하다는 뜻",
+      "src": "인스타공백닷컴",
+      "say": "그래서 실수를 능청스럽게 넘길 때 써요. 놀리는 말이 아닙니다."
+    }
+  ],
+  "end": {
+    "label": "우리가 써도 될까?",
+    "icon": "🥱",
+    "ok": "가벼운 실수, 편한 사이",
+    "no": "큰 실수, 공식 보고",
+    "ask": "들어본 적 있다? 없다?<br>댓글로 알려 주세요",
+    "say": "가벼운 실수엔 써도 되고, 큰 실수나 보고 자리에선 참으세요. 들어본 적 있는지 댓글로 알려 주세요. 자, 신입의 문자를 다시 볼까요?"
+  },
+  "sources": [
+    "육아위키: https://www.yugacrew.com/yugawiki/%EB%9D%BC%EC%9D%84%EB%9D%BC",
+    "인스타공백닷컴 신조어 사전: https://www.instablank.com/slang/493",
+    "Trend A Word #539: https://maily.so/trendaword/posts/1do1dw90ox6"
+  ]
+}

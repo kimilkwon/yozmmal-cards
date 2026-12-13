@@ -78,7 +78,22 @@ body{width:1080px;height:1920px;font-family:P,'Noto Color Emoji',sans-serif;colo
 .end .q{font-size:64px;font-weight:900;background:#fff;border:7px solid var(--ink);border-radius:30px;padding:18px 44px;box-shadow:9px 9px 0 var(--ink)}
 .end .v{margin-top:60px;width:600px;height:600px;border-radius:50%;background:#fff;border:10px solid var(--ink);box-shadow:16px 16px 0 var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center}
 .end .v .i{font-size:180px;line-height:1.1}
-.end .v .x{font-size:${[...d.end.verdict].length > 6 ? 66 : 92}px;font-weight:900;margin-top:10px;padding:0 30px;line-height:1.2}
+.end .v .x{font-size:${[...(d.end.verdict || '')].length > 6 ? 66 : 92}px;font-weight:900;margin-top:10px;padding:0 30px;line-height:1.2}
+.end .oc{margin-top:36px;width:940px;display:flex;align-items:center;gap:28px;background:#fff;border:7px solid var(--ink);border-radius:30px;padding:26px 34px;box-shadow:10px 10px 0 var(--ink);text-align:left}
+.end .oc .m{font-size:110px;line-height:1}
+.end .oc .k{font-size:40px;font-weight:800;color:#555}
+.end .oc .t{font-size:62px;font-weight:900;line-height:1.25}
+.end .ask{margin-top:50px;font-size:58px;font-weight:900;background:#FFE94A;border:7px solid var(--ink);border-radius:26px;padding:18px 40px;box-shadow:9px 9px 0 var(--ink);transform:rotate(-2deg);line-height:1.3}
+.chat{background:#B9CFE0;justify-content:flex-start;z-index:3}
+.chat .bar{width:100%;background:#fff;border-bottom:6px solid var(--ink);padding:150px 60px 34px;font-size:54px;font-weight:900;display:flex;justify-content:space-between}
+.chat .row{width:100%;padding:70px 50px 0;display:flex;gap:26px;align-items:flex-start}
+.chat .av{width:130px;height:130px;border-radius:44px;background:#fff;border:6px solid var(--ink);font-size:80px;display:flex;align-items:center;justify-content:center;flex:none}
+.chat .nm{font-size:44px;font-weight:800;margin-bottom:12px}
+.chat .bb{background:#fff;border:6px solid var(--ink);border-radius:14px 44px 44px 44px;padding:30px 40px;font-size:76px;font-weight:800;line-height:1.3;max-width:760px;box-shadow:8px 8px 0 var(--ink)}
+.chat .bb b{background:var(--a);padding:0 10px;border-radius:12px}
+.chat .me{justify-content:flex-end}
+.chat .me .bb{background:#FFE94A;border-radius:44px 14px 44px 44px}
+.chat .w{margin-top:110px;text-align:center}
 .end .s2{margin-top:44px;font-size:36px;font-weight:700;color:#222}
 .end .h{margin-top:44px;font-size:60px;font-weight:900;background:var(--ink);color:#fff;border-radius:999px;padding:18px 50px}
 `;
@@ -90,11 +105,18 @@ const scene = (s, i) => { const id = 's' + i, a = at[id]; const hs = len(s.head)
   ${s.sub ? `<div class="sb pop" style="animation-delay:${a + 0.4}s">${s.sub}</div>` : ''}
   <div class="src pop" style="animation-delay:${a + 0.5}s">출처: ${s.src}</div></div>`; };
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body><div class="prog"></div>
-<div class="sc full" style="${show('hook')}"><div class="tag pop" style="animation-delay:.05s">${d.tag}</div><div class="w pop" style="animation-delay:.15s">${d.hook.title}</div></div>
+${d.hook.chat ? `<div class="sc chat" style="${show('hook')}"><div class="bar"><span>‹ ${d.hook.chat.room}</span><span>☰</span></div>
+  <div class="row pop" style="animation-delay:.05s"><div class="av">${d.hook.chat.avatar || '🙂'}</div><div><div class="nm">${d.hook.chat.from}</div><div class="bb">${d.hook.chat.msg}</div></div></div>
+  <div class="row me pop" style="animation-delay:${Math.min(1.1, D('hook') * 0.35)}s"><div class="bb">${d.hook.chat.reply}</div></div>
+  <div class="w pop" style="animation-delay:.45s">${d.hook.title}</div></div>`
+  : `<div class="sc full" style="${show('hook')}"><div class="tag pop" style="animation-delay:.05s">${d.tag}</div><div class="w pop" style="animation-delay:.15s">${d.hook.title}</div></div>`}
 ${d.scenes.map(scene).join('')}
 <div class="sc full end" style="${show('end')}">
   <div class="q pop" style="animation-delay:${at.end + 0.05}s">${d.end.label}</div>
-  <div class="v pop" style="animation-delay:${at.end + 0.25}s"><div class="i">${d.end.icon}</div><div class="x">${d.end.verdict}</div></div>
+  ${d.end.ok ? `<div class="oc pop" style="animation-delay:${at.end + 0.25}s"><div class="m">⭕</div><div><div class="k">이럴 땐 OK</div><div class="t">${d.end.ok}</div></div></div>
+  <div class="oc pop" style="animation-delay:${at.end + D('end') * 0.3}s"><div class="m">❌</div><div><div class="k">이럴 땐 참기</div><div class="t">${d.end.no}</div></div></div>
+  ${d.end.ask ? `<div class="ask pop" style="animation-delay:${at.end + D('end') * 0.55}s">${d.end.ask}</div>` : ''}`
+  : `<div class="v pop" style="animation-delay:${at.end + 0.25}s"><div class="i">${d.end.icon}</div><div class="x">${d.end.verdict}</div></div>`}
   <div class="s2 pop" style="animation-delay:${at.end + 0.6}s">출처: ${[...new Set(d.scenes.flatMap(s => s.src.split(' · ')))].join(' · ')}</div>
   <div class="h pop" style="animation-delay:${at.end + 0.8}s">${YT ? '요즘말 통역소 구독' : d.handle + ' 팔로우'}</div></div>
 </body></html>`;
