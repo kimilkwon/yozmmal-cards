@@ -1,0 +1,74 @@
+{
+  "handle": "@yozmmal",
+  "tag": "요즘 왜 난리? 깊게 보기",
+  "topic": "AI 수학 난제",
+  "accent": "#A78BFF",
+  "hook": {
+    "title": "AI가<br>수학 난제를?",
+    "say": "에이아이가 오래된 수학 난제를 풀었다는데, 정말일까요?"
+  },
+  "scenes": [
+    {
+      "photo": "data/photos/mirror_sphere.jpg",
+      "cap": "자료 사진",
+      "head": "푸앵카레 추측이란",
+      "sub": "어떤 공간이 구와 같은지 묻는 문제",
+      "src": "지디넷코리아 · 인공지능신문",
+      "say": "푸앵카레 추측은, 어떤 공간이 구와 같은 구조인지 묻는 문제예요."
+    },
+    {
+      "photo": "data/photos/blackboard_equations.jpg",
+      "cap": "자료 사진",
+      "head": "3차원은 이미 증명",
+      "sub": "수학자 페렐만이 해결",
+      "src": "지디넷코리아 · 인공지능신문",
+      "say": "삼차원 문제는, 수학자 페렐만이 이미 증명했습니다."
+    },
+    {
+      "photo": "data/photos/chalk_colors.jpg",
+      "cap": "자료 사진",
+      "head": "4차원은 미해결",
+      "sub": "'매끄러운 4차원' 문제가 남아 있었음",
+      "src": "지디넷코리아 · 인공지능신문",
+      "say": "하지만 사차원의 한 갈래는, 오랫동안 풀리지 않았어요."
+    },
+    {
+      "photo": "data/photos/server_racks.jpg",
+      "cap": "자료 사진",
+      "head": "\"추측이 틀렸다\"",
+      "sub": "오픈AI, 12월 4일 논문 6편 공개",
+      "src": "지디넷코리아 · 인공지능신문",
+      "say": "오픈에이아이는 십이월 사일, 이 추측이 틀렸다는 논문 여섯 편을 공개했습니다."
+    },
+    {
+      "photo": "data/photos/magnifier_paper.jpg",
+      "cap": "자료 사진",
+      "head": "검증은 이제 시작",
+      "sub": "기계 검사 통과는 핵심 정리 하나",
+      "src": "토큰포스트 · 뉴스스페이스",
+      "say": "다만 기계 검사를 통과한 건 핵심 정리 하나이고, 수학자 검토는 이제 시작입니다."
+    },
+    {
+      "photo": "data/photos/lecture_hall_seats.jpg",
+      "cap": "자료 사진",
+      "head": "오픈AI도 \"오류 가능\"",
+      "sub": "공개 자료에 오류가 있을 수 있다고 밝힘",
+      "src": "인공지능신문 · AI타임스",
+      "say": "오픈에이아이도, 자료에 오류가 있을 수 있다고 밝혔어요."
+    }
+  ],
+  "end": {
+    "label": "한 줄 정리",
+    "verdict": "아직 검증 중",
+    "icon": "🧮",
+    "say": "풀었다는 발표는 나왔지만, 아직 검증 중입니다. 지디넷코리아와 인공지능신문 보도였습니다. 요즘말 통역소를 팔로우해 주세요."
+  },
+  "sources": [
+    "지디넷코리아(2026년 12월 7일): https://zdnet.co.kr/view/?no=20261207165313",
+    "인공지능신문: https://www.aitimes.kr/news/articleView.html?idxno=43061",
+    "AI타임스: https://www.aitimes.com/news/articleView.html?idxno=218169",
+    "토큰포스트: https://www.tokenpost.kr/news/ai/451222",
+    "뉴스스페이스: https://www.newsspace.kr/news/article.html?no=17114"
+  ],
+  "caption": "AI가 오래된 수학 난제를 풀었다는데, 정말일까요? 🧮\n\n끝까지 보면 지금 어디까지 확인됐는지 나와요 👀\n나중에 써먹으려면 저장 필수 🔖\n\n출처: 지디넷코리아(2026년 12월 7일), 인공지능신문, AI타임스, 토큰포스트, 뉴스스페이스\n오픈AI의 12월 4일 발표(4차원 매끄러운 푸앵카레 추측 반증 주장)만 다뤘고, 아직 검증 중입니다.\n커뮤니티에 도는 \"난제 12개 해결\" 이야기는 확인된 보도를 찾지 못해 넣지 않았습니다.\n사진: 모두 자료 사진\n\n#요즘말통역소 #요즘왜난리 #인공지능 #수학난제 #푸앵카레추측"
+}

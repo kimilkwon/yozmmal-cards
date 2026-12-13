@@ -1,0 +1,48 @@
+{
+  "handle": "@yozmmal",
+  "tag": "오늘의 요즘말",
+  "topic": "라을라",
+  "accent": "#FF9A3D",
+  "hook": {
+    "title": "라을라",
+    "say": "요즘은 하품을, 라을라라고 한다는데요?"
+  },
+  "scenes": [
+    {
+      "photo": "data/photos/dog_yawning.jpg",
+      "cap": "자료 사진",
+      "head": "하품 소리 흉내",
+      "sub": "하품할 때 나는 소리를 딴 말",
+      "src": "육아위키 · 인스타공백닷컴",
+      "say": "하품할 때 나는 소리를, 흉내 낸 말이에요."
+    },
+    {
+      "photo": "data/photos/desk_laptop_plant.jpg",
+      "cap": "자료 사진",
+      "head": "사무실 하품에서 시작",
+      "sub": "성악가 같은 소리가 났다는 사연",
+      "src": "육아위키 · 인스타공백닷컴",
+      "say": "사무실에서 하품하다 성악가 같은 소리가 났다는 사연에서, 퍼졌다고 알려져 있어요."
+    },
+    {
+      "photo": "data/photos/spilled_cup.jpg",
+      "cap": "자료 사진",
+      "head": "실수했을 때도 써요",
+      "sub": "\"앗, 컵을 깼네. 라을라\"",
+      "src": "인스타공백닷컴",
+      "say": "실수를 능청스럽게 넘길 때도, 라을라 하고 길게 말합니다."
+    }
+  ],
+  "end": {
+    "label": "우리가 써도 될까?",
+    "verdict": "써도 OK",
+    "icon": "🥱",
+    "say": "가볍게 써도 괜찮아요. 육아위키와 인스타공백닷컴 설명이었습니다. 요즘말 통역소를 팔로우해 주세요."
+  },
+  "sources": [
+    "육아위키: https://www.yugacrew.com/yugawiki/%EB%9D%BC%EC%9D%84%EB%9D%BC",
+    "인스타공백닷컴 신조어 사전: https://www.instablank.com/slang/493",
+    "Trend A Word #539: https://maily.so/trendaword/posts/1do1dw90ox6"
+  ],
+  "caption": "요즘은 하품을 \"라을라\"라고 한다는데, 무슨 말일까요? 🥱\n\n끝까지 보면 써도 되는지 나와요 👀\n나중에 써먹으려면 저장 필수 🔖\n\n출처: 육아위키, 인스타공백닷컴 신조어 사전, Trend A Word #539\n유래는 온라인 사연에서 퍼졌다고 알려진 내용입니다.\n사진: 모두 자료 사진\n\n#요즘말통역소 #라을라 #라을라뜻 #신조어 #유행어 #요즘말"
+}
