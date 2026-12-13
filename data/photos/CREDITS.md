@@ -61,3 +61,15 @@
 - lantern_a.jpg: "Lanterns for mid-autumn festival or lantern festival", GeorgeTan#2...INACTIVE NOW, 퍼블릭 도메인, https://www.flickr.com/photos/171425013@N02/48724430823
 - lantern_b.jpg: "Lanterns for mid-autumn festival or lantern festival", GeorgeTan#2...INACTIVE NOW, 퍼블릭 도메인, https://www.flickr.com/photos/171425013@N02/48724936792
 - lantern_c.jpg: "Lanterns for mid-autumn festival", GeorgeTan#3 - OFF permanently, 퍼블릭 도메인, https://www.flickr.com/photos/190270151@N02/51498605534
+- dog_yawning.jpg: "Tired Night", HyunJaePark, 퍼블릭 도메인, https://www.flickr.com/photos/49952487@N08/18709362751
+- desk_laptop_plant.jpg: "Office Work", Ch%E2u%20Th%F4ng%20Phan, CC0, https://stocksnap.io/photo/office-work-I9INCIK831
+- spilled_cup.jpg: "Flat lay tea drink spilled", None, CC0, https://www.rawpixel.com/image/3292105/free-photo-image-tea-cup-chocolate-drink-beverage
+- stollen_loaf.jpg: "stollen pie", zzorna, CC0, https://www.flickr.com/photos/138952030@N06/27542223479
+- cafe_interior.jpg: "Business Establishments", Jazmin Quaynor, CC0, https://stocksnap.io/photo/business-establishments-WP40DVYDWS
+- gold_gift_box.jpg: "Closeup golden Christmas gift box", None, CC0, https://www.rawpixel.com/image/6023545/photo-image-christmas-public-domain-golden
+- mirror_sphere.jpg: "The Silver Ball Kings Hill. Reflective Silver Ball. (Snow Globe) Art Work Sculptures.", JOHN K THORNE, CC0, https://www.flickr.com/photos/89918055@N05/52565656573
+- blackboard_equations.jpg: "Equations written chalk worn-out blackboard", None, CC0, https://www.rawpixel.com/image/3298902/free-photo-image-blackboard-cc0-creative-commons
+- chalk_colors.jpg: "Colorful Pastel Chalks", Image Catalog, CC0, https://www.flickr.com/photos/132795455@N08/22533379034
+- server_racks.jpg: "Free computer server room image", None, CC0, https://www.rawpixel.com/image/5912401/image-public-domain-black-technology
+- magnifier_paper.jpg: "None", None, CC0, https://www.rawpixel.com/image/5942132/free-public-domain-cc0-photo
+- lecture_hall_seats.jpg: "Newer Lecture Hall", cogdogblog, CC0, https://www.flickr.com/photos/37996646802@N01/6288997
