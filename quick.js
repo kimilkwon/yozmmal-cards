@@ -116,7 +116,8 @@ ${d.scenes.map(scene).join('')}
   ${d.end.ok ? `<div class="oc pop" style="animation-delay:${at.end + 0.25}s"><div class="m">⭕</div><div><div class="k">이럴 땐 OK</div><div class="t">${d.end.ok}</div></div></div>
   <div class="oc pop" style="animation-delay:${at.end + D('end') * 0.3}s"><div class="m">❌</div><div><div class="k">이럴 땐 참기</div><div class="t">${d.end.no}</div></div></div>
   ${d.end.ask ? `<div class="ask pop" style="animation-delay:${at.end + D('end') * 0.55}s">${d.end.ask}</div>` : ''}`
-  : `<div class="v pop" style="animation-delay:${at.end + 0.25}s"><div class="i">${d.end.icon}</div><div class="x">${d.end.verdict}</div></div>`}
+  : `<div class="v pop" style="animation-delay:${at.end + 0.25}s${d.end.ask ? ';width:480px;height:480px;margin-top:44px' : ''}"><div class="i" style="${d.end.ask ? 'font-size:130px' : ''}">${d.end.icon}</div><div class="x" style="${d.end.ask ? 'font-size:60px' : ''}">${d.end.verdict}</div></div>
+  ${d.end.ask ? `<div class="ask pop" style="animation-delay:${at.end + D('end') * 0.5}s">${d.end.ask}</div>` : ''}`}
   <div class="s2 pop" style="animation-delay:${at.end + 0.6}s">출처: ${[...new Set(d.scenes.flatMap(s => s.src.split(' · ')))].join(' · ')}</div>
   <div class="h pop" style="animation-delay:${at.end + 0.8}s">${YT ? '요즘말 통역소 구독' : d.handle + ' 팔로우'}</div></div>
 </body></html>`;
