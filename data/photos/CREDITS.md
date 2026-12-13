@@ -73,3 +73,11 @@
 - server_racks.jpg: "Free computer server room image", None, CC0, https://www.rawpixel.com/image/5912401/image-public-domain-black-technology
 - magnifier_paper.jpg: "None", None, CC0, https://www.rawpixel.com/image/5942132/free-public-domain-cc0-photo
 - lecture_hall_seats.jpg: "Newer Lecture Hall", cogdogblog, CC0, https://www.flickr.com/photos/37996646802@N01/6288997
+- paper_stacks.jpg: "Stack white papers", None, CC0, https://www.rawpixel.com/image/6034572/photo-image-papers-public-domain-newspaper
+- abacus_beads.jpg: "Closeup of Soda Hall abacus (2)", D Coetzee, CC0, https://www.flickr.com/photos/29507259@N02/6773899345
+- old_books_shelf.jpg: "Old books library, our own", Tong, CC0, https://www.rawpixel.com/image/4062296/photo-image-aesthetic-botanical-les-roses
+- chess_crown.jpg: "Queen of pawns", svklimkin, 퍼블릭 도메인, https://www.flickr.com/photos/152442938@N03/35872553315
+- code_screen_blur.jpg: "Free computer code screen image", None, CC0, https://www.rawpixel.com/image/5916657/image-public-domain-computer-free
+- glasses_open_book.jpg: "Reading Glasses & Book", None, CC0, https://www.rawpixel.com/image/5969505/reading-glasses-book
+- pen_sketch_notebook.jpg: "Doodling...", athrasher, CC0, https://www.flickr.com/photos/56544547@N00/4104503449
+- glasses_book_teacup.jpg: "Reading Glasses Book", None, CC0, https://www.rawpixel.com/image/5967226/reading-glasses-book
