@@ -95,3 +95,12 @@
 - taipei_101_night.jpg: "Taipei 101 台北101", spongebabyalwaysfull, CC0, https://www.flickr.com/photos/73080909@N03/20427347675
 - korean_soup_pot.jpg: "Beef Rib Stew - Korean Food at HMart on Seymour and Robson - Roland in Vancouver 1263.jpg", roland, CC0, https://www.flickr.com/photos/35034347371@N01/122795962
 - inflight_meal_tray.jpg: "Comistrajos", Daquella manera, CC0, https://www.flickr.com/photos/62518311@N00/209703088
+- boxing_ring_sparring.jpg: "People Men", Hermes Rivera, CC0, https://stocksnap.io/photo/people-men-M5791YB6J9
+- muay_thai_ring.jpg: "Boxing Ring", Flo Maderebner, CC0, https://stocksnap.io/photo/boxing-ring-PPBG50NAWP
+- arena_night_dark.jpg: "Lights Out in the Convo", dankeck, CC0, https://www.flickr.com/photos/140641142@N05/34273495314
+- korean_broth_cup.jpg: "Korean broth", roland, CC0, https://www.flickr.com/photos/35034347371@N01/94244813
+- fried_fish_cake_plate.jpg: "Fried Fish Cake", chooyutshing, 퍼블릭 도메인, https://www.flickr.com/photos/25802865@N08/55555249631
+- cafe_white_counter.jpg: "People Man", Tim Wright, CC0, https://stocksnap.io/photo/people-man-4EV2SRG4II
+- paper_cups_hands.jpg: "Coffee Cup", Senior Living, CC0, https://stocksnap.io/photo/coffee-cup-KBPLPXZBRB
+- fish_cake_cabbage_dish.jpg: "Stir-fried Cabbages with Fish Cake", chooyutshing, 퍼블릭 도메인, https://www.flickr.com/photos/25802865@N08/55570911652
+- bagel_plate.jpg: "Pac Bagel", cogdogblog, CC0, https://www.flickr.com/photos/37996646802@N01/4582750395

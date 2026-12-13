@@ -1,0 +1,56 @@
+{
+  "handle": "@yozmmal",
+  "tag": "요즘 왜 난리?",
+  "topic": "UFC 10승",
+  "accent": "#C4F53A",
+  "hook": {
+    "title": "UFC 10승?",
+    "chat": {
+      "room": "우리 가족",
+      "from": "아들",
+      "avatar": "🧑",
+      "msg": "아빠, 한국 선수가<br>UFC <b>10승</b> 했대!",
+      "reply": "…그게 대단한 거야?"
+    },
+    "say": "한국 선수가 유에프시에서 십 승을 했다는데, 얼마나 대단한 걸까요?"
+  },
+  "scenes": [
+    {
+      "photo": "data/photos/boxing_ring_sparring.jpg",
+      "cap": "격투기 (자료 사진)",
+      "head": "박준용, UFC 10승",
+      "sub": "12월 6일(한국 시간) 2대1 판정승",
+      "src": "헤럴드경제 · 뉴스핌",
+      "say": "박준용 선수가 십이월 육 일, 판정승으로 통산 십 승을 채웠어요."
+    },
+    {
+      "photo": "data/photos/muay_thai_ring.jpg",
+      "cap": "격투기 경기장 (자료 사진)",
+      "head": "한국인 두 번째 기록",
+      "sub": "첫 번째는 13승의 김동현",
+      "src": "헤럴드경제 · 뉴스핌",
+      "say": "한국 선수로는, 십삼 승의 김동현에 이어 두 번째입니다."
+    },
+    {
+      "photo": "data/photos/arena_night_dark.jpg",
+      "cap": "경기장 (자료 사진)",
+      "head": "데뷔 7년 만의 10승",
+      "sub": "2019년 UFC 데뷔, 통산 10승 4패",
+      "src": "헤럴드경제 · 뉴스핌",
+      "say": "이천십구 년 데뷔 후, 칠 년 만에 이룬 기록이에요."
+    }
+  ],
+  "end": {
+    "label": "한 줄 정리",
+    "icon": "🥊",
+    "verdict": "한국인 두 번째 10승",
+    "ask": "경기 봤다? 못 봤다?<br>댓글로 알려 주세요",
+    "say": "한국 선수로는 두 번째인, 값진 십 승입니다. 헤럴드경제와 뉴스핌 보도였습니다. 경기를 봤는지 댓글로 알려 주세요. 자, 아들의 문자를 다시 볼까요?"
+  },
+  "sources": [
+    "헤럴드경제: https://www.heraldk.com/article/2026120517170416539",
+    "뉴스핌: https://www.newspim.com/news/view/20261210001060",
+    "노컷뉴스: https://www.nocutnews.co.kr/news/6617947",
+    "엑스포츠뉴스: https://www.xportsnews.com/article/2226465"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "handle": "@yozmmal",
+  "tag": "요즘 왜 난리? 깊게 보기",
+  "topic": "카페 어묵탕",
+  "accent": "#FF9A3D",
+  "hook": {
+    "title": "카페에서<br>어묵탕?",
+    "chat": {
+      "room": "영업팀 단톡방",
+      "from": "막내 사원",
+      "avatar": "🙂",
+      "msg": "팀장님, 카페 가서<br><b>어묵탕</b> 사 올게요",
+      "reply": "…카페에서?"
+    },
+    "say": "막내가 카페에 어묵탕을 사러 간답니다. 잘못 들은 걸까요?"
+  },
+  "scenes": [
+    {
+      "photo": "data/photos/korean_broth_cup.jpg",
+      "cap": "국물 (자료 사진)",
+      "head": "카페에서 파는 어묵탕",
+      "sub": "메가MGC커피 '컵어묵탕' 3,300원",
+      "src": "서울경제 · 뉴스락",
+      "say": "잘못 들은 게 아니에요. 커피 매장에서, 컵어묵탕을 팝니다."
+    },
+    {
+      "photo": "data/photos/fried_fish_cake_plate.jpg",
+      "cap": "어묵 (자료 사진)",
+      "head": "어묵 5종에 물떡까지",
+      "sub": "부산 어묵 회사와 함께 만든 메뉴",
+      "src": "뉴스락 · 스페셜타임스",
+      "say": "어묵 다섯 가지와 물떡을, 칼칼한 국물에 담았어요."
+    },
+    {
+      "photo": "data/photos/cafe_white_counter.jpg",
+      "cap": "카페 (자료 사진)",
+      "head": "직영점에서 전국으로",
+      "sub": "입소문에 12월 3일부터 전국 매장 판매",
+      "src": "서울경제 · 뉴스락",
+      "say": "직영점에서 먼저 팔다가 입소문이 나서, 십이월 삼 일 전국으로 넓혔습니다."
+    },
+    {
+      "photo": "data/photos/paper_cups_hands.jpg",
+      "cap": "자료 사진",
+      "head": "7일 만에 18만 개",
+      "sub": "회사 발표 기준, 하루 약 2만 5천 개",
+      "src": "서울경제 · 뉴스락",
+      "say": "회사 발표로는, 칠 일 만에 십팔만 개가 팔렸어요."
+    },
+    {
+      "photo": "data/photos/fish_cake_cabbage_dish.jpg",
+      "cap": "어묵 요리 (자료 사진)",
+      "head": "해장용으로 기획",
+      "sub": "간단한 식사나 술자리 뒤 해장으로",
+      "src": "서울경제 · 뉴스락",
+      "say": "간단한 식사나, 해장용으로 기획했다고 합니다."
+    },
+    {
+      "photo": "data/photos/bagel_plate.jpg",
+      "cap": "베이글 (자료 사진)",
+      "head": "겨울 메뉴는 계속",
+      "sub": "12월 10일 꿀홍삼차·호떡모찌 베이글 출시",
+      "src": "뉴스락 · 뉴스탭",
+      "say": "십이월 십 일에는, 꿀홍삼차와 호떡 베이글도 내놨어요."
+    }
+  ],
+  "end": {
+    "label": "한 줄 정리",
+    "icon": "🍢",
+    "verdict": "카페가 겨울 간식집으로",
+    "ask": "카페 어묵탕, 먹는다? 안 먹는다?<br>댓글로 알려 주세요",
+    "say": "카페가 겨울 간식집이 되어 가고 있습니다. 서울경제와 뉴스락 보도였습니다. 먹어 볼 건지 댓글로 알려 주세요. 자, 막내의 문자를 다시 볼까요?"
+  },
+  "sources": [
+    "서울경제: https://m.sedaily.com/article/20125136",
+    "뉴스락: http://www.newslock.co.kr/news/articleView.html?idxno=142263",
+    "뉴스탭: https://www.newstap.co.kr/news/articleView.html?idxno=339561",
+    "스페셜타임스: https://www.specialtimes.co.kr/news/articleView.html?idxno=496486"
+  ]
+}
