@@ -1,0 +1,56 @@
+{
+  "handle": "@yozmmal",
+  "tag": "오늘의 요즘말",
+  "topic": "꿈꾸던 어른",
+  "accent": "#5CC8FF",
+  "hook": {
+    "title": "꿈꾸던<br>어른?",
+    "chat": {
+      "room": "우리 가족",
+      "from": "아들",
+      "avatar": "🧑",
+      "msg": "아빠는 <b>꿈꾸던 어른</b>이<br>되었나요?",
+      "reply": "…갑자기 왜?"
+    },
+    "say": "아들이 갑자기, 꿈꾸던 어른이 되었냐고 묻습니다. 무슨 뜻일까요?"
+  },
+  "scenes": [
+    {
+      "photo": "data/photos/headphones_white_table.jpg",
+      "cap": "자료 사진",
+      "head": "노래 제목이에요",
+      "sub": "머무르의 '꿈꾸던 어른이 되었나요?'",
+      "src": "주간경향 · 뉴닉",
+      "say": "사실은 올해 유행한, 노래 제목이에요."
+    },
+    {
+      "photo": "data/photos/microphone_stage_bokeh.jpg",
+      "cap": "자료 사진",
+      "head": "AI가 만들고 부른 노래",
+      "sub": "11월 13일 멜론 톱100 첫 1위",
+      "src": "주간경향 · 뉴닉",
+      "say": "에이아이가 작곡하고 부른 노래로, 멜론 차트 일 위까지 올랐습니다."
+    },
+    {
+      "photo": "data/photos/laptop_notebook_wood_desk.jpg",
+      "cap": "자료 사진",
+      "head": "장난스럽게 묻는 말로",
+      "sub": "\"꿈꾸던 직장인이 되었나요?\"처럼 바꿔 써요",
+      "src": "트렌드어워드",
+      "say": "그래서 서로의 일상을 두고, 장난스럽게 묻는 말이 됐어요."
+    }
+  ],
+  "end": {
+    "label": "우리가 써도 될까?",
+    "icon": "🎧",
+    "ok": "가족, 친구와 웃으며",
+    "no": "힘들어하는 사람에게",
+    "ask": "꿈꾸던 어른이 됐다? 아직이다?<br>댓글로 알려 주세요",
+    "say": "웃으며 물을 땐 좋지만, 힘들어하는 사람에겐 참으세요. 주간경향과 트렌드어워드 설명이었습니다. 꿈꾸던 어른이 됐는지 댓글로 알려 주세요. 자, 아들의 문자를 다시 볼까요?"
+  },
+  "sources": [
+    "주간경향(2026년 11월 13일): https://weekly.khan.co.kr/article/202611132235001",
+    "뉴닉: https://newneek.co/@newneek/article/48675",
+    "Trend A Word #659: https://maily.so/trendaword"
+  ]
+}

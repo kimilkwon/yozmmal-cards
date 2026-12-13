@@ -1,0 +1,56 @@
+{
+  "handle": "@yozmmal",
+  "tag": "요즘 왜 난리?",
+  "topic": "73승 2패",
+  "accent": "#A78BFF",
+  "hook": {
+    "title": "73승 2패?",
+    "chat": {
+      "room": "우리 가족",
+      "from": "딸",
+      "avatar": "👧",
+      "msg": "엄마, 올해 <b>73번</b> 이기고<br>2번만 진 선수가 있대",
+      "reply": "…누군데?"
+    },
+    "say": "올해 일흔세 번 이기고, 딱 두 번 진 선수. 마지막 대회에선 무슨 일이 있었을까요?"
+  },
+  "scenes": [
+    {
+      "photo": "data/photos/shuttlecock_on_racket.jpg",
+      "cap": "배드민턴 (자료 사진)",
+      "head": "주인공은 안세영",
+      "sub": "배드민턴 여자 단식, 2026년 73승 2패",
+      "src": "올림픽 공식 사이트 · 데일리안",
+      "say": "주인공은, 배드민턴의 안세영 선수예요."
+    },
+    {
+      "photo": "data/photos/shuttlecocks_racket_grass.jpg",
+      "cap": "배드민턴 (자료 사진)",
+      "head": "우승만 11번",
+      "sub": "한 시즌 최다 우승 기록과 같은 숫자",
+      "src": "올림픽 공식 사이트 · 데일리안",
+      "say": "올해 우승만 열한 번, 한 시즌 최다 우승 기록과 같습니다."
+    },
+    {
+      "photo": "data/photos/badminton_rackets_lawn.jpg",
+      "cap": "배드민턴 (자료 사진)",
+      "head": "마지막 대회는 아쉬움",
+      "sub": "월드투어 파이널스 준결승에 오르지 못함",
+      "src": "올림픽 공식 사이트 · 뉴스핌",
+      "say": "다만 마지막 대회 월드투어 파이널스에서는, 준결승에 오르지 못했어요."
+    }
+  ],
+  "end": {
+    "label": "한 줄 정리",
+    "icon": "🏸",
+    "verdict": "73승 2패, 우승 11번",
+    "ask": "올해 경기 봤다? 못 봤다?<br>댓글로 알려 주세요",
+    "say": "마지막은 아쉬웠지만, 칠십삼 승 이 패의 대단한 한 해였습니다. 올림픽 공식 사이트와 데일리안 보도였습니다. 경기를 봤는지 댓글로 알려 주세요. 자, 딸의 문자를 다시 볼까요?"
+  },
+  "sources": [
+    "올림픽 공식 사이트(2026년 12월 11일): https://www.olympics.com/ko/news/team-korea-group-stage-final-results-semis-preview-badminton-bwf-world-tour-finals-2026",
+    "데일리안: https://www.dailian.co.kr/news/view/1725197/",
+    "뉴스핌: https://newspim.com/news/view/20261212000028",
+    "KBC광주방송: https://news.ikbc.co.kr/article/view/kbc202612090041"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "handle": "@yozmmal",
+  "tag": "오늘의 요즘말",
+  "topic": "푸데푸데",
+  "accent": "#FF5FA2",
+  "hook": {
+    "title": "푸데푸데?",
+    "chat": {
+      "room": "우리 가족",
+      "from": "딸",
+      "avatar": "👧",
+      "msg": "엄마, 나 귤 까먹고<br><b>푸데푸데</b> 할게",
+      "reply": "…뭘 한다고?"
+    },
+    "say": "딸이 귤 까먹고, 푸데푸데 하겠답니다. 말려야 할까요?"
+  },
+  "scenes": [
+    {
+      "photo": "data/photos/kitten_sleeping_curled.jpg",
+      "cap": "자료 사진",
+      "head": "쿨쿨 자는 모습",
+      "sub": "동물이 꿀잠 자는 모습을 흉내 낸 말",
+      "src": "육아위키 · 트렌드어워드",
+      "say": "푸데푸데는, 동물이 꿀잠 자는 모습을 흉내 낸 말이에요."
+    },
+    {
+      "photo": "data/photos/kitten_sleeping_blanket.jpg",
+      "cap": "자료 사진",
+      "head": "잠든 동물에서 시작",
+      "sub": "잠든 동물을 귀엽게 표현하다 생긴 말",
+      "src": "트렌드어워드 · 육아위키",
+      "say": "잠든 동물을 귀엽게 표현하다가, 퍼진 말로 알려져 있어요."
+    },
+    {
+      "photo": "data/photos/cat_sleeping_face.jpg",
+      "cap": "자료 사진",
+      "head": "사람이 잘 때도 써요",
+      "sub": "\"푸데푸데 하고 싶다\"는 자고 싶다는 뜻",
+      "src": "육아위키 · 트렌드어워드",
+      "say": "그래서 사람도, 푹 자겠다는 뜻으로 씁니다."
+    }
+  ],
+  "end": {
+    "label": "우리가 써도 될까?",
+    "icon": "😴",
+    "ok": "집, 가족, 친구 사이",
+    "no": "회의 중, 업무 보고",
+    "ask": "들어본 적 있다? 없다?<br>댓글로 알려 주세요",
+    "say": "가족이나 친구 사이엔 귀엽게 써도 되고, 회의나 보고 자리에선 참으세요. 육아위키와 트렌드어워드 설명이었습니다. 들어본 적 있는지 댓글로 알려 주세요. 자, 딸의 문자를 다시 볼까요?"
+  },
+  "sources": [
+    "육아위키: https://www.yugacrew.com/yugawiki/%ED%91%B8%EB%8D%B0%ED%91%B8%EB%8D%B0",
+    "Trend A Word #360: https://maily.so/trendaword/posts/w6ovleppzk5",
+    "다음 뉴스(귤 까먹고 푸데푸데): https://v.daum.net/v/tCYR2jJqLm"
+  ]
+}

@@ -81,3 +81,12 @@
 - glasses_open_book.jpg: "Reading Glasses & Book", None, CC0, https://www.rawpixel.com/image/5969505/reading-glasses-book
 - pen_sketch_notebook.jpg: "Doodling...", athrasher, CC0, https://www.flickr.com/photos/56544547@N00/4104503449
 - glasses_book_teacup.jpg: "Reading Glasses Book", None, CC0, https://www.rawpixel.com/image/5967226/reading-glasses-book
+- kitten_sleeping_curled.jpg: "June 8: Calico Kitten", allisonmeier, 퍼블릭 도메인, https://www.flickr.com/photos/7527891@N04/540833164
+- kitten_sleeping_blanket.jpg: "Life is pretty good", andymiccone, CC0, https://www.flickr.com/photos/129822560@N05/16696030199
+- cat_sleeping_face.jpg: "Fluffy Dreams", andymiccone, CC0, https://www.flickr.com/photos/129822560@N05/37109627672
+- shuttlecock_on_racket.jpg: "Free badminton racket shuttlecock image", None, CC0, https://www.rawpixel.com/image/5914299/image-public-domain-shadow-blue
+- shuttlecocks_racket_grass.jpg: "Free badminton racket shuttlecock grass", None, CC0, https://www.rawpixel.com/image/5912643/image-public-domain-blue-green
+- badminton_rackets_lawn.jpg: "Free badminton racket shuttlecock image", None, CC0, https://www.rawpixel.com/image/5922637/photo-image-public-domain-shadow-blue
+- headphones_white_table.jpg: "Koss headphones", Abdulla Al Muhairi, CC0, https://www.flickr.com/photos/57866029@N00/52459692877
+- microphone_stage_bokeh.jpg: "Microphone", freestocks.org, CC0, https://www.flickr.com/photos/135396164@N05/25862728632
+- laptop_notebook_wood_desk.jpg: "Apple Laptop Computer with Headphones, Camera, and Open Notebook", Image Catalog, CC0, https://www.flickr.com/photos/132795455@N08/17652700524
