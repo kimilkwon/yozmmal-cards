@@ -1,0 +1,64 @@
+{
+  "handle": "@yozmmal",
+  "tag": "요즘 왜 난리?",
+  "topic": "치이카와 해피밀",
+  "accent": "#FF9A3D",
+  "hook": {
+    "title": "새벽 4시 줄?",
+    "chat": {
+      "room": "가족 톡",
+      "from": "딸",
+      "avatar": "🙂",
+      "msg": "아빠, 나 새벽 4시에<br><b>햄버거 가게</b> 줄 설 거야",
+      "reply": "…새벽 4시에?"
+    },
+    "say": "딸이 새벽 네 시에 햄버거 가게에 줄을 선답니다. 대체 왜일까요?"
+  },
+  "scenes": [
+    {
+      "photo": "data/photos/burgers_wood_board.jpg",
+      "cap": "자료 사진",
+      "head": "장난감 때문이에요",
+      "sub": "일본 캐릭터 '치이카와' 어린이 세트",
+      "src": "시사저널 · 지디넷코리아",
+      "say": "어린이 세트에 든, 캐릭터 장난감 때문입니다."
+    },
+    {
+      "photo": "data/photos/street_lamps_night_mist.jpg",
+      "cap": "자료 사진",
+      "head": "새벽 4시 판매 시작",
+      "sub": "12월 10일 국내 첫 출시, 1차 4종",
+      "src": "지디넷코리아 · 시사저널",
+      "say": "지난 십 일 새벽 네 시, 국내에서 처음 판매를 시작했어요."
+    },
+    {
+      "photo": "data/photos/queue_bicycle_street.jpg",
+      "cap": "자료 사진",
+      "head": "첫날 곳곳에서 품절",
+      "sub": "많은 매장에서 준비 물량이 동남",
+      "src": "시사저널 · 더팩트",
+      "say": "첫날부터 사람이 몰려, 많은 매장에서 물량이 동났습니다."
+    },
+    {
+      "photo": "data/photos/french_fries_closeup.jpg",
+      "cap": "자료 사진",
+      "head": "17일에 2차 4종",
+      "sub": "회사는 판매 방식 변경을 검토 중",
+      "src": "더팩트 · 지디넷코리아",
+      "say": "십칠 일에는 나머지 네 종이 나오고, 회사는 판매 방식을 검토하고 있어요."
+    }
+  ],
+  "end": {
+    "label": "한 줄 정리",
+    "icon": "🍔",
+    "verdict": "장난감 오픈런",
+    "ask": "장난감 때문에 줄 서 봤다? 없다?<br>댓글로 알려 주세요",
+    "say": "햄버거가 아니라, 장난감을 향한 오픈런이었습니다. 시사저널과 지디넷코리아 보도였습니다. 줄 서 본 적 있는지 댓글로 알려 주세요. 자, 딸의 문자를 다시 볼까요?"
+  },
+  "sources": [
+    "지디넷코리아(2026년 12월 10일): https://zdnet.co.kr/view/?no=20261210095336",
+    "시사저널: https://www.sisajournal.com/news/articleView.html?idxno=397288",
+    "더팩트: https://news.tf.co.kr/read/economy/2399973.htm",
+    "머니투데이(2026년 12월 11일): https://www.mt.co.kr/article/2026121113543556110"
+  ]
+}

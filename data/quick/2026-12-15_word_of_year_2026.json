@@ -1,0 +1,65 @@
+{
+  "handle": "@yozmmal",
+  "tag": "요즘 왜 난리?",
+  "topic": "올해의 단어 2026",
+  "accent": "#A78BFF",
+  "hook": {
+    "title": "올해의 단어?",
+    "chat": {
+      "room": "동창 톡",
+      "from": "친구",
+      "avatar": "🙂",
+      "msg": "야, 올해의 단어가<br><b>'사람'</b>이래",
+      "reply": "…사람이 왜?"
+    },
+    "say": "올해의 단어로 사람이 뽑혔답니다. 흔한 말이 왜 뽑혔을까요?"
+  },
+  "scenes": [
+    {
+      "photo": "data/photos/scrabble_board_game.jpg",
+      "cap": "자료 사진",
+      "head": "케임브리지는 '휴먼'",
+      "sub": "'사람의'라는 뜻의 흔한 영어 단어",
+      "src": "케임브리지 · 스미스소니언",
+      "say": "케임브리지 사전이, 올해의 단어로 휴먼을 골랐어요."
+    },
+    {
+      "photo": "data/photos/tin_robots_toys.jpg",
+      "cap": "자료 사진",
+      "head": "옥스퍼드는 '슬로파간다'",
+      "sub": "AI로 만든 조잡한 선전물이라는 뜻",
+      "src": "뉴스위크 · 스미스소니언",
+      "say": "옥스퍼드는, 인공지능으로 만든 조잡한 선전물을 뜻하는 말을 뽑았습니다."
+    },
+    {
+      "photo": "data/photos/magnifier_on_open_book.jpg",
+      "cap": "자료 사진",
+      "head": "콜린스는 '모깅'",
+      "sub": "남보다 돋보인다는 뜻의 유행어",
+      "src": "스미스소니언 · 워드파인더",
+      "say": "콜린스 사전은, 남보다 돋보인다는 뜻의 모깅을 골랐고요."
+    },
+    {
+      "photo": "data/photos/leather_books_shelf.jpg",
+      "cap": "자료 사진",
+      "head": "딕셔너리닷컴은 '맥싱'",
+      "sub": "무엇이든 최대한 끌어올린다는 말",
+      "src": "CBS 뉴스 · 스미스소니언",
+      "say": "딕셔너리닷컴은, 최대한 끌어올린다는 뜻의 맥싱이었습니다."
+    }
+  ],
+  "end": {
+    "label": "한 줄 정리",
+    "icon": "📖",
+    "verdict": "AI 시대의 '사람'",
+    "ask": "내가 뽑는 올해의 단어는?<br>댓글로 알려 주세요",
+    "say": "인공지능 이야기가 많았던 해에, 사람이 뽑혔습니다. 케임브리지 사전 발표와 스미스소니언 보도였습니다. 여러분의 올해의 단어를 댓글로 알려 주세요. 자, 친구의 문자를 다시 볼까요?"
+  },
+  "sources": [
+    "케임브리지 사전(2026년 11월 18일): https://dictionaryblog.cambridge.org/2026/11/18/word-of-the-year-2026/",
+    "스미스소니언 매거진: https://www.smithsonianmag.com/smart-news/the-2026-words-of-the-year-are-here-from-slopaganda-to-maxxing-the-choices-highlight-angst-in-the-age-of-ai-180989992/",
+    "뉴스위크: https://newsweek.com/oxford-word-of-the-year-2026-12771061",
+    "CBS 뉴스: https://www.cbsnews.com/news/maxxing-2026-word-of-the-year-dictionary/",
+    "워드파인더: https://www.thewordfinder.com/blog/word-of-the-year/"
+  ]
+}

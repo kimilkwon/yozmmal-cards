@@ -1,0 +1,57 @@
+{
+  "handle": "@yozmmal",
+  "tag": "오늘의 요즘말",
+  "topic": "느좋",
+  "accent": "#FF5FA2",
+  "hook": {
+    "title": "느좋?",
+    "chat": {
+      "room": "마케팅팀 단톡방",
+      "from": "막내 사원",
+      "avatar": "🙂",
+      "msg": "팀장님, 오늘 넥타이<br><b>느좋</b>이에요",
+      "reply": "…오타인가?"
+    },
+    "say": "막내가 넥타이를 보고 느좋이랍니다. 칭찬일까요, 오타일까요?"
+  },
+  "scenes": [
+    {
+      "photo": "data/photos/neckties_colorful.jpg",
+      "cap": "자료 사진",
+      "head": "느낌 좋다",
+      "sub": "'느낌 좋다'를 두 글자로 줄인 말",
+      "src": "Trend A Word · 육아위키",
+      "say": "느좋은, 느낌 좋다를 줄인 말이에요."
+    },
+    {
+      "photo": "data/photos/window_nook_mug.jpg",
+      "cap": "자료 사진",
+      "head": "느좋 카페, 느좋 노래",
+      "sub": "명사 앞에 붙여 분위기를 칭찬",
+      "src": "Trend A Word · 탈리",
+      "say": "느좋 카페, 느좋 노래처럼, 분위기를 칭찬할 때 붙여 써요."
+    },
+    {
+      "photo": "data/photos/turntable_needle_rainbow.jpg",
+      "cap": "자료 사진",
+      "head": "2024년 여름부터 유행",
+      "sub": "지금도 많이 쓰이는 말로 소개",
+      "src": "Trend A Word",
+      "say": "이천이십사년 여름에 소개된 뒤, 지금도 많이 쓰이는 말입니다."
+    }
+  ],
+  "end": {
+    "label": "우리가 써도 될까?",
+    "icon": "✨",
+    "ok": "옷·카페·노래 칭찬",
+    "no": "보고서·공식 문서",
+    "ask": "느좋, 써 본 적 있다? 없다?<br>댓글로 알려 주세요",
+    "say": "옷이나 카페를 칭찬할 땐 써도 되고, 보고서에는 참으세요. 트렌드 어 워드와 육아위키를 참고했습니다. 써 본 적 있는지 댓글로 알려 주세요. 자, 막내의 문자를 다시 볼까요?"
+  },
+  "sources": [
+    "Trend A Word #334(2024년 8월): https://maily.so/trendaword/posts/5xrxk9pqo2v",
+    "Trend A Word 신조어 테스트 정답지: https://maily.so/trendaword/posts/knrjpd51rld",
+    "육아위키: https://www.yugacrew.com/yugawiki/%EB%8A%90%EC%A2%8B",
+    "탈리: https://tali.kr/%EB%8A%90%EC%A2%8B"
+  ]
+}

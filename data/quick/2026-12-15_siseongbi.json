@@ -1,0 +1,56 @@
+{
+  "handle": "@yozmmal",
+  "tag": "오늘의 요즘말",
+  "topic": "시성비",
+  "accent": "#5CC8FF",
+  "hook": {
+    "title": "시성비?",
+    "chat": {
+      "room": "가족 톡",
+      "from": "딸",
+      "avatar": "🙂",
+      "msg": "엄마, 그 드라마<br>요약본으로 봐. <b>시성비</b> 좋아",
+      "reply": "…시성비?"
+    },
+    "say": "딸이 드라마를 요약본으로 보랍니다. 시성비가 좋다는데, 무슨 말일까요?"
+  },
+  "scenes": [
+    {
+      "photo": "data/photos/stopwatch_vintage.jpg",
+      "cap": "자료 사진",
+      "head": "시간 대비 성능",
+      "sub": "가성비의 '가격' 자리에 '시간'",
+      "src": "뉴시스 · 레이디경향",
+      "say": "시성비는, 들인 시간에 비해 얻는 게 많다는 뜻이에요."
+    },
+    {
+      "photo": "data/photos/kitchen_builtin_microwave.jpg",
+      "cap": "자료 사진",
+      "head": "2배속·요약본",
+      "sub": "빨리 감기, 간편식, 줄 서기 대행",
+      "src": "뉴시스 · 레이디경향",
+      "say": "두 배속 시청이나 요약본, 간편식이 대표적인 예입니다."
+    },
+    {
+      "photo": "data/photos/hourglass_pink_clock.jpg",
+      "cap": "자료 사진",
+      "head": "일본 '타이파'와 같은 말",
+      "sub": "'타임 퍼포먼스'를 줄인 일본 유행어",
+      "src": "레이디경향 · 뉴시스",
+      "say": "일본의 타이파와 같은 뜻으로 알려져 있어요."
+    }
+  ],
+  "end": {
+    "label": "우리가 써도 될까?",
+    "icon": "⏱️",
+    "ok": "시간 아낀 이야기, 편한 대화",
+    "no": "정성 들인 선물·음식 앞",
+    "ask": "드라마, 정주행? 요약본?<br>댓글로 알려 주세요",
+    "say": "시간을 아낀 이야기엔 써도 되고, 정성 들인 음식 앞에선 참으세요. 뉴시스와 레이디경향 보도였습니다. 정주행인지 요약본인지 댓글로 알려 주세요. 자, 딸의 문자를 다시 볼까요?"
+  },
+  "sources": [
+    "뉴시스(2023년 12월 21일): https://www.newsis.com/view/NISX20231221_0002567540",
+    "레이디경향(2023년 11월 9일): https://lady.khan.co.kr/cooking/article/202311091100011",
+    "육아위키: https://www.yugacrew.com/yugawiki/%EC%8B%9C%EC%84%B1%EB%B9%84"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "handle": "@yozmmal",
+  "tag": "요즘 왜 난리? 깊게 보기",
+  "topic": "실버 팰리스",
+  "accent": "#3FE0A5",
+  "hook": {
+    "title": "탐정 시작?",
+    "chat": {
+      "room": "가족 톡",
+      "from": "아들",
+      "avatar": "🙂",
+      "msg": "아빠, 나 오늘부터<br><b>탐정</b> 일 시작했어",
+      "reply": "…취업했니?"
+    },
+    "say": "아들이 오늘부터 탐정 일을 한답니다. 취업한 걸까요?"
+  },
+  "scenes": [
+    {
+      "photo": "data/photos/game_controllers_four.jpg",
+      "cap": "자료 사진",
+      "head": "새 게임 '실버 팰리스'",
+      "sub": "12월 14일 전 세계 동시 출시",
+      "src": "지디넷코리아 · 게임메카",
+      "say": "취업이 아니라, 십사 일에 나온 새 게임 이야기예요."
+    },
+    {
+      "photo": "data/photos/magnifier_old_book_warm.jpg",
+      "cap": "자료 사진",
+      "head": "탐정이 되어 사건 조사",
+      "sub": "넓은 도시를 돌아다니는 추리 액션",
+      "src": "게임메카 · 지디넷코리아",
+      "say": "탐정이 되어, 도시를 돌아다니며 사건을 조사하는 게임입니다."
+    },
+    {
+      "photo": "data/photos/foggy_lamp_street.jpg",
+      "cap": "자료 사진",
+      "head": "배경은 옛 영국풍 도시",
+      "sub": "빅토리아 시대에서 따온 '실버니아'",
+      "src": "게임메카 · 지디넷코리아",
+      "say": "배경은, 옛 영국 분위기의 가상 도시예요."
+    },
+    {
+      "photo": "data/photos/phone_night_sky.jpg",
+      "cap": "자료 사진",
+      "head": "사전예약 3,500만 명",
+      "sub": "PC·게임기·휴대전화 합산, 회사 발표",
+      "src": "지디넷코리아 · 파이낸셜신문",
+      "say": "나오기 전에 미리 신청한 사람이, 회사 발표로 삼천오백만 명입니다."
+    },
+    {
+      "photo": "data/photos/laptop_keyboard_white.jpg",
+      "cap": "자료 사진",
+      "head": "휴대전화·PC·게임기 모두",
+      "sub": "안드로이드·아이폰·PC·PS5 동시 출시",
+      "src": "지디넷코리아 · 게임메카",
+      "say": "휴대전화와 피시, 게임기에서 모두 할 수 있어요."
+    }
+  ],
+  "end": {
+    "label": "한 줄 정리",
+    "icon": "🔍",
+    "verdict": "게임 속 탐정",
+    "ask": "추리 게임, 해 봤다? 처음 듣는다?<br>댓글로 알려 주세요",
+    "say": "탐정은, 게임 속 직업이었습니다. 지디넷코리아와 게임메카 보도였습니다. 추리 게임을 해 봤는지 댓글로 알려 주세요. 자, 아들의 문자를 다시 볼까요?"
+  },
+  "sources": [
+    "지디넷코리아(2026년 12월 14일): https://zdnet.co.kr/view/?no=20261214165215",
+    "게임메카: https://www.gamemeca.com/view.php?gid=1785184",
+    "파이낸셜신문: https://www.efnews.co.kr/news/articleView.html?idxno=134711",
+    "인벤: https://www.inven.co.kr/webzine/news/?news=324284"
+  ]
+}

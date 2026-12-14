@@ -106,3 +106,27 @@
 - bagel_plate.jpg: "Pac Bagel", cogdogblog, CC0, https://www.flickr.com/photos/37996646802@N01/4582750395
 - office_desk_empty_chair.jpg: "My office", Kim Siever, 퍼블릭 도메인, https://www.flickr.com/photos/57873306@N00/2452359825
 - alarm_clock_retro.jpg: "Small Decorative Alarm Clock", Image Catalog, CC0, https://www.flickr.com/photos/132795455@N08/20979939428
+- stopwatch_vintage.jpg: "Stopwatch Time", James Sutton, CC0, https://stocksnap.io/photo/stopwatch-time-BS8YSPFEGT
+- kitchen_builtin_microwave.jpg: "Modern white kitchen", None, CC0, https://www.rawpixel.com/image/6042998/photo-image-public-domain-house-kitchen
+- hourglass_pink_clock.jpg: "None", None, CC0, https://www.rawpixel.com/image/5949846/free-public-domain-cc0-photo
+- neckties_colorful.jpg: "Neckties. Free public domain CC0", None, CC0, https://www.rawpixel.com/image/6034740/neckties-free-public-domain-cc0-photo
+- window_nook_mug.jpg: "Cozy cafe coffe time relaxing", None, CC0, https://www.rawpixel.com/image/3302966/free-photo-image-living-room-apparel-automobile
+- turntable_needle_rainbow.jpg: "SABA vinyl record player, location", None, CC0, https://www.rawpixel.com/image/6113017/photo-image-public-domain-vintage-logo
+- burgers_wood_board.jpg: "Hamburgers", niklasrhose, CC0, https://www.flickr.com/photos/125178378@N02/15017552912
+- street_lamps_night_mist.jpg: "None", None, CC0, https://www.rawpixel.com/image/5942331/free-public-domain-cc0-photo
+- queue_bicycle_street.jpg: "Long queue", freestocks.org, CC0, https://www.flickr.com/photos/135396164@N05/27705649093
+- french_fries_closeup.jpg: "패스트푸드 감자튀김 Fastfood French fries", CC0photo, CC0, https://www.flickr.com/photos/137346712@N07/25434078495
+- scrabble_board_game.jpg: "Scrabble, Finally I Win a Game!", moonjazz, 퍼블릭 도메인, https://www.flickr.com/photos/8398907@N02/4245488334
+- tin_robots_toys.jpg: "Robot toy", None, CC0, https://www.rawpixel.com/image/6033267/robot-toy-free-public-domain-cc0-photo
+- magnifier_on_open_book.jpg: "2196-book-magnifying-glass", BU Rennes 2, CC0, https://www.flickr.com/photos/59505333@N03/17794651543
+- leather_books_shelf.jpg: "Old books library, our own", Tong, CC0, https://www.rawpixel.com/image/4062296/photo-image-aesthetic-botanical-les-roses
+- soccer_ball_pitch.jpg: "Soccer Ball", Michal Jarmoluk, CC0, https://stocksnap.io/photo/soccer-ball-1Q2U0J72YG
+- stadium_empty_pitch.jpg: "Soccer Ball", Michal Jarmoluk, CC0, https://stocksnap.io/photo/soccer-ball-FN9W4V6TK5
+- goal_sunset.jpg: "Free soccer goal grass field", None, CC0, https://www.rawpixel.com/image/5910835/image-light-public-domain-sun
+- baseball_bat_plain.jpg: "Baseball bat clipart, illustration vector", None, CC0, https://www.rawpixel.com/image/7199285/vector-public-domain-illustrations
+- microphone_audience_dark.jpg: "Project 365 #169: 180609 Somebody PLEASE Pick Up That Phone!", comedy_nose, 퍼블릭 도메인, https://www.flickr.com/photos/23408922@N07/3638971241
+- game_controllers_four.jpg: "Game Controllers", Ted Mielczarek, CC0, https://www.flickr.com/photos/49243838@N00/11241518385
+- magnifier_old_book_warm.jpg: "None", None, CC0, https://www.rawpixel.com/image/5960475/free-public-domain-cc0-photo
+- foggy_lamp_street.jpg: "Industrial buildings dusk raining evening", None, CC0, https://www.rawpixel.com/image/3298505/free-photo-image-architecture-asphalt-building
+- phone_night_sky.jpg: "Keep Moving", jonas.svidras, CC0, https://www.flickr.com/photos/140330936@N02/39608400995
+- laptop_keyboard_white.jpg: "78 Keys", cogdogblog, CC0, https://www.flickr.com/photos/37996646802@N01/4328620361

@@ -1,0 +1,72 @@
+{
+  "handle": "@yozmmal",
+  "tag": "요즘 왜 난리? 깊게 보기",
+  "topic": "올해를 빛낸 스포츠선수",
+  "accent": "#C4F53A",
+  "hook": {
+    "title": "10년째 1위?",
+    "chat": {
+      "room": "회사 동기 톡",
+      "from": "동기",
+      "avatar": "🙂",
+      "msg": "올해도 1위는<br><b>그 선수</b>래. 10년째",
+      "reply": "…누구?"
+    },
+    "say": "십 년째 일 위를 지킨 선수가 있답니다. 누구일까요?"
+  },
+  "scenes": [
+    {
+      "photo": "data/photos/soccer_ball_pitch.jpg",
+      "cap": "자료 사진",
+      "head": "손흥민, 10년 연속 1위",
+      "sub": "한국갤럽 '올해를 빛낸 스포츠선수'",
+      "src": "쿠키뉴스 · MK스포츠",
+      "say": "한국갤럽 조사에서, 손흥민 선수가 십 년 연속 일 위에 올랐어요."
+    },
+    {
+      "photo": "data/photos/stadium_empty_pitch.jpg",
+      "cap": "자료 사진",
+      "head": "응답자 59.2%가 선택",
+      "sub": "두 명까지 답하는 방식 (2026년 조사)",
+      "src": "창업일보 · 쿠키뉴스",
+      "say": "응답자 열 명 가운데 여섯 명꼴로, 손흥민을 꼽았습니다."
+    },
+    {
+      "photo": "data/photos/goal_sunset.jpg",
+      "cap": "자료 사진",
+      "head": "2·3위는 0.3%p 차",
+      "sub": "이강인 23.2%, 안세영 22.9%",
+      "src": "창업일보 · 쿠키뉴스",
+      "say": "이 위 이강인과 삼 위 안세영은, 영 점 삼 퍼센트포인트 차이였어요."
+    },
+    {
+      "photo": "data/photos/baseball_bat_plain.jpg",
+      "cap": "이해를 돕는 그림",
+      "head": "야구 1위는 김도영",
+      "sub": "8.7%로 전체 4위",
+      "src": "서플 · 창업일보",
+      "say": "야구 선수 가운데서는, 김도영이 전체 사 위로 가장 높았습니다."
+    },
+    {
+      "photo": "data/photos/microphone_audience_dark.jpg",
+      "cap": "자료 사진",
+      "head": "전국 1,753명 면접 조사",
+      "sub": "11월 12일~12월 2일, 만 13세 이상",
+      "src": "쿠키뉴스 · 창업일보",
+      "say": "전국 만 십삼 세 이상 천칠백오십삼 명에게, 직접 물은 결과입니다."
+    }
+  ],
+  "end": {
+    "label": "한 줄 정리",
+    "icon": "⚽",
+    "verdict": "10년째 손흥민",
+    "ask": "내가 뽑는 올해의 선수는?<br>댓글로 알려 주세요",
+    "say": "십 년째, 답은 손흥민이었습니다. 한국갤럽 조사를 전한 쿠키뉴스와 창업일보 보도였습니다. 여러분이 뽑는 올해의 선수를 댓글로 알려 주세요. 자, 동기의 문자를 다시 볼까요?"
+  },
+  "sources": [
+    "쿠키뉴스(2026년 12월 14일): https://www.kukinews.com/article/view/kuk202612140162",
+    "MK스포츠: https://www.mksports.co.kr/news/sports/12233624",
+    "창업일보: https://www.news33.net/news/articleView.html?idxno=119952",
+    "서플: https://supple.kr/news/cmxmvihnzbvfzvrxh0uox2q8i"
+  ]
+}
