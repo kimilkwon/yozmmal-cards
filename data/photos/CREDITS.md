@@ -104,3 +104,5 @@
 - paper_cups_hands.jpg: "Coffee Cup", Senior Living, CC0, https://stocksnap.io/photo/coffee-cup-KBPLPXZBRB
 - fish_cake_cabbage_dish.jpg: "Stir-fried Cabbages with Fish Cake", chooyutshing, 퍼블릭 도메인, https://www.flickr.com/photos/25802865@N08/55570911652
 - bagel_plate.jpg: "Pac Bagel", cogdogblog, CC0, https://www.flickr.com/photos/37996646802@N01/4582750395
+- office_desk_empty_chair.jpg: "My office", Kim Siever, 퍼블릭 도메인, https://www.flickr.com/photos/57873306@N00/2452359825
+- alarm_clock_retro.jpg: "Small Decorative Alarm Clock", Image Catalog, CC0, https://www.flickr.com/photos/132795455@N08/20979939428

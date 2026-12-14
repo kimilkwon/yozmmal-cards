@@ -1,0 +1,69 @@
+{
+  "handle": "@yozmmal",
+  "tag": "오늘의 요즘말",
+  "topic": "와졌어요",
+  "accent": "#C4F53A",
+  "audio": "data/audio/2026-12-14_wajyeosseo.m4a",
+  "duration": 22.77,
+  "times": {
+    "hook": 0.0,
+    "s0": 5.6,
+    "s1": 9.2,
+    "end": 13.3,
+    "outro": 19.75
+  },
+  "hook": {
+    "title": "와졌어요?",
+    "chat": {
+      "room": "영업팀 단톡방",
+      "from": "신입 사원",
+      "avatar": "🙂",
+      "msg": "부장님, 저 회사<br><b>와졌어요</b> ㅠㅠ",
+      "reply": "와졌어?<br>누가 데려다줬어?",
+      "reply_at": 2.9
+    },
+    "say": "부장님, 저 회사 와졌어요. 와졌어? 누가 데려다줬어?"
+  },
+  "scenes": [
+    {
+      "photo": "data/photos/office_desk_empty_chair.jpg",
+      "cap": "자료 사진",
+      "head": "어쩌다 보니 와 버렸다",
+      "sub": "내가 온 게 아니라, 저절로 와졌다는 뜻",
+      "src": "럭키비키모아 신조어 정리",
+      "say": "내가 온 게 아니라, 어쩌다 보니 와 버렸다는 뜻이에요."
+    },
+    {
+      "photo": "data/photos/alarm_clock_retro.jpg",
+      "cap": "자료 사진",
+      "head": "월요일 아침 그 기분",
+      "sub": "가기 싫은데 몸이 먼저 도착",
+      "src": "럭키비키모아 신조어 정리",
+      "say": "가기 싫은데 몸이 먼저 도착한, 월요일 아침 그 기분이죠."
+    }
+  ],
+  "end": {
+    "label": "부장님이 써도 될까요?",
+    "icon": "🏢",
+    "ok": "동료끼리 공감할 때",
+    "no": "진지한 보고 자리",
+    "ok_at": 15.0,
+    "no_at": 17.0,
+    "say": "판정은 친한 사이만. 동료끼리 공감용은 오케이, 진지한 보고 자리에서는 쓰면 안 돼요."
+  },
+  "outro": {
+    "chat": {
+      "room": "영업팀 단톡방",
+      "from": "신입 사원",
+      "avatar": "🙂",
+      "msg": "부장님, 저 회사<br><b>와졌어요</b> ㅠㅠ",
+      "reply": "저도 와졌네요 ㅋㅋ<br>커피 한잔하시죠",
+      "reply_at": 19.85,
+      "ask": "여러분은 어떻게<br>답하시겠어요?"
+    },
+    "say": "저도 와졌네요. 커피 한잔하시죠."
+  },
+  "sources": [
+    "럭키비키모아 2026 신조어 모음: https://luckyvicky.moamoang.co.kr/trends/slang/"
+  ]
+}

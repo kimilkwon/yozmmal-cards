@@ -12,7 +12,7 @@ const FPS = 30;
 const base = path.basename(src, '.json');
 const YT = process.argv.includes('--youtube');
 const outBase = YT ? path.join(__dirname, 'data', 'youtube', base) : src.replace(/\.json$/, '');
-if (YT) { fs.mkdirSync(path.dirname(outBase), { recursive: true }); d.end.say = d.end.say.replace('팔로우해 주세요', '구독해 주세요'); }
+if (YT) { fs.mkdirSync(path.dirname(outBase), { recursive: true }); d.end.say = (d.end.say || '').replace('팔로우해 주세요', '구독해 주세요'); }
 if (d.scenes.some(s => !s.src)) throw new Error('모든 컷에 src(출처)가 있어야 합니다. 근거 없이는 만들지 않습니다.');
 const tmp = path.join(path.dirname(src), '.tts_' + base);
 const useVoice = !process.argv.includes('--silent') && fs.existsSync(path.join(__dirname, 'tts_model', 'voice.bin'));
@@ -20,9 +20,11 @@ const img = (f) => 'data:image/jpeg;base64,' + fs.readFileSync(path.join(__dirna
 
 // ---- 음성 (조금 빠르게) ----
 fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp, { recursive: true });
-const parts = [['hook', d.hook.say], ...d.scenes.map((s, i) => ['s' + i, s.say]), ['end', d.end.say]];
+const parts = [['hook', d.hook.say], ...d.scenes.map((s, i) => ['s' + i, s.say]), ['end', d.end.say], ...(d.outro ? [['outro', d.outro.say || '']] : [])];
+// 대본에 audio(녹음 파일)와 times(컷별 시작 초)가 있으면 음성을 새로 만들지 않고 그 소리에 화면을 맞춥니다.
+const EXT = !!d.audio;
 let dur = {};
-if (useVoice) {
+if (useVoice && !EXT) {
   fs.writeFileSync(path.join(tmp, 'lines.json'), JSON.stringify(parts.map(([id, say]) => ({ id, say, sid: d.voice_sid ?? 1, speed: d.voice_speed || 1.25, tempo: d.voice_tempo || 1.0, raw: !d.voice_tempo }))));
   dur = JSON.parse(execFileSync('python3', ['-I', path.join(__dirname, 'tts.py'), path.join(__dirname, 'tts_model'),
     path.join(tmp, 'lines.json'), tmp], { stdio: ['ignore', 'pipe', 'inherit'] }).toString());
@@ -33,11 +35,15 @@ const D = (id) => (dur[id] !== undefined ? dur[id] : 0.8 + 0.07 * [...parts.find
 const GAP = 0.22;
 let t = 0.15; const at = {};
 for (const [id] of parts) { at[id] = t; t += D(id) + GAP; }
-const duration = t + 0.7;
+if (EXT) for (const [id] of parts) { if (d.times[id] === undefined) throw new Error('times.' + id + ' 가 없습니다'); at[id] = d.times[id]; }
+const duration = EXT ? d.duration : t + 0.7;
+if (EXT) parts.forEach(([id], i) => { dur[id] = (i < parts.length - 1 ? at[parts[i + 1][0]] : duration) - at[id]; });
 const until = (id) => { const i = parts.findIndex(p => p[0] === id); return i < parts.length - 1 ? at[parts[i + 1][0]] : duration + 1; };
 
 const audio = path.join(tmp, 'mix.wav');
-if (useVoice) {
+if (EXT) {
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(__dirname, d.audio), '-vn', '-af', 'apad,loudnorm=I=-16:TP=-1.5,aformat=channel_layouts=stereo', '-t', duration.toFixed(2), '-ar', '44100', audio]);
+} else if (useVoice) {
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...parts.flatMap(p => ['-i', path.join(tmp, p[0] + '.wav')]),
     '-filter_complex', parts.map((p, i) => `[${i}]adelay=${Math.round((at[p[0]] + 0.05) * 1000)}:all=1[a${i}]`).join(';') + ';' +
       parts.map((_, i) => `[a${i}]`).join('') + `amix=inputs=${parts.length}:normalize=0,apad,loudnorm=I=-16:TP=-1.5,aformat=channel_layouts=stereo`,
@@ -94,6 +100,7 @@ body{width:1080px;height:1920px;font-family:P,'Noto Color Emoji',sans-serif;colo
 .chat .me{justify-content:flex-end}
 .chat .me .bb{background:#FFE94A;border-radius:44px 14px 44px 44px}
 .chat .w{margin-top:110px;text-align:center}
+.chat .ask{font-size:58px;font-weight:900;background:#fff;border:7px solid var(--ink);border-radius:26px;padding:18px 40px;box-shadow:9px 9px 0 var(--ink);transform:rotate(-2deg);line-height:1.3;text-align:center}
 .end .s2{margin-top:44px;font-size:36px;font-weight:700;color:#222}
 .end .h{margin-top:44px;font-size:60px;font-weight:900;background:var(--ink);color:#fff;border-radius:999px;padding:18px 50px}
 `;
@@ -104,22 +111,25 @@ const scene = (s, i) => { const id = 's' + i, a = at[id]; const hs = len(s.head)
   <div class="hd pop" style="animation-delay:${a + 0.18}s;font-size:${hs}px">${s.head}</div>
   ${s.sub ? `<div class="sb pop" style="animation-delay:${a + 0.4}s">${s.sub}</div>` : ''}
   <div class="src pop" style="animation-delay:${a + 0.5}s">출처: ${s.src}</div></div>`; };
+const chat = (id, c, title) => { const a = at[id]; const ra = c.reply_at !== undefined ? c.reply_at : a + Math.min(1.1, D(id) * 0.35);
+  return `<div class="sc chat" style="${show(id)}"><div class="bar"><span>‹ ${c.room}</span><span>☰</span></div>
+  <div class="row pop" style="animation-delay:${a + 0.05}s"><div class="av">${c.avatar || '🙂'}</div><div><div class="nm">${c.from}</div><div class="bb">${c.msg}</div></div></div>
+  <div class="row me pop" style="animation-delay:${ra}s"><div class="bb">${c.reply}</div></div>
+  ${title ? `<div class="w pop" style="animation-delay:${a + 0.45}s">${title}</div>` : ''}
+  ${c.ask ? `<div class="ask pop" style="margin-top:110px;animation-delay:${ra + 0.5}s">${c.ask}</div>` : ''}</div>`; };
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body><div class="prog"></div>
-${d.hook.chat ? `<div class="sc chat" style="${show('hook')}"><div class="bar"><span>‹ ${d.hook.chat.room}</span><span>☰</span></div>
-  <div class="row pop" style="animation-delay:.05s"><div class="av">${d.hook.chat.avatar || '🙂'}</div><div><div class="nm">${d.hook.chat.from}</div><div class="bb">${d.hook.chat.msg}</div></div></div>
-  <div class="row me pop" style="animation-delay:${Math.min(1.1, D('hook') * 0.35)}s"><div class="bb">${d.hook.chat.reply}</div></div>
-  <div class="w pop" style="animation-delay:.45s">${d.hook.title}</div></div>`
-  : `<div class="sc full" style="${show('hook')}"><div class="tag pop" style="animation-delay:.05s">${d.tag}</div><div class="w pop" style="animation-delay:.15s">${d.hook.title}</div></div>`}
+${d.hook.chat ? chat('hook', d.hook.chat, d.hook.title) : `<div class="sc full" style="${show('hook')}"><div class="tag pop" style="animation-delay:.05s">${d.tag}</div><div class="w pop" style="animation-delay:.15s">${d.hook.title}</div></div>`}
 ${d.scenes.map(scene).join('')}
 <div class="sc full end" style="${show('end')}">
   <div class="q pop" style="animation-delay:${at.end + 0.05}s">${d.end.label}</div>
-  ${d.end.ok ? `<div class="oc pop" style="animation-delay:${at.end + 0.25}s"><div class="m">⭕</div><div><div class="k">이럴 땐 OK</div><div class="t">${d.end.ok}</div></div></div>
-  <div class="oc pop" style="animation-delay:${at.end + D('end') * 0.3}s"><div class="m">❌</div><div><div class="k">이럴 땐 참기</div><div class="t">${d.end.no}</div></div></div>
+  ${d.end.ok ? `<div class="oc pop" style="animation-delay:${d.end.ok_at !== undefined ? d.end.ok_at : at.end + 0.25}s"><div class="m">⭕</div><div><div class="k">이럴 땐 OK</div><div class="t">${d.end.ok}</div></div></div>
+  <div class="oc pop" style="animation-delay:${d.end.no_at !== undefined ? d.end.no_at : at.end + D('end') * 0.3}s"><div class="m">❌</div><div><div class="k">이럴 땐 참기</div><div class="t">${d.end.no}</div></div></div>
   ${d.end.ask ? `<div class="ask pop" style="animation-delay:${at.end + D('end') * 0.55}s">${d.end.ask}</div>` : ''}`
   : `<div class="v pop" style="animation-delay:${at.end + 0.25}s${d.end.ask ? ';width:480px;height:480px;margin-top:44px' : ''}"><div class="i" style="${d.end.ask ? 'font-size:130px' : ''}">${d.end.icon}</div><div class="x" style="${d.end.ask ? 'font-size:60px' : ''}">${d.end.verdict}</div></div>
   ${d.end.ask ? `<div class="ask pop" style="animation-delay:${at.end + D('end') * 0.5}s">${d.end.ask}</div>` : ''}`}
   <div class="s2 pop" style="animation-delay:${at.end + 0.6}s">출처: ${[...new Set(d.scenes.flatMap(s => s.src.split(' · ')))].join(' · ')}</div>
   <div class="h pop" style="animation-delay:${at.end + 0.8}s">${YT ? '요즘말 통역소 구독' : d.handle + ' 팔로우'}</div></div>
+${d.outro ? chat('outro', d.outro.chat, '') : ''}
 </body></html>`;
 
 (async () => {
