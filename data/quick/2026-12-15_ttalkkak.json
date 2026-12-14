@@ -1,0 +1,71 @@
+{
+  "handle": "@yozmmal",
+  "tag": "오늘의 요즘말",
+  "topic": "딸깍",
+  "accent": "#A78BFF",
+  "audio": "data/audio/2026-12-15_ttalkkak.m4a",
+  "duration": 21.43,
+  "times": {
+    "hook": 0.0,
+    "s0": 6.4,
+    "s1": 10.35,
+    "end": 12.95,
+    "outro": 17.9
+  },
+  "hook": {
+    "title": "딸깍?",
+    "chat": {
+      "room": "기획팀 단톡방",
+      "from": "신입 사원",
+      "avatar": "🙂",
+      "msg": "부장님 보고서,<br><b>AI 딸깍</b> 티 나는데요?",
+      "reply": "딸깍? 마우스<br>한 번 눌렀다는 거야?",
+      "reply_at": 3.5
+    },
+    "say": "부장님 보고서, AI 딸깍 티 나는데요? 딸깍? 마우스 한 번 눌렀다는 거야?"
+  },
+  "scenes": [
+    {
+      "photo": "data/photos/mouse_click_finger.jpg",
+      "cap": "자료 사진",
+      "head": "AI로 한 번에 뚝딱",
+      "sub": "클릭 한 번에 찍어 냈다는 뜻",
+      "src": "육아위키 · 브라보마이라이프",
+      "say": "딸깍은 AI로 대충 한 번에 찍어 냈다는 뜻이에요."
+    },
+    {
+      "photo": "data/photos/report_booklets_stack.jpg",
+      "cap": "자료 사진",
+      "head": "칭찬이 아니라 핀잔",
+      "sub": "성의 없이 만들었다는 말로 쓰여요",
+      "src": "육아위키 · 브라보마이라이프",
+      "say": "칭찬이 아니라 성의 없다는 핀잔이죠."
+    }
+  ],
+  "end": {
+    "label": "부장님이 써도 될까요?",
+    "icon": "🖱️",
+    "ok": "내 작업을 두고 하는 농담",
+    "no": "남의 결과물을 평가할 때",
+    "ok_at": 13.0,
+    "no_at": 14.9,
+    "say": "내 작업엔 농담으로 써도, 남의 결과물에 쓰면 깎아내리는 말이에요."
+  },
+  "outro": {
+    "chat": {
+      "room": "기획팀 단톡방",
+      "from": "신입 사원",
+      "avatar": "🙂",
+      "msg": "부장님 보고서,<br><b>AI 딸깍</b> 티 나는데요?",
+      "reply": "이건 딸깍 아니고,<br>밤새 고친 거야 ㅋㅋ",
+      "reply_at": 18.0,
+      "ask": "\"딸깍으로 만들었어\"<br>칭찬일까요, 핀잔일까요?"
+    },
+    "say": "이건 딸깍이 아니고, 내가 밤새 고친 거예요."
+  },
+  "sources": [
+    "육아위키: https://www.yugacrew.com/yugawiki/%EB%94%B8%EA%B9%8D",
+    "브라보마이라이프: https://bravo.etoday.co.kr/view/atc_view/20365",
+    "캐릿: https://www.careet.net/2017"
+  ]
+}

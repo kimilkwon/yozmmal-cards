@@ -137,3 +137,5 @@
 - skateboard_feet_street.jpg: "Skateboarding", freestocks.org, CC0, https://www.flickr.com/photos/135396164@N05/26495886170
 - concert_hands_heart.jpg: "Crowd People", Anthony Delanoix, CC0, https://stocksnap.io/photo/crowd-people-IUJP9OI22I
 - cassette_tape_plain.jpg: "Cassette Tape", Markus Spiske, CC0, https://stocksnap.io/photo/cassette-tape-DSDR544OYZ
+- mouse_click_finger.jpg: "Computer mouse, technology", None, CC0, https://www.rawpixel.com/image/6020645/photo-image-public-domain-hand-person
+- report_booklets_stack.jpg: "2009/365/44: Fresh Horizon Reports", cogdogblog, CC0, https://www.flickr.com/photos/37996646802@N01/3276263197
