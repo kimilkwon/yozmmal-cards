@@ -130,3 +130,6 @@
 - foggy_lamp_street.jpg: "Industrial buildings dusk raining evening", None, CC0, https://www.rawpixel.com/image/3298505/free-photo-image-architecture-asphalt-building
 - phone_night_sky.jpg: "Keep Moving", jonas.svidras, CC0, https://www.flickr.com/photos/140330936@N02/39608400995
 - laptop_keyboard_white.jpg: "78 Keys", cogdogblog, CC0, https://www.flickr.com/photos/37996646802@N01/4328620361
+- coins_two_closeup.jpg: "2008_08_20", Dennis S. Hurd, CC0, https://www.flickr.com/photos/43296902@N00/2781938073
+- remote_control_closeup.jpg: "Project 366 #288: 141012 From A Distance", comedy_nose, 퍼블릭 도메인, https://www.flickr.com/photos/23408922@N07/8087954658
+- shibuya_crossing_day.jpg: "Shibuya Crossing, pedestrians, Tokyo, Japan", None, CC0, https://www.rawpixel.com/image/6113341/photo-image-public-domain-black-people

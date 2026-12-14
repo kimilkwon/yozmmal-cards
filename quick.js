@@ -111,11 +111,17 @@ const scene = (s, i) => { const id = 's' + i, a = at[id]; const hs = len(s.head)
   <div class="hd pop" style="animation-delay:${a + 0.18}s;font-size:${hs}px">${s.head}</div>
   ${s.sub ? `<div class="sb pop" style="animation-delay:${a + 0.4}s">${s.sub}</div>` : ''}
   <div class="src pop" style="animation-delay:${a + 0.5}s">출처: ${s.src}</div></div>`; };
-const chat = (id, c, title) => { const a = at[id]; const ra = c.reply_at !== undefined ? c.reply_at : a + Math.min(1.1, D(id) * 0.35);
+const chat = (id, c, title) => { const a = at[id]; const more = c.more || []; const n = more.length;
+  // more: 첫 문자와 답 뒤에 이어지는 말풍선 [{me:true|false, msg}] (있으면 글자를 줄이고 큰 제목은 뺌)
+  const ra = c.reply_at !== undefined ? c.reply_at : n ? a + D(id) * 0.85 / (n + 2) : a + Math.min(1.1, D(id) * 0.35);
+  const mt = (k) => a + D(id) * 0.85 * (k + 2) / (n + 2);
+  const st = n ? 'padding-top:44px' : ''; const bs = n ? ' style="font-size:62px"' : '';
   return `<div class="sc chat" style="${show(id)}"><div class="bar"><span>‹ ${c.room}</span><span>☰</span></div>
-  <div class="row pop" style="animation-delay:${a + 0.05}s"><div class="av">${c.avatar || '🙂'}</div><div><div class="nm">${c.from}</div><div class="bb">${c.msg}</div></div></div>
-  <div class="row me pop" style="animation-delay:${ra}s"><div class="bb">${c.reply}</div></div>
-  ${title ? `<div class="w pop" style="animation-delay:${a + 0.45}s">${title}</div>` : ''}
+  <div class="row pop" style="${st};animation-delay:${a + 0.05}s"><div class="av">${c.avatar || '🙂'}</div><div><div class="nm">${c.from}</div><div class="bb"${bs}>${c.msg}</div></div></div>
+  <div class="row me pop" style="${st};animation-delay:${ra}s"><div class="bb"${bs}>${c.reply}</div></div>
+  ${more.map((m, k) => m.me ? `<div class="row me pop" style="${st};animation-delay:${mt(k)}s"><div class="bb"${bs}>${m.msg}</div></div>`
+    : `<div class="row pop" style="${st};animation-delay:${mt(k)}s"><div class="av">${c.avatar || '🙂'}</div><div><div class="bb"${bs}>${m.msg}</div></div></div>`).join('')}
+  ${title && !n ? `<div class="w pop" style="animation-delay:${a + 0.45}s">${title}</div>` : ''}
   ${c.ask ? `<div class="ask pop" style="margin-top:110px;animation-delay:${ra + 0.5}s">${c.ask}</div>` : ''}</div>`; };
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body><div class="prog"></div>
 ${d.hook.chat ? chat('hook', d.hook.chat, d.hook.title) : `<div class="sc full" style="${show('hook')}"><div class="tag pop" style="animation-delay:.05s">${d.tag}</div><div class="w pop" style="animation-delay:.15s">${d.hook.title}</div></div>`}
