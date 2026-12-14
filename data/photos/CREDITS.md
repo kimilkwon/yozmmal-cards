@@ -133,3 +133,7 @@
 - coins_two_closeup.jpg: "2008_08_20", Dennis S. Hurd, CC0, https://www.flickr.com/photos/43296902@N00/2781938073
 - remote_control_closeup.jpg: "Project 366 #288: 141012 From A Distance", comedy_nose, 퍼블릭 도메인, https://www.flickr.com/photos/23408922@N07/8087954658
 - shibuya_crossing_day.jpg: "Shibuya Crossing, pedestrians, Tokyo, Japan", None, CC0, https://www.rawpixel.com/image/6113341/photo-image-public-domain-black-people
+- old_radio_windowsill.jpg: "New / Old Radio", cogdogblog, CC0, https://www.flickr.com/photos/37996646802@N01/26556435089
+- skateboard_feet_street.jpg: "Skateboarding", freestocks.org, CC0, https://www.flickr.com/photos/135396164@N05/26495886170
+- concert_hands_heart.jpg: "Crowd People", Anthony Delanoix, CC0, https://stocksnap.io/photo/crowd-people-IUJP9OI22I
+- cassette_tape_plain.jpg: "Cassette Tape", Markus Spiske, CC0, https://stocksnap.io/photo/cassette-tape-DSDR544OYZ

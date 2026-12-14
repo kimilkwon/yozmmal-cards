@@ -1,0 +1,65 @@
+{
+  "handle": "@yozmmal",
+  "tag": "오늘의 요즘말",
+  "topic": "늙크크",
+  "accent": "#5CC8FF",
+  "hook": {
+    "title": "늙크크?",
+    "chat": {
+      "room": "가족 톡",
+      "from": "딸",
+      "avatar": "🙂",
+      "msg": "아빠, 그 노래도 몰라?<br>완전 <b>늙크크</b>네",
+      "reply": "…뭐라고?"
+    },
+    "say": "딸이 아빠에게 늙크크라고 보냈습니다. 욕일까요, 농담일까요?"
+  },
+  "scenes": [
+    {
+      "photo": "data/photos/old_radio_windowsill.jpg",
+      "cap": "자료 사진",
+      "head": "유행에 한발 늦은 사람",
+      "sub": "감각이 예전 같지 않다는 농담",
+      "src": "마이데일리 · 럭키비키모아",
+      "say": "늙크크는, 유행에 한발 늦은 사람을 장난스럽게 부르는 말이에요."
+    },
+    {
+      "photo": "data/photos/skateboard_feet_street.jpg",
+      "cap": "자료 사진",
+      "head": "'영크크'의 반대말",
+      "sub": "영크크: 유행을 잘 아는 사람",
+      "src": "마이데일리 · 럭키비키모아",
+      "say": "유행을 잘 안다는 뜻의, 영크크의 반대말로 생겼습니다."
+    },
+    {
+      "photo": "data/photos/concert_hands_heart.jpg",
+      "cap": "자료 사진",
+      "head": "아이돌 그룹에서 시작",
+      "sub": "'영 크리에이터 크루'를 줄인 말",
+      "src": "마이데일리 · 럭키비키모아",
+      "say": "영크크는 한 아이돌 그룹의 소개 문구, 영 크리에이터 크루를 줄인 말이고요."
+    },
+    {
+      "photo": "data/photos/cassette_tape_plain.jpg",
+      "cap": "자료 사진",
+      "head": "스스로 낮출 때 써요",
+      "sub": "\"나 완전 늙크크네\" 같은 자기 농담",
+      "src": "럭키비키모아 · 수다메이트",
+      "say": "주로, 나 완전 늙크크네처럼 자기 이야기로 씁니다."
+    }
+  ],
+  "end": {
+    "label": "우리가 써도 될까?",
+    "icon": "📻",
+    "ok": "내 이야기로 하는 농담",
+    "no": "윗사람·처음 보는 사람에게",
+    "ask": "나는 영크크? 늙크크?<br>댓글로 알려 주세요",
+    "say": "자기 이야기로 웃을 땐 써도 되고, 윗사람에게는 참으세요. 마이데일리 보도와 신조어 정리 글을 참고했습니다. 영크크인지 늙크크인지 댓글로 알려 주세요. 자, 딸의 문자를 다시 볼까요?"
+  },
+  "sources": [
+    "마이데일리(2026년 12월 14일, 네이트 연예): https://m.news.nate.com/view/20261214n02684",
+    "럭키비키모아: https://luckyvicky.moamoang.co.kr/trends/young-creator-crew/",
+    "수다메이트: https://sudamate.com/blog/young-kk-vs-old-kk/ko",
+    "메이크투티(2026년 10월): https://www.make2t.kr/2026/10/neulkkeukkeu-meaning-youngkk-meme.html"
+  ]
+}
