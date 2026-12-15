@@ -11,7 +11,7 @@ const d = JSON.parse(fs.readFileSync(src, 'utf8'));
 const font = fs.readFileSync(path.join(__dirname, '..', 'fonts/PretendardVariable.woff2')).toString('base64');
 const FPS = 30, FADE = 0.45, TAIL = 1.0;
 const VIDEO = d.video; // 이미 만들어진 영상 위에 자막·인트로만 입히는 방식
-const duration = d.narration_end + (VIDEO ? 0 : TAIL);
+const duration = d.narration_end + (VIDEO ? (d.tail || 0) : TAIL);
 const img = (f) => 'data:image/jpeg;base64,' + fs.readFileSync(path.join(dir, f)).toString('base64');
 const hl = (s) => s.replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/\|/g, '<br>');
 
@@ -46,7 +46,7 @@ S.forEach((s, i) => {
   for (const [t0, t1, text] of s.caps)
     body += `<div class="vis" style="animation:on ${t1 - t0}s linear ${t0}s"><div class="cap" style="animation:cap .16s ease-out ${t0}s both">${hl(text)}</div></div>`;
 });
-body += `${VIDEO ? "" : `<div class="black" style="animation:fade ${TAIL - 0.1}s linear ${d.narration_end + 0.1}s both"></div>`}
+body += `${VIDEO && !d.tail ? "" : `<div class="black" style="animation:fade ${duration - d.narration_end - 0.1}s linear ${d.narration_end + 0.1}s both"></div>`}
 <div class="prog" style="animation:bar ${duration}s linear both"></div>`;
 
 const css = `
