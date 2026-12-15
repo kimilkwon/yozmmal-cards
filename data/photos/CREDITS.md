@@ -139,3 +139,9 @@
 - cassette_tape_plain.jpg: "Cassette Tape", Markus Spiske, CC0, https://stocksnap.io/photo/cassette-tape-DSDR544OYZ
 - mouse_click_finger.jpg: "Computer mouse, technology", None, CC0, https://www.rawpixel.com/image/6020645/photo-image-public-domain-hand-person
 - report_booklets_stack.jpg: "2009/365/44: Fresh Horizon Reports", cogdogblog, CC0, https://www.flickr.com/photos/37996646802@N01/3276263197
+- circuit_board_green.jpg: "컴퓨터 회로 기판 PC Circuit board", CC0photo, CC0, https://www.flickr.com/photos/137346712@N07/25341126831
+- retro_robots_blue.jpg: "Retrobot Team", pasukaru76, CC0, https://www.flickr.com/photos/38451115@N04/4632303188
+- trains_station_arch.jpg: "High-speed train", None, CC0, https://www.rawpixel.com/image/6042267/high-speed-train-free-public-domain-cc0-photo
+- wifi_router_shelf.jpg: "P1000370", mlinksva, CC0, https://www.flickr.com/photos/44124284226@N01/7581591074
+- track_lanes_start.jpg: "Project 365 #200: 190713 The Finishing Line", comedy_nose, 퍼블릭 도메인, https://www.flickr.com/photos/23408922@N07/9320845849
+- server_racks_blue_cables.jpg: "Free computer server room image", None, CC0, https://www.rawpixel.com/image/5912401/image-public-domain-black-technology
