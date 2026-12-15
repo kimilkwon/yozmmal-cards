@@ -39,7 +39,7 @@ const I = d.intro;
 body += `<div class="vis intro" style="animation:on ${I.until}s linear 0s"><div class="iw" style="animation:fadeout .35s linear ${I.until - 0.35}s both">
   <div class="dim"></div>${I.badge ? `<div class="badge" style="animation:pop .3s ease-out .05s both">${I.badge}</div>` : ""}
   <div class="ttl" style="animation:pop .35s ease-out .18s both">${I.title}</div>
-  <div class="sub" style="animation:pop .3s ease-out .45s both">${I.sub}</div></div></div>`;
+  ${I.sub ? `<div class="sub" style="animation:pop .3s ease-out .45s both">${I.sub}</div>` : ""}</div></div>`;
 S.forEach((s, i) => {
   if (s.chip) { const t0 = Math.max(s.chip_at || s.at, i === 0 ? d.intro.until : 0) + 0.15, t1 = (s.chip_end || endOf(i)) - 0.1;
     body += `<div class="vis" style="animation:on ${t1 - t0}s linear ${t0}s"><div class="chip" style="animation:fade .3s ease-out ${t0}s both">${s.chip}</div></div>`; }
