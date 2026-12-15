@@ -39,7 +39,7 @@ body += `<div class="vis intro" style="animation:on ${I.until}s linear 0s"><div 
   <div class="ttl" style="animation:pop .35s ease-out .18s both">${I.title}</div>
   <div class="sub" style="animation:pop .3s ease-out .45s both">${I.sub}</div></div></div>`;
 S.forEach((s, i) => {
-  if (s.chip) { const t0 = Math.max(s.at, i === 0 ? d.intro.until : 0) + 0.15, t1 = endOf(i) - 0.1;
+  if (s.chip) { const t0 = Math.max(s.at, i === 0 ? d.intro.until : 0) + 0.15, t1 = (s.chip_end || endOf(i)) - 0.1;
     body += `<div class="vis" style="animation:on ${t1 - t0}s linear ${t0}s"><div class="chip" style="animation:fade .3s ease-out ${t0}s both">${s.chip}</div></div>`; }
   for (const [t0, t1, text] of s.caps)
     body += `<div class="vis" style="animation:on ${t1 - t0}s linear ${t0}s"><div class="cap" style="animation:cap .16s ease-out ${t0}s both">${hl(text)}</div></div>`;
