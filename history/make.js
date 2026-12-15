@@ -10,7 +10,8 @@ const dir = path.dirname(src);
 const d = JSON.parse(fs.readFileSync(src, 'utf8'));
 const font = fs.readFileSync(path.join(__dirname, '..', 'fonts/PretendardVariable.woff2')).toString('base64');
 const FPS = 30, FADE = 0.45, TAIL = 1.0;
-const duration = d.narration_end + TAIL;
+const VIDEO = d.video; // 이미 만들어진 영상 위에 자막·인트로만 입히는 방식
+const duration = d.narration_end + (VIDEO ? 0 : TAIL);
 const img = (f) => 'data:image/jpeg;base64,' + fs.readFileSync(path.join(dir, f)).toString('base64');
 const hl = (s) => s.replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/\|/g, '<br>');
 
@@ -25,6 +26,7 @@ const endOf = (i) => (i < S.length - 1 ? S[i + 1].at : duration);
 
 let kf = '', body = '';
 S.forEach((s, i) => {
+  if (!s.img) return;
   const t0 = Math.max(0, s.at - (s.cut || i === 0 ? 0 : FADE / 2)), t1 = endOf(i) + FADE, len = t1 - t0;
   const [a, b] = MOVES[s.move || 'in'];
   kf += `@keyframes mv${i}{from{transform:${a}}to{transform:${b}}}`;
@@ -39,18 +41,18 @@ body += `<div class="vis intro" style="animation:on ${I.until}s linear 0s"><div 
   <div class="ttl" style="animation:pop .35s ease-out .18s both">${I.title}</div>
   <div class="sub" style="animation:pop .3s ease-out .45s both">${I.sub}</div></div></div>`;
 S.forEach((s, i) => {
-  if (s.chip) { const t0 = Math.max(s.at, i === 0 ? d.intro.until : 0) + 0.15, t1 = (s.chip_end || endOf(i)) - 0.1;
+  if (s.chip) { const t0 = Math.max(s.chip_at || s.at, i === 0 ? d.intro.until : 0) + 0.15, t1 = (s.chip_end || endOf(i)) - 0.1;
     body += `<div class="vis" style="animation:on ${t1 - t0}s linear ${t0}s"><div class="chip" style="animation:fade .3s ease-out ${t0}s both">${s.chip}</div></div>`; }
   for (const [t0, t1, text] of s.caps)
     body += `<div class="vis" style="animation:on ${t1 - t0}s linear ${t0}s"><div class="cap" style="animation:cap .16s ease-out ${t0}s both">${hl(text)}</div></div>`;
 });
-body += `<div class="black" style="animation:fade ${TAIL - 0.1}s linear ${d.narration_end + 0.1}s both"></div>
+body += `${VIDEO ? "" : `<div class="black" style="animation:fade ${TAIL - 0.1}s linear ${d.narration_end + 0.1}s both"></div>`}
 <div class="prog" style="animation:bar ${duration}s linear both"></div>`;
 
 const css = `
 @font-face{font-family:P;src:url(data:font/woff2;base64,${font}) format('woff2');font-weight:100 900}
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:1080px;height:1920px;font-family:P,sans-serif;background:#120e0a;overflow:hidden;position:relative;word-break:keep-all}
+body{width:1080px;height:1920px;font-family:P,sans-serif;background:${VIDEO ? 'transparent' : '#120e0a'};overflow:hidden;position:relative;word-break:keep-all}
 @keyframes on{from{visibility:visible}to{visibility:visible}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes fadeout{from{opacity:1}to{opacity:0}}
@@ -87,17 +89,18 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><style>${css}</st
   await p.setContent(html);
   await p.evaluate(() => document.fonts.ready);
   await p.evaluate(() => Promise.all([...document.images].map(i => i.decode())));
+  const ext = VIDEO ? 'png' : 'jpg';
   const only = process.argv[3] ? process.argv[3].split(',').map(Number) : null; // 확인용: 지정한 초만 찍기
   const n = Math.round(duration * FPS);
   const list = only ? only.map(s => Math.round(s * FPS)) : [...Array(n).keys()];
   for (const i of list) {
     await p.evaluate((ms) => document.getAnimations().forEach(a => { a.pause(); a.currentTime = ms; }), (i / FPS) * 1000);
-    await p.screenshot({ path: path.join(frames, String(i).padStart(5, '0') + '.jpg'), type: 'jpeg', quality: 93 });
+    await p.screenshot({ path: path.join(frames, String(i).padStart(5, '0') + '.' + ext), ...(VIDEO ? { type: 'png', omitBackground: true } : { type: 'jpeg', quality: 93 }) });
   }
   await b.close();
   if (only) { console.log('frames in', frames); return; }
   const out = path.join(dir, path.basename(dir) + '.mp4');
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(frames, '%05d.jpg'), '-i', path.join(dir, d.audio),
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...(VIDEO ? ['-i', path.join(dir, VIDEO)] : []), '-framerate', String(FPS), '-i', path.join(frames, '%05d.' + ext), ...(VIDEO ? ['-filter_complex', '[0:v][1:v]overlay=eof_action=pass[v]', '-map', '[v]', '-map', '0:a'] : ['-i', path.join(dir, d.audio)]),
     '-af', 'apad,loudnorm=I=-16:TP=-1.5,aformat=channel_layouts=stereo', '-ar', '44100', '-t', duration.toFixed(2),
     '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', out]);
   fs.rmSync(frames, { recursive: true, force: true });
