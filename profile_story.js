@@ -16,28 +16,24 @@ text{font-family:P,sans-serif;font-weight:900;text-anchor:middle;dominant-baseli
 .fire{position:absolute;font-family:'Noto Color Emoji';line-height:1}
 </style></head><body>`;
 const DARK = `radial-gradient(circle at 35% 25%,#2A2E45 0,${N} 70%)`;
+// 말풍선(둥근 사각형 + 꼬리)과 사람 모양
+const bub = (x, y, w, h, r, fill, tail) => `<path fill="${fill}" d="M${x + r} ${y}H${x + w - r}A${r} ${r} 0 0 1 ${x + w} ${y + r}V${y + h - r}A${r} ${r} 0 0 1 ${x + w - r} ${y + h}H${tail === 'L' ? x + r + 150 : x + w - r - 60}L${tail === 'L' ? x + r + 10 : x + w - r + 10} ${y + h + 90}L${tail === 'L' ? x + r + 50 : x + w - r - 170} ${y + h}H${x + r}A${r} ${r} 0 0 1 ${x} ${y + h - r}V${y + r}A${r} ${r} 0 0 1 ${x + r} ${y}Z"/>`;
+const dots = (cx, cy, g, r, fill) => [-1, 0, 1].map(i => `<circle cx="${cx + i * g}" cy="${cy}" r="${r}" fill="${fill}"/>`).join('');
+const person = (cx, cy, k, fill) => `<g transform="translate(${cx} ${cy}) scale(${k})" fill="${fill}"><circle cx="0" cy="-95" r="62"/><path d="M-120 110V60A95 95 0 0 1 -25 -35H25A95 95 0 0 1 120 60V110Z"/></g>`;
+const title = (y, c1, c2, size = 138) => `<text x="540" y="${y}" font-size="${size}" letter-spacing="-5"><tspan fill="${c1}">요즘 </tspan><tspan fill="${c2}">커뮤니티</tspan></text>`;
 const variants = {
-  // A: 노란 말풍선 "요즘" + 흰 알약 "통역소"
-  dark_a: head(DARK) + `<svg viewBox="0 0 1080 1080"><g transform="rotate(-4 540 540)">
-    <path d="${BUBBLE}" fill="${Y}"/>
-    <text x="540" y="432" font-size="300" letter-spacing="-12" fill="${N}">요즘</text>
-    <rect x="500" y="610" width="410" height="176" rx="88" fill="#fff"/>
-    <text x="705" y="696" font-size="118" letter-spacing="-3" fill="${N}">통역소</text></g></svg>
-    <div class="fire" style="left:740px;top:120px;font-size:190px;transform:rotate(10deg)">🔥</div></body></html>`,
-  // B: 노란 말풍선 "요즘" + 댓글 말풍선(점 세 개)
-  dark_b: head(DARK) + `<svg viewBox="0 0 1080 1080"><g transform="translate(0 -30)">
-    <path d="${BUBBLE}" fill="${Y}"/>
-    <text x="540" y="432" font-size="300" letter-spacing="-12" fill="${N}">요즘</text>
-    <g transform="translate(560 590)"><path d="${SMALL}" fill="#fff"/>
-      <circle cx="100" cy="115" r="24" fill="${N}"/><circle cx="180" cy="115" r="24" fill="${N}"/><circle cx="260" cy="115" r="24" fill="${N}"/></g></g></svg>
-    <div class="fire" style="left:150px;top:660px;font-size:200px;transform:rotate(-8deg)">🔥</div></body></html>`,
+  // A: 겹친 말풍선 두 개(점 세 개 + 불꽃) + "요즘 커뮤니티"
+  dark_a: head(DARK) + `<svg viewBox="0 0 1080 1080">${bub(215, 170, 450, 290, 80, Y, 'L')}${dots(440, 315, 95, 34, N)}
+    ${bub(520, 330, 350, 240, 70, '#fff', 'R')}${title(760, '#fff', Y)}</svg>
+    <div class="fire" style="left:620px;top:372px;font-size:150px">🔥</div></body></html>`,
+  // B: 사람 셋 + 말풍선 + "요즘 커뮤니티"
+  dark_b: head(DARK) + `<svg viewBox="0 0 1080 1080">${person(330, 520, 0.95, '#fff')}${person(750, 520, 0.95, '#fff')}${person(540, 500, 1.25, Y)}
+    ${bub(585, 120, 300, 190, 60, '#FF6B6B', 'L')}${dots(735, 215, 62, 22, '#fff')}${title(790, '#fff', Y)}</svg>
+    <div class="fire" style="left:215px;top:150px;font-size:150px;transform:rotate(-8deg)">🔥</div></body></html>`,
   // C: 노란 바탕 + 어두운 말풍선
-  yellow_c: head(Y) + `<svg viewBox="0 0 1080 1080"><g transform="rotate(-4 540 540)">
-    <path d="${BUBBLE}" fill="${N}"/>
-    <text x="540" y="432" font-size="300" letter-spacing="-12" fill="${Y}">요즘</text>
-    <rect x="500" y="610" width="410" height="176" rx="88" fill="#fff"/>
-    <text x="705" y="696" font-size="118" letter-spacing="-3" fill="${N}">통역소</text></g></svg>
-    <div class="fire" style="left:740px;top:120px;font-size:190px;transform:rotate(10deg)">🔥</div></body></html>`,
+  yellow_c: head(Y) + `<svg viewBox="0 0 1080 1080">${bub(215, 170, 450, 290, 80, N, 'L')}${dots(440, 315, 95, 34, Y)}
+    ${bub(520, 330, 350, 240, 70, '#fff', 'R')}${title(760, N, N)}</svg>
+    <div class="fire" style="left:620px;top:372px;font-size:150px">🔥</div></body></html>`,
 };
 (async () => {
   const b = await chromium.launch();
