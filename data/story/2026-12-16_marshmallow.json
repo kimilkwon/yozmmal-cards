@@ -1,0 +1,94 @@
+{
+  "handle": "@yozmmal",
+  "channel": "요즘말 통역소",
+  "tag": "🔥 커뮤니티 핫이슈",
+  "topic": "마시멜로 실험",
+  "accent": "#FFD23F",
+  "accent2": "#FF6B6B",
+  "segs": [
+    {
+      "type": "hook",
+      "photo": "data/photos/marshmallows_pink_twist.jpg",
+      "title": "마시멜로 실험,<br><b>해석이 바뀌었다?</b>",
+      "heat": "디시 실시간 베스트 · 12월 16일 · 인기글 2건",
+      "say": "참을성 있는 아이가 성공한다던 마시멜로 실험. 그 해석이 바뀌었다는 글이, 오늘 커뮤니티 인기글에 두 번이나 올랐습니다."
+    },
+    {
+      "type": "photo",
+      "photo": "data/photos/marshmallows_red_mug.jpg",
+      "cap": "자료 사진",
+      "label": "원래 실험 · 1970년대 스탠퍼드대",
+      "src": "미셸 연구진(미국 스탠퍼드대)",
+      "say": "원래 실험은 이랬습니다. 아이 앞에 마시멜로 하나를 두고, 먹지 않고 기다리면 하나를 더 주겠다고 했죠."
+    },
+    {
+      "type": "photo",
+      "photo": "data/photos/books_chalkboard_abc.jpg",
+      "cap": "자료 사진",
+      "label": "오래 참은 아이, 성적도 높았다",
+      "src": "미셸 연구진 추적 연구(1990)",
+      "say": "오래 참은 아이들이 커서 시험 점수도 높았다는 추적 결과가 나오면서, 참을성이 성공의 열쇠라는 말이 퍼졌습니다."
+    },
+    {
+      "type": "photo",
+      "photo": "data/photos/colored_pencils_circle.jpg",
+      "cap": "자료 사진",
+      "label": "2013년, 조건을 하나 바꿨다",
+      "src": "키드 연구진, 학술지 Cognition(2013)",
+      "say": "그런데 {2013년|이천십삼 년}, 미국 로체스터대 연구진이 조건을 하나 바꿉니다. 실험 전에 새 미술 도구를 가져다주겠다고 약속하고, 한쪽은 지키고 한쪽은 어긴 거죠."
+    },
+    {
+      "type": "bars",
+      "bg": "data/photos/timer_dial_closeup.jpg",
+      "label": "마시멜로 앞에서 기다린 시간 (평균)",
+      "bars": [
+        { "name": "약속이 지켜진 아이들", "value": 12, "text": "약 12분", "on": "12분" },
+        { "name": "약속이 깨진 아이들", "value": 3, "text": "약 3분", "on": "3분" }
+      ],
+      "src": "키드 연구진, 학술지 Cognition(2013)",
+      "say": "결과는 뚜렷했습니다. 약속이 지켜진 아이들은 평균 {12분|십이 분}을 기다렸고, 약속이 깨진 아이들은 {3분|삼 분} 만에 먹었습니다."
+    },
+    {
+      "type": "photo",
+      "photo": "data/photos/parent_child_walking_blue_wall.jpg",
+      "cap": "자료 사진",
+      "label": "2018년, 900여 명 다시 분석",
+      "src": "와츠 연구진, Psychological Science(2018)",
+      "say": "{2018년|이천십팔 년}에는 아이 {900여|구백여} 명의 자료를 다시 분석했습니다. 가정 환경과 어릴 때 인지 능력을 함께 놓고 보니, 참을성과 성적의 관계는 {3분의 2|삼분의 이}나 줄었습니다."
+    },
+    {
+      "type": "comments",
+      "label": "댓글 반응 ① 공감",
+      "items": [
+        { "text": "참는 애가 대단한 게 아니라<br>믿을 만한 환경이 먼저였네", "on": "참는" },
+        { "text": "어른이 약속 안 지키면<br>애도 바로 먹는 게 정상", "on": "어른이" }
+      ],
+      "src": "디시인사이드 인기글 댓글(12월 16일)",
+      "say": "댓글에서는, 참는 애가 대단한 게 아니라 믿을 만한 환경이 먼저였다, 어른이 약속을 안 지키면 애도 바로 먹는 게 정상이라는 공감이 많았습니다."
+    },
+    {
+      "type": "comments",
+      "label": "댓글 반응 ② 반론",
+      "items": [
+        { "text": "인과 관계만 없는 거지<br>상관 관계는 있다는 거잖아", "on": "관계가" },
+        { "text": "이거 얘기 나온 지<br>오래되지 않았나?", "on": "나온" }
+      ],
+      "src": "디시인사이드 인기글 댓글(12월 16일)",
+      "say": "반대로, 관계가 아예 없다는 건 아니지 않냐, 나온 지 오래된 얘기라는 반론도 있었고요."
+    },
+    {
+      "type": "end",
+      "line": "참을성만이 아니라<br><b>어른을 믿을 수 있는지</b>도<br>함께 잰 실험일 수 있다",
+      "ask": "여러분 생각은? 댓글로 👇",
+      "ask_on": "여러분",
+      "say": "정리하면, 마시멜로 실험은 참을성만이 아니라, 아이가 어른을 믿을 수 있었는지도 함께 잰 것일 수 있다는 해석입니다. 여러분 생각은 어떤가요?"
+    }
+  ],
+  "sources": [
+    "Kidd, Palmeri, Aslin (2013), Rational snacking, Cognition 126: https://pmc.ncbi.nlm.nih.gov/articles/PMC3730121/",
+    "Watts, Duncan, Quan (2018), Revisiting the Marshmallow Test, Psychological Science: https://journals.sagepub.com/doi/abs/10.1177/0956797618761661",
+    "미국심리과학회 소개 글: https://www.psychologicalscience.org/publications/observer/obsonline/a-new-approach-to-the-marshmallow-test-yields-complex-findings.html",
+    "디시인사이드 실시간 베스트 목록(2026년 12월 16일 확인): https://gall.dcinside.com/board/lists/?id=dcbest"
+  ],
+  "note": "댓글 카드는 디시 실시간 베스트 인기글 2건(추천 135·64, 댓글 271·113)의 댓글을 맞춤법만 고쳐 옮김. 닉네임·캡처 없음. 가난·유전·정치·비하 댓글 제외."
+}

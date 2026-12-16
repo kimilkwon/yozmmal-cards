@@ -145,3 +145,9 @@
 - wifi_router_shelf.jpg: "P1000370", mlinksva, CC0, https://www.flickr.com/photos/44124284226@N01/7581591074
 - track_lanes_start.jpg: "Project 365 #200: 190713 The Finishing Line", comedy_nose, 퍼블릭 도메인, https://www.flickr.com/photos/23408922@N07/9320845849
 - server_racks_blue_cables.jpg: "Free computer server room image", None, CC0, https://www.rawpixel.com/image/5912401/image-public-domain-black-technology
+- marshmallows_pink_twist.jpg: "Free public domain CC0 photo", None, CC0, https://www.rawpixel.com/image/5971376/free-public-domain-cc0-photo
+- marshmallows_red_mug.jpg: "Free public domain CC0 photo", None, CC0, https://www.rawpixel.com/image/5959805/free-public-domain-cc0-photo
+- books_chalkboard_abc.jpg: "School Books", Krzysztof Puszczyński, CC0, https://stocksnap.io/photo/school-books-S059QDGBOG
+- colored_pencils_circle.jpg: "Crayons de couleur multicolores", CampusFrance, CC0, https://www.flickr.com/photos/9561097@N08/19472756278
+- timer_dial_closeup.jpg: "Microwave Timer", pasukaru76, CC0, https://www.flickr.com/photos/38451115@N04/3535379567
+- parent_child_walking_blue_wall.jpg: "Mother Child", Family First, CC0, https://stocksnap.io/photo/mother-child-ZULRSZD4R3
