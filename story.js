@@ -26,10 +26,14 @@ const BR = /\{([^|}]*)\|([^}]*)\}/g;
 const syl = (s) => (s.match(/[가-힣]/g) || []).length + (s.match(/[0-9]/g) || []).length * 2;
 for (const s of segs) {
   let say = s.say; if (YT) say = say.replace('팔로우', '구독');
-  const words = (say.match(/(?:\{[^}]*\}|[^\s{}])+/g) || []).map(w => {
+  // 대사 안의 ' / ' 는 자막을 끊을 자리(뜻 단위)입니다. 읽는 말에는 들어가지 않습니다.
+  const toks = say.match(/(?:\{[^}]*\}|[^\s{}])+/g) || [];
+  const words = toks.filter(w => w !== '/').map(w => {
     const spoken = w.replace(BR, '$2'), disp = w.replace(BR, '$1');
     return { spoken, disp: disp.replace(/[,.]+$/, ''), w: Math.max(1, syl(spoken)) + (/,$/.test(w) ? 1.5 : 0), endS: /[.?!]['"’”]?$/.test(w), comma: /,$/.test(w) };
   });
+  { let k = -1; for (const w of toks) { if (w === '/') { if (k >= 0) words[k].brk = true; } else k++; } }
+  s.manual = words.some(w => w.brk);
   s.sents = []; let cur = [];
   for (const w of words) { cur.push(w); if (w.endS) { s.sents.push(cur); cur = []; } }
   if (cur.length) s.sents.push(cur);
@@ -56,9 +60,10 @@ segs.forEach((s, i) => {
     for (const w of ws) { w.t = t + LEAD + voiced * acc / tot; acc += w.w; }
     t += L + SGAP;
   });
-  t += GAP; s.t1 = t;
+  s.sEnd = t; t += GAP; s.t1 = t;
 });
-const duration = t + 0.6;
+const TAILS = d.tail ?? 2.8;               // 말이 끝난 뒤 정리 화면이 머무는 시간(여운)
+const duration = t + TAILS;
 segs[segs.length - 1].t1 = duration + 1;
 
 const audio = path.join(tmp, 'mix.wav');
@@ -78,9 +83,9 @@ for (const s of segs) {
   const flush = () => { if (c.length) { s.chunks.push(c); c = []; n = 0; } };
   s.words.forEach((w, k) => {
     const L = [...w.disp].length;
-    if (c.length && n + 1 + L > MAXC) flush();
+    if (c.length && n + 1 + L > (s.manual ? 24 : MAXC)) flush();
     c.push(w); n += (n ? 1 : 0) + L;
-    if (w.endS || (w.comma && n >= 9)) flush();
+    if (w.endS || (s.manual ? w.brk : w.comma && n >= 9)) flush();
   });
   flush();
 }
@@ -100,6 +105,8 @@ body{width:1080px;height:1920px;font-family:P,'Noto Color Emoji',sans-serif;colo
 @keyframes kb1{from{transform:scale(1.16) translateX(-2%)}to{transform:scale(1.04) translateX(2%)}}
 @keyframes fill{from{width:0}to{width:100%}}
 @keyframes grow{from{width:0}}
+@keyframes beat{0%,100%{transform:none}50%{transform:scale(1.06)}}
+.fade{position:absolute;inset:0;background:#000;opacity:0;z-index:20}
 @keyframes won{from{color:#ffffff59;transform:none}60%{color:var(--a);transform:scale(1.07)}to{color:var(--a);transform:scale(1.02)}}
 @keyframes wpast{to{color:#fff;transform:none}}
 .sg{position:absolute;inset:0;opacity:0}
@@ -130,6 +137,7 @@ body{width:1080px;height:1920px;font-family:P,'Noto Color Emoji',sans-serif;colo
 .cm{background:#fff;color:#111;border-radius:14px 40px 40px 40px;padding:28px 36px;font-size:52px;font-weight:800;line-height:1.32;box-shadow:0 14px 34px #0007}
 .cm small{display:block;font-size:30px;font-weight:800;color:#777;margin-bottom:8px}
 .cap{position:absolute;left:60px;right:60px;top:1150px;height:300px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:${d.caption_size || 84}px;font-weight:900;line-height:1.28;letter-spacing:-2px;opacity:0;text-shadow:0 6px 24px #000c}
+.cap>div{text-wrap:balance}
 .cap span{display:inline-block;color:#ffffff59;margin:0 11px}
 .src{position:absolute;left:48px;right:48px;top:1470px;text-align:center;font-size:30px;font-weight:700;color:#ffffff8c}
 .end .panel{align-items:center;text-align:center;gap:40px}
@@ -140,7 +148,7 @@ body{width:1080px;height:1920px;font-family:P,'Noto Color Emoji',sans-serif;colo
 `;
 const show = (s) => `animation:cut .16s ${s.t0}s both, gone .12s ${s.t1}s forwards`;
 const caps = (s) => s.chunks.map((c, k) => {
-  const a = k ? c[0].t - 0.04 : s.t0; const b = k < s.chunks.length - 1 ? s.chunks[k + 1][0].t - 0.04 : s.t1;
+  const a = k ? c[0].t - 0.04 : s.t0; const b = k < s.chunks.length - 1 ? s.chunks[k + 1][0].t - 0.04 : Math.min(s.t1, s.sEnd + 0.6);
   return `<div class="cap" style="animation:cut .08s ${a}s both, gone .01s ${b}s forwards"><div>${c.map((w) => {
     const all = s.words; const i = all.indexOf(w); const next = i < all.length - 1 ? all[i + 1].t : s.t1;
     return `<span style="animation:won .16s ${w.t}s both, wpast .1s ${Math.max(next, w.t + 0.18)}s forwards">${w.disp}</span>`; }).join('')}</div></div>`; }).join('');
@@ -158,13 +166,14 @@ const body = (s, i) => {
       const a = when(s, c.on, s.t0 + 0.4 + k * L / (s.items.length + 1));
       return `<div class="cm" style="animation:slide .32s ${a - 0.15}s both"><small>💬 익명 댓글</small>${c.text}</div>`; }).join('')}</div>`;
   return `${back(s)}<div class="panel" style="animation:rise .35s ${s.t0}s both"><div class="ln" style="animation:pop .4s ${s.t0 + 0.15}s both">${s.line}</div>
-    ${s.ask ? `<div class="ask" style="animation:pop .35s ${when(s, s.ask_on, s.t0 + L * 0.6)}s both">${s.ask}</div>` : ''}
-    <div class="fl" style="animation:rise .3s ${s.t0 + L * 0.75}s both">${YT ? (d.channel || '') + ' 구독' : d.handle + ' 팔로우'}</div></div>`;
+    ${s.ask ? `<div class="ask" style="animation:pop .35s ${when(s, s.ask_on, s.t0 + L * 0.6)}s both, beat .9s ${s.sEnd + 0.3}s 2 ease-in-out">${s.ask}</div>` : ''}
+    <div class="fl" style="animation:rise .3s ${Math.min(s.t0 + L * 0.75, s.sEnd)}s both">${YT ? (d.channel || '') + ' 구독' : d.handle + ' 팔로우'}</div></div>`;
 };
 const srcLine = (s) => s.type === 'end' ? [...new Set(segs.filter(x => x.src).flatMap(x => x.src.split(' · ')))].join(' · ') : s.src;
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>
 ${segs.map((s, i) => `<div class="sg ${s.type}" style="${show(s)}">${body(s, i)}${caps(s)}${srcLine(s) ? `<div class="src">출처: ${srcLine(s)}</div>` : ''}</div>`).join('\n')}
 <div class="segs">${segs.map(s => `<i><b style="animation:fill ${(Math.min(s.t1, duration) - s.t0).toFixed(2)}s ${s.t0}s linear both"></b></i>`).join('')}</div>
+<div class="fade" style="animation:cut .8s ${duration - 0.8}s ease-in both"></div>
 <div class="chips"><div class="chip">${d.tag}</div><div class="tp">${d.topic}</div></div>
 </body></html>`;
 
