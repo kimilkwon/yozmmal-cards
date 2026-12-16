@@ -151,3 +151,8 @@
 - colored_pencils_circle.jpg: "Crayons de couleur multicolores", CampusFrance, CC0, https://www.flickr.com/photos/9561097@N08/19472756278
 - timer_dial_closeup.jpg: "Microwave Timer", pasukaru76, CC0, https://www.flickr.com/photos/38451115@N04/3535379567
 - parent_child_walking_blue_wall.jpg: "Mother Child", Family First, CC0, https://stocksnap.io/photo/mother-child-ZULRSZD4R3
+- sashimi_white_fish_flower.jpg: "Sashimi", clvs7, CC0, https://www.flickr.com/photos/182866455@N04/50504577836
+- fishing_boats_harbor_three.jpg: "Fishing boats quayside.", Bernard Spragg, CC0, https://www.flickr.com/photos/88123769@N02/27812898374
+- fish_on_ice_stall.jpg: "20150527_115618LC", Luc Coekaerts from Tessenderlo, CC0, https://www.flickr.com/photos/92947007@N03/26676166195
+- fish_market_red_fish.jpg: "20150527_115419LC", Luc Coekaerts from Tessenderlo, CC0, https://www.flickr.com/photos/92947007@N03/26610480551
+- fish_counter_dark.jpg: "Smoke Me A Kipper!", comedy_nose, 퍼블릭 도메인, https://www.flickr.com/photos/23408922@N07/16550331812
