@@ -19,6 +19,8 @@ const segs = d.segs;
 if (segs.some(s => !['hook', 'end'].includes(s.type) && !s.src)) throw new Error('hook·end 말고는 모든 컷에 src(출처)가 있어야 합니다.');
 const tmp = path.join(path.dirname(src), '.tts_' + base);
 const useVoice = !process.argv.includes('--silent') && fs.existsSync(path.join(__dirname, 'tts_model', 'voice.bin'));
+// 채널 로고(원형으로 잘라 마지막 화면에 표시). 대본에 logo 를 적으면 그 파일을 씁니다.
+const LOGO = d.logo !== undefined ? d.logo : (fs.existsSync(path.join(__dirname, 'profile/logo.jpg')) ? 'profile/logo.jpg' : '');
 const img = (f) => 'data:image/jpeg;base64,' + fs.readFileSync(path.join(__dirname, f)).toString('base64');
 
 // ---- 대사를 낱말로 나누기 ----
@@ -144,6 +146,8 @@ body{width:1080px;height:1920px;font-family:P,'Noto Color Emoji',sans-serif;colo
 .end .ln{font-size:${d.end_size || 76}px;font-weight:900;line-height:1.3;letter-spacing:-2px}
 .end .ln b{color:var(--a)}
 .end .ask{background:var(--a);color:#111;font-size:50px;font-weight:900;border-radius:999px;padding:16px 44px}
+.end .lg{display:flex;align-items:center;gap:28px}
+.end .lg img{width:200px;height:200px;border-radius:50%;object-fit:cover;border:4px solid #ffffff59}
 .end .fl{font-size:44px;font-weight:900;border:3px solid #fff;border-radius:999px;padding:12px 40px}
 `;
 const show = (s) => `animation:cut .16s ${s.t0}s both, gone .12s ${s.t1}s forwards`;
@@ -167,14 +171,14 @@ const body = (s, i) => {
       return `<div class="cm" style="animation:slide .32s ${a - 0.15}s both"><small>💬 익명 댓글</small>${c.text}</div>`; }).join('')}</div>`;
   return `${back(s)}<div class="panel" style="animation:rise .35s ${s.t0}s both"><div class="ln" style="animation:pop .4s ${s.t0 + 0.15}s both">${s.line}</div>
     ${s.ask ? `<div class="ask" style="animation:pop .35s ${when(s, s.ask_on, s.t0 + L * 0.6)}s both, beat .9s ${s.sEnd + 0.3}s 2 ease-in-out">${s.ask}</div>` : ''}
-    <div class="fl" style="animation:rise .3s ${Math.min(s.t0 + L * 0.75, s.sEnd)}s both">${YT ? (d.channel || '') + ' 구독' : d.handle + ' 팔로우'}</div></div>`;
+    <div class="lg" style="animation:rise .3s ${Math.min(s.t0 + L * 0.75, s.sEnd)}s both">${LOGO ? `<img src="${img(LOGO)}">` : ''}<div class="fl">${YT ? (d.channel || '') + ' 구독' : d.handle + ' 팔로우'}</div></div></div>`;
 };
 const srcLine = (s) => s.type === 'end' ? [...new Set(segs.filter(x => x.src).flatMap(x => x.src.split(' · ')))].join(' · ') : s.src;
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>
 ${segs.map((s, i) => `<div class="sg ${s.type}" style="${show(s)}">${body(s, i)}${caps(s)}${srcLine(s) ? `<div class="src">출처: ${srcLine(s)}</div>` : ''}</div>`).join('\n')}
 <div class="segs">${segs.map(s => `<i><b style="animation:fill ${(Math.min(s.t1, duration) - s.t0).toFixed(2)}s ${s.t0}s linear both"></b></i>`).join('')}</div>
 <div class="fade" style="animation:cut .8s ${duration - 0.8}s ease-in both"></div>
-<div class="chips"><div class="chip">${d.tag}</div><div class="tp">${d.topic}</div></div>
+<div class="chips"><div class="chip">${d.tag || '🔥 요즘 커뮤니티'}</div><div class="tp">${d.topic}</div></div>
 </body></html>`;
 
 (async () => {
