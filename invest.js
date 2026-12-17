@@ -93,12 +93,19 @@ for (const s of segs) {
 }
 const when = (s, key, fallback) => { const w = key && s.words.find(x => x.disp.includes(key)); return w ? w.t : fallback; };
 
-const INK = '#14213D', PAPER = '#F4F1EA', UP = '#E11D48', DOWN = '#1D4ED8';
+// 색 묶음(theme). 대본의 theme 으로 고르고, colors 로 낱개 색을 덮어쓸 수 있습니다.
+const THEMES = {
+  green:  { paper: '#F5F7F1', ink: '#10231C', brand: '#0E7A4F', hl: '#C9F27A', capBg: '#10231C', capOn: '#C9F27A', endBg: '#0E7A4F', endHi: '#E6FF9E' },
+  blue:   { paper: '#F2F5FB', ink: '#0B1B3A', brand: '#2456E6', hl: '#BFD4FF', capBg: '#2456E6', capOn: '#FFE45C', endBg: '#0B1B3A', endHi: '#8FB4FF' },
+  orange: { paper: '#FFF8EC', ink: '#2B1D12', brand: '#F26B1D', hl: '#FFD9A8', capBg: '#2B1D12', capOn: '#FFB55C', endBg: '#2B1D12', endHi: '#FFB55C' },
+};
+const T = { ...THEMES[d.theme || 'green'], ...(d.colors || {}) };
+const INK = T.ink, PAPER = T.paper, UP = '#D92D20', DOWN = '#1E5AD6';
 const DATE = d.date || (base.match(/^\d{4}-\d{2}-\d{2}/) || [''])[0].replace(/-/g, '.');
 const css = `
 @font-face{font-family:P;src:url(data:font/woff2;base64,${font}) format('woff2');font-weight:100 900}
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--a:${d.accent || '#E5484D'};--ink:${INK};--up:${UP};--dn:${DOWN}}
+:root{--a:${T.brand};--ink:${INK};--hl:${T.hl};--cb:${T.capBg};--co:${T.capOn};--eb:${T.endBg};--eh:${T.endHi};--up:${UP};--dn:${DOWN}}
 body{width:1080px;height:1920px;font-family:P,'Noto Color Emoji',sans-serif;color:var(--ink);overflow:hidden;position:relative;word-break:keep-all;background:${PAPER}}
 @keyframes cut{from{opacity:0}to{opacity:1}}
 @keyframes gone{to{opacity:0;visibility:hidden}}
@@ -108,27 +115,27 @@ body{width:1080px;height:1920px;font-family:P,'Noto Color Emoji',sans-serif;colo
 @keyframes up{from{transform:scaleY(0)}to{transform:none}}
 @keyframes line{from{width:0}to{width:100%}}
 @keyframes zoom{from{transform:scale(1.02)}to{transform:scale(1.12)}}
-@keyframes won{from{color:#ffffff66}to{color:#FFD23F}}
+@keyframes won{from{color:#ffffff66}to{color:var(--co)}}
 @keyframes wpast{to{color:#fff}}
 .sg{position:absolute;inset:0;opacity:0}
 .hd{position:absolute;left:56px;right:56px;top:150px;z-index:9}
 .hd .r1{display:flex;justify-content:space-between;align-items:flex-end}
 .hd .br{font-size:44px;font-weight:900;letter-spacing:-1px;display:flex;align-items:center;gap:16px}
 .hd .br i{width:26px;height:26px;background:var(--a);display:block}
-.hd .dt{font-size:30px;font-weight:700;color:#14213D99}
-.hd .rl{height:6px;background:#14213D26;margin-top:18px;position:relative}
+.hd .dt{font-size:30px;font-weight:700;color:color-mix(in srgb,var(--ink) 60%,transparent)}
+.hd .rl{height:6px;background:color-mix(in srgb,var(--ink) 15%,transparent);margin-top:18px;position:relative}
 .hd .rl b{position:absolute;left:0;top:0;height:100%;background:var(--ink);width:0}
-.hd .r2{display:flex;justify-content:space-between;margin-top:14px;font-size:32px;font-weight:700;color:#14213DB3}
+.hd .r2{display:flex;justify-content:space-between;margin-top:14px;font-size:32px;font-weight:700;color:color-mix(in srgb,var(--ink) 70%,transparent)}
 .ti{position:absolute;left:56px;right:56px;top:330px;font-size:${d.title_size || 124}px;font-weight:900;line-height:1.16;letter-spacing:-4px}
 .ti b{color:var(--a)}
 .hp{position:absolute;left:56px;top:680px;width:968px;height:440px;overflow:hidden;border-left:16px solid var(--a)}
 .hp img,.ph img{width:100%;height:100%;object-fit:cover;display:block}
-.heat{position:absolute;left:56px;top:1140px;font-size:32px;font-weight:800;color:#14213DB3}
+.heat{position:absolute;left:56px;top:1140px;font-size:32px;font-weight:800;color:color-mix(in srgb,var(--ink) 70%,transparent)}
 .ph{position:absolute;left:0;top:330px;width:1080px;height:640px;overflow:hidden}
 .ph .pc{position:absolute;right:20px;bottom:16px;background:#fffc;color:var(--ink);font-size:26px;font-weight:700;padding:4px 14px}
 .lb{position:absolute;left:56px;right:56px;top:1010px;font-size:62px;font-weight:900;line-height:1.25;letter-spacing:-2px}
-.lb span{box-shadow:inset 0 -22px 0 #FFD23F}
-.card{position:absolute;left:56px;top:330px;width:968px;height:840px;background:#fff;border-top:12px solid var(--ink);padding:44px 48px;display:flex;flex-direction:column;box-shadow:0 10px 30px #14213D1f}
+.lb span{box-shadow:inset 0 -22px 0 var(--hl)}
+.card{position:absolute;left:56px;top:330px;width:968px;height:840px;background:#fff;border-top:12px solid var(--ink);padding:44px 48px;display:flex;flex-direction:column;box-shadow:0 10px 30px color-mix(in srgb,var(--ink) 12%,transparent)}
 .card .pt{font-size:46px;font-weight:900;line-height:1.25;letter-spacing:-1px}
 .cols{flex:1;display:flex;align-items:flex-end;justify-content:space-around;gap:30px;border-bottom:4px solid var(--ink);margin-top:20px}
 .col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;flex:1}
@@ -136,24 +143,25 @@ body{width:1080px;height:1920px;font-family:P,'Noto Color Emoji',sans-serif;colo
 .col .bf{width:230px;background:var(--ink);transform-origin:bottom}
 .col.up .bf{background:var(--up)}.col.up .bv{color:var(--up)}
 .col.down .bf{background:var(--dn)}.col.down .bv{color:var(--dn)}
+.cols.n3 .bv{font-size:58px;letter-spacing:-2px}.cols.n3 .bf{width:190px}
 .names{display:flex;justify-content:space-around;gap:30px;margin-top:16px}
-.names div{flex:1;text-align:center;font-size:36px;font-weight:800;line-height:1.25;color:#14213DCC}
+.names div{flex:1;text-align:center;font-size:36px;font-weight:800;line-height:1.25;color:color-mix(in srgb,var(--ink) 80%,transparent)}
 .rows{flex:1;display:flex;flex-direction:column;justify-content:space-around;margin-top:10px}
-.row{display:flex;align-items:center;gap:36px;border-top:2px solid #14213D26;padding-top:18px}
+.row{display:flex;align-items:center;gap:36px;border-top:2px solid color-mix(in srgb,var(--ink) 15%,transparent);padding-top:18px}
 .row .no{font-size:120px;font-weight:900;color:var(--a);line-height:1;width:90px;text-align:center;letter-spacing:-4px}
-.row small{display:block;font-size:32px;font-weight:700;color:#14213D99;margin-bottom:4px}
+.row small{display:block;font-size:32px;font-weight:700;color:color-mix(in srgb,var(--ink) 60%,transparent);margin-bottom:4px}
 .row .tx{font-size:54px;font-weight:900;line-height:1.25;letter-spacing:-1.5px}
-.endc{position:absolute;left:56px;top:330px;width:968px;height:840px;background:var(--ink);color:#fff;padding:70px 60px;display:flex;flex-direction:column;justify-content:center;gap:50px}
-.endc .k{font-size:34px;font-weight:800;color:#FFD23F}
+.endc{position:absolute;left:56px;top:330px;width:968px;height:840px;background:var(--eb);color:#fff;padding:70px 60px;display:flex;flex-direction:column;justify-content:center;gap:50px}
+.endc .k{font-size:34px;font-weight:800;color:var(--eh)}
 .endc .ln{font-size:${d.end_size || 84}px;font-weight:900;line-height:1.25;letter-spacing:-3px}
-.endc .ln b{color:#FFD23F}
+.endc .ln b{color:var(--eh)}
 .endc .ask{font-size:46px;font-weight:800;border:3px solid #fff;padding:18px 30px;align-self:flex-start}
 .endc .lg{display:flex;align-items:center;gap:24px;font-size:40px;font-weight:800;color:#ffffffcc}
 .endc .lg img{width:120px;height:120px;border-radius:50%;object-fit:cover}
-.cap{position:absolute;left:56px;right:56px;top:1225px;height:250px;background:var(--ink);display:flex;align-items:center;justify-content:center;text-align:center;font-size:${d.caption_size || 68}px;font-weight:800;line-height:1.3;letter-spacing:-1.5px;opacity:0;padding:0 30px}
+.cap{position:absolute;left:56px;right:56px;top:1225px;height:250px;background:var(--cb);display:flex;align-items:center;justify-content:center;text-align:center;font-size:${d.caption_size || 68}px;font-weight:800;line-height:1.3;letter-spacing:-1.5px;opacity:0;padding:0 30px}
 .cap>div{text-wrap:balance}
 .cap span{display:inline-block;color:#ffffff66;margin:0 9px}
-.src{position:absolute;left:56px;right:56px;top:1492px;font-size:28px;font-weight:700;color:#14213D99;line-height:1.35}
+.src{position:absolute;left:56px;right:56px;top:1492px;font-size:28px;font-weight:700;color:color-mix(in srgb,var(--ink) 60%,transparent);line-height:1.35}
 .fade{position:absolute;inset:0;background:${PAPER};opacity:0;z-index:20}
 `;
 const show = (s) => `animation:cut .01s ${s.t0}s both, gone .01s ${s.t1}s forwards`;
@@ -170,7 +178,7 @@ const body = (s, i) => {
     <div class="lb" style="animation:inl .3s ${s.t0 + 0.25}s both"><span>${s.label}</span></div>`;
   if (s.type === 'bars') { const mx = Math.max(...s.bars.map(b => b.value));
     const at = s.bars.map((b, k) => when(s, b.on, s.t0 + 0.4 + k * L / (s.bars.length + 1)));
-    return `<div class="card" style="animation:wipe .4s ${s.t0}s both"><div class="pt">${s.label}</div><div class="cols">${s.bars.map((b, k) =>
+    return `<div class="card" style="animation:wipe .4s ${s.t0}s both"><div class="pt">${s.label}</div><div class="cols n${s.bars.length}">${s.bars.map((b, k) =>
       `<div class="col ${b.dir || ''}" style="animation:cut .2s ${at[k] - 0.25}s both"><div class="bv">${b.text}</div><div class="bf" style="height:${Math.max(14, Math.round(400 * b.value / mx))}px;animation:up .6s ${at[k] - 0.15}s cubic-bezier(.2,.8,.2,1) both"></div></div>`).join('')}</div>
       <div class="names">${s.bars.map(b => `<div>${b.name}</div>`).join('')}</div></div>`; }
   if (s.type === 'points' || s.type === 'comments') return `<div class="card" style="animation:wipe .4s ${s.t0}s both"><div class="pt">${s.label}</div><div class="rows">${s.items.map((c, k) => {
