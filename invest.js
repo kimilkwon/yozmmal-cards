@@ -158,7 +158,8 @@ body{width:1080px;height:1920px;font-family:P,'Noto Color Emoji',sans-serif;colo
 .endc .ask{font-size:46px;font-weight:800;border:3px solid #fff;padding:18px 30px;align-self:flex-start}
 .endc .lg{display:flex;align-items:center;gap:24px;font-size:40px;font-weight:800;color:#ffffffcc}
 .endc .lg img{width:120px;height:120px;border-radius:50%;object-fit:cover}
-.cap{position:absolute;left:56px;right:56px;top:1225px;height:250px;background:var(--cb);display:flex;align-items:center;justify-content:center;text-align:center;font-size:${d.caption_size || 68}px;font-weight:800;line-height:1.3;letter-spacing:-1.5px;opacity:0;padding:0 30px}
+.capbg{position:absolute;left:56px;right:56px;top:1225px;height:250px;background:var(--cb);z-index:1}
+.cap{position:absolute;left:56px;right:56px;top:1225px;height:250px;z-index:2;display:flex;align-items:center;justify-content:center;text-align:center;font-size:${d.caption_size || 68}px;font-weight:800;line-height:1.3;letter-spacing:-1.5px;opacity:0;padding:0 30px}
 .cap>div{text-wrap:balance}
 .cap span{display:inline-block;color:#ffffff66;margin:0 9px}
 .src{position:absolute;left:56px;right:56px;top:1492px;font-size:28px;font-weight:700;color:color-mix(in srgb,var(--ink) 60%,transparent);line-height:1.35}
@@ -167,7 +168,7 @@ body{width:1080px;height:1920px;font-family:P,'Noto Color Emoji',sans-serif;colo
 const show = (s) => `animation:cut .01s ${s.t0}s both, gone .01s ${s.t1}s forwards`;
 const caps = (s) => s.chunks.map((c, k) => {
   const a = k ? c[0].t - 0.04 : s.t0; const b = k < s.chunks.length - 1 ? s.chunks[k + 1][0].t - 0.04 : Math.min(s.t1, s.sEnd + 0.6);
-  return `<div class="cap" style="animation:cut .08s ${a}s both, gone .01s ${b}s forwards"><div>${c.map((w) => {
+  return `<div class="cap" style="animation:cut .01s ${a}s both, gone .01s ${b}s forwards"><div>${c.map((w) => {
     const all = s.words; const i = all.indexOf(w); const next = i < all.length - 1 ? all[i + 1].t : s.t1;
     return `<span style="animation:won .12s ${w.t}s both, wpast .1s ${Math.max(next, w.t + 0.18)}s forwards">${w.disp}</span>`; }).join('')}</div></div>`; }).join('');
 const body = (s, i) => {
@@ -190,10 +191,12 @@ const body = (s, i) => {
 };
 const srcLine = (s) => s.type === 'end' ? [...new Set(segs.filter(x => x.src).flatMap(x => x.src.split(' · ')))].join(' · ') : s.src;
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>
-${segs.map((s, i) => `<div class="sg ${s.type}" style="${show(s)}">${body(s, i)}${caps(s)}${srcLine(s) ? `<div class="src">출처: ${srcLine(s)}</div>` : ''}</div>`).join('\n')}
+${segs.map((s, i) => `<div class="sg ${s.type}" style="${show(s)}">${body(s, i)}${srcLine(s) ? `<div class="src">출처: ${srcLine(s)}</div>` : ''}</div>`).join('\n')}
+${segs.map(s => caps(s)).join('\n')}
 <div class="hd"><div class="r1"><div class="br"><i></i>${d.channel || ''}</div><div class="dt">${DATE}</div></div>
 <div class="rl"><b style="animation:line ${duration.toFixed(2)}s 0s linear both"></b></div>
 <div class="r2"><div>${d.topic}</div><div>${d.note_top || '투자 권유 아님'}</div></div></div>
+<div class="capbg"></div>
 <div class="fade" style="animation:cut .8s ${duration - 0.8}s ease-in both"></div>
 </body></html>`;
 
