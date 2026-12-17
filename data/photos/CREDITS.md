@@ -174,3 +174,5 @@
 - forest_path_fork.jpg: "Fork_in_path_in_park", DennisM2, CC0, https://www.flickr.com/photos/14674348@N04/1504087870
 - magnifier_on_book_globe.jpg: "book magnifying glass top it", None, CC0, https://www.rawpixel.com/image/3302054/free-photo-image-astronomy-cc0-creative-commons
 - golden_cross_diagram.jpg: 직접 그린 그림(이해를 돕는 그림)
+- desk_calendar_coins_tray.jpg: "Pens, earphones various trinkets organized", None, CC0, https://www.rawpixel.com/image/3301780/free-photo-image-desk-calendar-alloy-wheel-apparel
+- hand_writing_notebook_dark.jpg: "Woman Writing", JESHOOTS.com, CC0, https://stocksnap.io/photo/woman-writing-FFSUL8TZD3

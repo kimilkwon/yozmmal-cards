@@ -167,7 +167,7 @@ body{width:1080px;height:1920px;font-family:P,'Noto Color Emoji',sans-serif;colo
 `;
 const show = (s) => `animation:cut .01s ${s.t0}s both, gone .01s ${s.t1}s forwards`;
 const caps = (s) => s.chunks.map((c, k) => {
-  const a = k ? c[0].t - 0.04 : s.t0; const b = k < s.chunks.length - 1 ? s.chunks[k + 1][0].t - 0.04 : Math.min(s.t1, s.sEnd + 0.6);
+  const a = k ? c[0].t - 0.04 : s.t0; const b = k < s.chunks.length - 1 ? s.chunks[k + 1][0].t - 0.04 : s.t1;
   return `<div class="cap" style="animation:cut .01s ${a}s both, gone .01s ${b}s forwards"><div>${c.map((w) => {
     const all = s.words; const i = all.indexOf(w); const next = i < all.length - 1 ? all[i + 1].t : s.t1;
     return `<span style="animation:won .12s ${w.t}s both, wpast .1s ${Math.max(next, w.t + 0.18)}s forwards">${w.disp}</span>`; }).join('')}</div></div>`; }).join('');
