@@ -166,3 +166,8 @@
 - oil_palm_plantation_road.jpg: "Palmeras", Daquella manera, CC0, https://www.flickr.com/photos/62518311@N00/14690498092
 - ramen_white_bowl_chopsticks.jpg: (제목 없음), None, CC0, https://www.rawpixel.com/image/5962191/free-public-domain-cc0-photo
 - coffee_beans_small_sack.jpg: "Sack Coffee", Ylanite Koppens, CC0, https://stocksnap.io/photo/sack-coffee-VDKZHTBQK0
+- wing_sunset_orange_clouds.jpg: "Beautiful sunset sky view from airplane", U.S. Department of State, CC0, https://www.rawpixel.com/image/4042484/photo-image-background-cloud-sky
+- airport_gate_seats_window.jpg: "Airport Terminal", Matt Moloney, CC0, https://stocksnap.io/photo/airport-terminal-CTIWBOSEN7
+- wing_deep_blue_sky.jpg: "view airplane window blue clouds", None, CC0, https://www.rawpixel.com/image/3285966/free-photo-image-blue-sky-clouds-airplane-window
+- winglet_dark_clouds.jpg: "view airplane window wing aircraft", None, CC0, https://www.rawpixel.com/image/3299006/free-photo-image-adventure-air-aircraft
+- jet_takeoff_over_sea.jpg: "2013_08_05_Mogadishu_Life_Economy_026", AMISOM Public Information, CC0, https://www.flickr.com/photos/61765479@N08/9454718789
