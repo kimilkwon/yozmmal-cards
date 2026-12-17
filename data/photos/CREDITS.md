@@ -171,3 +171,6 @@
 - wing_deep_blue_sky.jpg: "view airplane window blue clouds", None, CC0, https://www.rawpixel.com/image/3285966/free-photo-image-blue-sky-clouds-airplane-window
 - winglet_dark_clouds.jpg: "view airplane window wing aircraft", None, CC0, https://www.rawpixel.com/image/3299006/free-photo-image-adventure-air-aircraft
 - jet_takeoff_over_sea.jpg: "2013_08_05_Mogadishu_Life_Economy_026", AMISOM Public Information, CC0, https://www.flickr.com/photos/61765479@N08/9454718789
+- forest_path_fork.jpg: "Fork_in_path_in_park", DennisM2, CC0, https://www.flickr.com/photos/14674348@N04/1504087870
+- magnifier_on_book_globe.jpg: "book magnifying glass top it", None, CC0, https://www.rawpixel.com/image/3302054/free-photo-image-astronomy-cc0-creative-commons
+- golden_cross_diagram.jpg: 직접 그린 그림(이해를 돕는 그림)
