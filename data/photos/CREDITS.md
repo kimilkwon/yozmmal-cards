@@ -156,3 +156,7 @@
 - fish_on_ice_stall.jpg: "20150527_115618LC", Luc Coekaerts from Tessenderlo, CC0, https://www.flickr.com/photos/92947007@N03/26676166195
 - fish_market_red_fish.jpg: "20150527_115419LC", Luc Coekaerts from Tessenderlo, CC0, https://www.flickr.com/photos/92947007@N03/26610480551
 - fish_counter_dark.jpg: "Smoke Me A Kipper!", comedy_nose, 퍼블릭 도메인, https://www.flickr.com/photos/23408922@N07/16550331812
+- cinema_red_seats_rows.jpg: "Free cinema seats image", None, CC0, https://www.rawpixel.com/image/5927096/photo-image-public-domain-room-free
+- popcorn_glass_bowl.jpg: "Popcorn Bowl", Alex Munsell, CC0, https://stocksnap.io/photo/popcorn-bowl-885S4Q0UVA
+- cinema_red_seats_bright.jpg: "Rows cinema seats", None, CC0, https://www.rawpixel.com/image/5921030/photo-image-background-public-domain-red
+- theater_red_curtain_hall.jpg: "Red auditorium, full audience", usbotschaftberlin, CC0, https://www.rawpixel.com/image/8761367/photo-image-public-domain-people-interior-design
