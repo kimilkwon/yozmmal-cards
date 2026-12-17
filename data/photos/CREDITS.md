@@ -160,3 +160,9 @@
 - popcorn_glass_bowl.jpg: "Popcorn Bowl", Alex Munsell, CC0, https://stocksnap.io/photo/popcorn-bowl-885S4Q0UVA
 - cinema_red_seats_bright.jpg: "Rows cinema seats", None, CC0, https://www.rawpixel.com/image/5921030/photo-image-background-public-domain-red
 - theater_red_curtain_hall.jpg: "Red auditorium, full audience", usbotschaftberlin, CC0, https://www.rawpixel.com/image/8761367/photo-image-public-domain-people-interior-design
+- drought_cracked_riverbed.jpg: "Cracked earth near Turkey Flats", Joshua Tree National Park, 퍼블릭 도메인, https://www.flickr.com/photos/115357548@N08/29215540003
+- sugar_cubes_cup.jpg: "Free sugar cube bowl image", None, CC0, https://www.rawpixel.com/image/5912782/image-background-public-domain-kitchen
+- sugar_cubes_pile_white.jpg: "Free white sugar cube background", None, CC0, https://www.rawpixel.com/image/5904051/photo-image-background-public-domain-kidcore
+- oil_palm_plantation_road.jpg: "Palmeras", Daquella manera, CC0, https://www.flickr.com/photos/62518311@N00/14690498092
+- ramen_white_bowl_chopsticks.jpg: (제목 없음), None, CC0, https://www.rawpixel.com/image/5962191/free-public-domain-cc0-photo
+- coffee_beans_small_sack.jpg: "Sack Coffee", Ylanite Koppens, CC0, https://stocksnap.io/photo/sack-coffee-VDKZHTBQK0

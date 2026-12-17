@@ -1,5 +1,5 @@
 // 커뮤니티 핫이슈 릴스 생성: 대본 JSON -> MP4 (1080x1920, 30fps).
-// 어두운 화면 + 사진 + 말에 맞춰 낱말이 켜지는 자막. 컷 종류: hook(제목), photo(사진), bars(막대 비교), comments(댓글 카드), end(정리).
+// 어두운 화면 + 사진 + 말에 맞춰 낱말이 켜지는 자막. 컷 종류: hook(제목), photo(사진), bars(막대 비교), comments(댓글 카드), points(요점 카드), end(정리).
 // 사용법: node story.js data/story/파일.json [--youtube] [--silent]
 // 대사(say) 안의 {화면 글자|읽는 말} 은 자막에는 앞쪽을, 음성에는 뒤쪽을 씁니다. 예: {12분|십이 분}
 const { chromium } = require('playwright');
@@ -137,6 +137,8 @@ body{width:1080px;height:1920px;font-family:P,'Noto Color Emoji',sans-serif;colo
 .bar .bv{font-size:104px;font-weight:900;letter-spacing:-3px;white-space:nowrap}
 .bar.lo .bf{background:var(--b)}
 .cm{background:#fff;color:#111;border-radius:14px 40px 40px 40px;padding:28px 36px;font-size:52px;font-weight:800;line-height:1.32;box-shadow:0 14px 34px #0007}
+.cm.pn{border-radius:28px;font-size:48px;padding:22px 34px}
+.cm.pn small{color:#C2410C}
 .cm small{display:block;font-size:30px;font-weight:800;color:#777;margin-bottom:8px}
 .cap{position:absolute;left:60px;right:60px;top:1150px;height:300px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:${d.caption_size || 84}px;font-weight:900;line-height:1.28;letter-spacing:-2px;opacity:0;text-shadow:0 6px 24px #000c}
 .cap>div{text-wrap:balance}
@@ -169,6 +171,9 @@ const body = (s, i) => {
   if (s.type === 'comments') return `${back(s)}<div class="panel" style="animation:rise .35s ${s.t0}s both"><div class="pt">${s.label}</div>${s.items.map((c, k) => {
       const a = when(s, c.on, s.t0 + 0.4 + k * L / (s.items.length + 1));
       return `<div class="cm" style="animation:slide .32s ${a - 0.15}s both"><small>💬 익명 댓글</small>${c.text}</div>`; }).join('')}</div>`;
+  if (s.type === 'points') return `${back(s)}<div class="panel" style="animation:rise .35s ${s.t0}s both"><div class="pt">${s.label}</div>${s.items.map((c, k) => {
+      const a = when(s, c.on, s.t0 + 0.4 + k * L / (s.items.length + 1));
+      return `<div class="cm pn" style="animation:slide .32s ${a - 0.15}s both"><small>${c.tag || ''}</small>${c.text}</div>`; }).join('')}</div>`;
   return `${back(s)}<div class="panel" style="animation:rise .35s ${s.t0}s both"><div class="ln" style="animation:pop .4s ${s.t0 + 0.15}s both">${s.line}</div>
     ${s.ask ? `<div class="ask" style="animation:pop .35s ${when(s, s.ask_on, s.t0 + L * 0.6)}s both, beat .9s ${s.sEnd + 0.3}s 2 ease-in-out">${s.ask}</div>` : ''}
     <div class="lg" style="animation:rise .3s ${Math.min(s.t0 + L * 0.75, s.sEnd)}s both">${LOGO ? `<img src="${img(LOGO)}">` : ''}<div class="fl">${YT ? (d.channel || '') + ' 구독' : d.handle + ' 팔로우'}</div></div></div>`;
