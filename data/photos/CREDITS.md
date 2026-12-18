@@ -177,3 +177,4 @@
 - desk_calendar_coins_tray.jpg: "Pens, earphones various trinkets organized", None, CC0, https://www.rawpixel.com/image/3301780/free-photo-image-desk-calendar-alloy-wheel-apparel
 - hand_writing_notebook_dark.jpg: "Woman Writing", JESHOOTS.com, CC0, https://stocksnap.io/photo/woman-writing-FFSUL8TZD3
 - drawn_sc_levitation.jpg, drawn_sc_lattice.jpg, drawn_sc_frost.jpg, drawn_sc_anvil.jpg, drawn_sc_graph.jpg: 직접 그린 그림(사진 아님, 2026-12-18 초전도체 편)
+- drawn_dawn_door.jpg, drawn_dawn_truck.jpg, drawn_dawn_calendar.jpg, drawn_dawn_night.jpg, drawn_dawn_paper.jpg: 직접 그린 그림(사진 아님, 2026-12-18 새벽배송 편)
