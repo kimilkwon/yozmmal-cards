@@ -179,3 +179,4 @@
 - drawn_sc_levitation.jpg, drawn_sc_lattice.jpg, drawn_sc_frost.jpg, drawn_sc_anvil.jpg, drawn_sc_graph.jpg: 직접 그린 그림(사진 아님, 2026-12-18 초전도체 편)
 - drawn_dawn_door.jpg, drawn_dawn_truck.jpg, drawn_dawn_calendar.jpg, drawn_dawn_night.jpg, drawn_dawn_paper.jpg: 직접 그린 그림(사진 아님, 2026-12-18 새벽배송 편)
 - drawn_cpi_bowl.jpg, drawn_cpi_chart.jpg, drawn_cpi_added.jpg, drawn_cpi_removed.jpg, drawn_cpi_chili.jpg: 직접 그린 그림(사진 아님, 2026-12-19 물가지수 마라탕 편)
+- malatang_orange_bowl.jpg: "甘肃兰州长风电器厂附近的一碗麻辣烫", Cie tsy-yin, CC0, https://commons.wikimedia.org/wiki/File:甘肃兰州长风电器厂附近的一碗麻辣烫.jpg
