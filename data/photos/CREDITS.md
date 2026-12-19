@@ -180,3 +180,4 @@
 - drawn_dawn_door.jpg, drawn_dawn_truck.jpg, drawn_dawn_calendar.jpg, drawn_dawn_night.jpg, drawn_dawn_paper.jpg: 직접 그린 그림(사진 아님, 2026-12-18 새벽배송 편)
 - drawn_cpi_bowl.jpg, drawn_cpi_chart.jpg, drawn_cpi_added.jpg, drawn_cpi_removed.jpg, drawn_cpi_chili.jpg: 직접 그린 그림(사진 아님, 2026-12-19 물가지수 마라탕 편)
 - malatang_orange_bowl.jpg: "甘肃兰州长风电器厂附近的一碗麻辣烫", Cie tsy-yin, CC0, https://commons.wikimedia.org/wiki/File:甘肃兰州长风电器厂附近的一碗麻辣烫.jpg
+- drawn_birth_line.jpg, drawn_birth_feet.jpg, drawn_birth_gauge.jpg, drawn_birth_dots.jpg, drawn_birth_scale.jpg: 직접 그린 그림(사진 아님, 2026-12-20 출산율 편)
