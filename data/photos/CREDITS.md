@@ -181,3 +181,6 @@
 - drawn_cpi_bowl.jpg, drawn_cpi_chart.jpg, drawn_cpi_added.jpg, drawn_cpi_removed.jpg, drawn_cpi_chili.jpg: 직접 그린 그림(사진 아님, 2026-12-19 물가지수 마라탕 편)
 - malatang_orange_bowl.jpg: "甘肃兰州长风电器厂附近的一碗麻辣烫", Cie tsy-yin, CC0, https://commons.wikimedia.org/wiki/File:甘肃兰州长风电器厂附近的一碗麻辣烫.jpg
 - drawn_birth_line.jpg, drawn_birth_feet.jpg, drawn_birth_gauge.jpg, drawn_birth_dots.jpg, drawn_birth_scale.jpg: 직접 그린 그림(사진 아님, 2026-12-20 출산율 편)
+
+## AI 생성 이미지 (2026-12-20)
+- `ai_cpi_*.jpg`, `ai_birth_*.jpg`: 세션에서 직접 생성한 이미지 (모델 SDXL-Lightning 4-step, OpenRAIL++). 실제 사진이 아니므로 화면에 "AI로 만든 이미지"로 표기.
