@@ -187,3 +187,4 @@
 - `ai_cold_*.jpg`: 세션에서 직접 생성한 이미지 (SDXL-Lightning 4-step, OpenRAIL++), 2026-12-21 이번 주 추위 편.
 - `ai_job_*.jpg`: 세션에서 직접 생성한 이미지 (SDXL-Lightning 4-step, OpenRAIL++), 2026-12-21 청년 취업난 편.
 - `ai_wage_*.jpg`: 세션에서 직접 생성한 이미지 (SDXL-Lightning 4-step, OpenRAIL++), 2026-12-22 내년 최저임금 편.
+- `ai_cine_*.jpg`: 세션에서 직접 생성한 이미지 (SDXL-Lightning 4-step, OpenRAIL++), 2026-12-22 사라지는 영화관 편.
