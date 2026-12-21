@@ -186,3 +186,4 @@
 - `ai_cpi_*.jpg`, `ai_birth_*.jpg`: 세션에서 직접 생성한 이미지 (모델 SDXL-Lightning 4-step, OpenRAIL++). 실제 사진이 아니므로 화면에 "AI로 만든 이미지"로 표기.
 - `ai_cold_*.jpg`: 세션에서 직접 생성한 이미지 (SDXL-Lightning 4-step, OpenRAIL++), 2026-12-21 이번 주 추위 편.
 - `ai_job_*.jpg`: 세션에서 직접 생성한 이미지 (SDXL-Lightning 4-step, OpenRAIL++), 2026-12-21 청년 취업난 편.
+- `ai_wage_*.jpg`: 세션에서 직접 생성한 이미지 (SDXL-Lightning 4-step, OpenRAIL++), 2026-12-22 내년 최저임금 편.
