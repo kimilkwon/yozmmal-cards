@@ -188,3 +188,4 @@
 - `ai_job_*.jpg`: 세션에서 직접 생성한 이미지 (SDXL-Lightning 4-step, OpenRAIL++), 2026-12-21 청년 취업난 편.
 - `ai_wage_*.jpg`: 세션에서 직접 생성한 이미지 (SDXL-Lightning 4-step, OpenRAIL++), 2026-12-22 내년 최저임금 편.
 - `ai_cine_*.jpg`: 세션에서 직접 생성한 이미지 (SDXL-Lightning 4-step, OpenRAIL++), 2026-12-22 사라지는 영화관 편.
+- `ai_food_*.jpg`: 세션에서 직접 생성한 이미지 (SDXL-Lightning 4-step, OpenRAIL++), 2026-12-23 최악의 음식에 오른 한식 편.
