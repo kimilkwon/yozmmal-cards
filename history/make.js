@@ -1,4 +1,4 @@
-// 역사 릴스 생성: 삽화 + 녹음된 나레이션 + 자막 -> MP4 (1080x1920, 30fps)
+// 역사 릴스 생성: 삽화 + 녹음된 나레이션 + 자막 -> MP4 (1080x1920, 30fps / "landscape": true 면 1920x1080)
 // 사용법: node history/make.js history/폴더/reel.json
 const { chromium } = require('playwright');
 const { execFileSync } = require('child_process');
@@ -9,7 +9,8 @@ const src = path.resolve(process.argv[2]);
 const dir = path.dirname(src);
 const d = JSON.parse(fs.readFileSync(src, 'utf8'));
 const font = fs.readFileSync(path.join(__dirname, '..', 'fonts/PretendardVariable.woff2')).toString('base64');
-const FPS = 30, FADE = 0.45, TAIL = 1.0;
+const FPS = d.fps || 30, FADE = 0.45, TAIL = 1.0;
+const LAND = !!d.landscape, W = LAND ? 1920 : 1080, H = LAND ? 1080 : 1920; // landscape: 가로 롱폼
 const VIDEO = d.video; // 이미 만들어진 영상 위에 자막·인트로만 입히는 방식
 const duration = d.narration_end + (VIDEO ? (d.tail || 0) : TAIL);
 const img = (f) => 'data:image/jpeg;base64,' + fs.readFileSync(path.join(dir, f)).toString('base64');
@@ -53,7 +54,7 @@ body += `${VIDEO && !d.tail ? "" : `<div class="black" style="animation:fade ${d
 const css = `
 @font-face{font-family:P;src:url(data:font/woff2;base64,${font}) format('woff2');font-weight:100 900}
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:1080px;height:1920px;font-family:P,sans-serif;background:${VIDEO ? 'transparent' : '#120e0a'};overflow:hidden;position:relative;word-break:keep-all}
+body{width:${W}px;height:${H}px;font-family:P,sans-serif;background:${VIDEO ? 'transparent' : '#120e0a'};overflow:hidden;position:relative;word-break:keep-all}
 @keyframes on{from{visibility:visible}to{visibility:visible}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes fadeout{from{opacity:1}to{opacity:0}}
@@ -79,6 +80,14 @@ body{width:1080px;height:1920px;font-family:P,sans-serif;background:${VIDEO ? 't
 .sub{position:relative;margin-top:50px;font-size:50px;font-weight:700;color:#e9d9bb;border-top:3px solid #e9d9bb88;padding-top:26px;letter-spacing:-1px}
 .black{position:absolute;inset:0;background:#000;opacity:0}
 .prog{position:absolute;left:0;top:0;height:10px;background:#c8442d}
+${LAND ? `
+.shade{background:linear-gradient(#0007 0,#0000 20%,#0000 60%,#000a 84%,#000d 100%);box-shadow:inset 0 0 200px #0008}
+.chip{left:56px;top:54px;font-size:34px;padding:11px 24px 11px 18px;border-left-width:8px}
+.cap{left:110px;right:110px;top:auto;bottom:64px;font-size:60px;line-height:1.3;-webkit-text-stroke:8px #17110c}
+.intro .iw{padding-bottom:40px}
+.badge{font-size:42px;padding:10px 32px}
+.ttl{margin-top:34px;font-size:128px}
+.prog{height:8px}` : ''}
 ${kf}`;
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>${body}</body></html>`;
 
@@ -86,7 +95,7 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><style>${css}</st
   const frames = path.join(dir, '.frames_reel');
   fs.rmSync(frames, { recursive: true, force: true }); fs.mkdirSync(frames, { recursive: true });
   const b = await chromium.launch();
-  const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  const p = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
   await p.setContent(html);
   await p.evaluate(() => document.fonts.ready);
   await p.evaluate(() => Promise.all([...document.images].map(i => i.decode())));
