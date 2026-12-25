@@ -191,3 +191,4 @@
 - `ai_food_*.jpg`: 세션에서 직접 생성한 이미지 (SDXL-Lightning 4-step, OpenRAIL++), 2026-12-23 최악의 음식에 오른 한식 편.
 - `ai_save_*.jpg`: 세션에서 직접 생성한 이미지 (SDXL-Lightning 4-step, OpenRAIL++), 2026-12-24 청년미래적금 3차 편.
 - `ai_kb_*.jpg`: 세션에서 직접 생성한 이미지 (SDXL-Lightning 4-step, OpenRAIL++), 2026-12-25 작은 화장품 회사의 비밀 편.
+- `ai_hp_*.jpg`: 세션에서 직접 생성한 이미지 (SDXL-Lightning 4-step, OpenRAIL++), 2026-12-26 해리 포터 드라마 공개 편. 작품 속 장면·인물이 아닌 일반 소재.
