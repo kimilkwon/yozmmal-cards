@@ -48,7 +48,7 @@ S.forEach((s, i) => {
   for (const [t0, t1, text] of s.caps)
     body += `<div class="vis" style="animation:on ${t1 - t0}s linear ${t0}s"><div class="cap" style="animation:cap .16s ease-out ${t0}s both">${hl(text)}</div></div>`;
 });
-body += `${VIDEO && !d.tail ? "" : `<div class="black" style="animation:fade ${duration - d.narration_end - 0.1}s linear ${d.narration_end + 0.1}s both"></div>`}
+body += `${VIDEO && !d.tail ? "" : `<div class="black" style="animation:fade ${Math.max(0.05, duration - d.narration_end - 0.1)}s linear ${d.narration_end + 0.1}s both"></div>`}
 <div class="prog" style="animation:bar ${duration}s linear both"></div>`;
 
 const css = `
