@@ -193,3 +193,4 @@
 - `ai_kb_*.jpg`: 세션에서 직접 생성한 이미지 (SDXL-Lightning 4-step, OpenRAIL++), 2026-12-25 작은 화장품 회사의 비밀 편.
 - `ai_hp_*.jpg`: 세션에서 직접 생성한 이미지 (SDXL-Lightning 4-step, OpenRAIL++), 2026-12-26 해리 포터 드라마 공개 편. 작품 속 장면·인물이 아닌 일반 소재.
 - `ai_ret_*.jpg`: 세션에서 직접 생성한 이미지 (SDXL-Lightning 4-step, OpenRAIL++), 2026-12-27 연말 은행 희망퇴직 편.
+- `ai_pen_*.jpg`: 세션에서 직접 생성한 이미지 (SDXL-Lightning 4-step, OpenRAIL++), 2026-12-28 국민연금 보험료율 편.
