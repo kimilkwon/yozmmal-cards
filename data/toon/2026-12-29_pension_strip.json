@@ -1,0 +1,22 @@
+{
+  "handle": "@yozmmal",
+  "tag": "💰 요즘 경제툰",
+  "accent": "#3FE0A5",
+  "cuts": [
+    {"type": "strip", "title": "1월 월급이 <b>줄어든 이유</b>", "src": "국민연금공단 안내 · AI로 만든 이미지", "panels": [
+      {"photo": "data/photos/ai_toon_pension_1.jpg", "bubble": "어? 월급이<br>왜 줄었지?", "nar": "1월 월급날, 김 대리", "pos": "50% 18%"},
+      {"photo": "data/photos/ai_toon_pension_2.jpg", "bubble": "국민연금이<br>7,500원 더 나갔네", "right": true, "nar": "월 300만 원 기준", "pos": "50% 15%"}
+    ]},
+    {"type": "strip", "src": "국민연금공단 안내 · 2025년 개정 국민연금법 · AI로 만든 이미지", "panels": [
+      {"photo": "data/photos/ai_toon_pension_2.jpg", "bubble": "보험료율이<br>9.5%에서 10%로?", "nar": "2027년 1월부터", "pos": "15% 12%", "zoom": 1.35},
+      {"photo": "data/photos/ai_toon_pension_3.jpg", "bubble": "게다가<br>매년 오른다고?", "right": true, "nar": "해마다 0.5%p씩, 2033년 13%", "pos": "50% 22%"},
+      {"photo": "data/photos/ai_toon_pension_4.jpg", "bubble": "더 내고<br>더 받는 거네", "nar": "소득대체율 2026년부터 43%", "pos": "50% 12%"}
+    ]},
+    {"type": "end", "title": "<b>한 장 정리</b>", "items": [
+      {"tag": "2027년 1월부터", "text": "보험료율 9.5% → 10%"},
+      {"tag": "월 300만 원 직장인", "text": "본인 부담 월 7,500원 더"},
+      {"tag": "앞으로", "text": "해마다 0.5%p씩, 2033년 13%"}
+    ], "ask": "급여명세서, 챙겨 보시나요? 👇", "note": "금액은 기준소득월액 300만 원으로 가정한 예시입니다. 실제 금액은 급여명세서에서 확인하세요. '김 대리'는 지어낸 인물입니다.", "src": "국민연금공단"}
+  ],
+  "note": "운영자 요청(2026-12-29): 한 장에 2~3칸을 넣는 방식 샘플. 그림은 2026-12-29_pension.json과 같은 4장을 다시 씀."
+}
