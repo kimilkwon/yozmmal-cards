@@ -1,6 +1,6 @@
 // 인스타 넘겨 보는 게시물용 만화 컷(1080x1350)을 만듭니다.
 // 사용법: node toon.js data/toon/파일.json  → data/toon/파일_01.jpg, _02.jpg ...
-// 컷 종류: cover(표지), panel(그림 + 말풍선 + 해설), strip(한 장에 2~3칸), end(정리)
+// 컷 종류: cover(표지), panel(그림 + 말풍선 + 해설), strip(한 장에 2~3칸), grid(한 장에 4칸), end(정리)
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
@@ -46,6 +46,15 @@ body{width:1080px;height:1350px;background:#FFFDF7;font-family:P;color:#151515;p
 .st .pn .bb{font-size:44px;padding:14px 28px;max-width:520px;left:22px;top:20px}
 .st .pn .bb.r{left:auto;right:22px}
 .st .pn .nb{position:absolute;left:0;bottom:0;background:#FFE66D;border-top:6px solid #151515;border-right:6px solid #151515;border-radius:0 20px 0 0;padding:10px 24px;font-size:36px;font-weight:900;max-width:80%}
+.gr .hd{position:absolute;left:54px;right:54px;top:100px;height:120px;display:flex;align-items:center;font-size:64px;font-weight:900;line-height:1.15}
+.gr .hd b{background:linear-gradient(transparent 58%,${A} 58%)}
+.gr .ps{position:absolute;left:54px;right:54px;bottom:84px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:16px}
+.gr .pn{position:relative;border:6px solid #151515;border-radius:20px;overflow:hidden;background:#eee}
+.gr .pn img{width:100%;height:100%;object-fit:cover;display:block}
+.gr .pn .num{position:absolute;left:0;top:0;background:#151515;color:#fff;font-size:26px;font-weight:900;padding:4px 14px;border-radius:0 0 14px 0}
+.gr .pn .bb{left:14px;right:14px;top:auto;bottom:14px;max-width:none;font-size:36px;padding:10px 18px;border-width:5px;border-radius:26px;text-align:center;line-height:1.22}
+.gr .pn .bb.t{bottom:auto;top:44px}
+.gr .pn .nb{position:absolute;right:0;top:0;background:#FFE66D;border-left:5px solid #151515;border-bottom:5px solid #151515;border-radius:0 0 0 16px;padding:6px 16px;font-size:28px;font-weight:900;max-width:86%}
 .st .pn .nb.r{left:auto;right:0;border-right:0;border-left:6px solid #151515;border-radius:20px 0 0 0}`;
 
 const top = (i) => `<div class="top"><span class="tg">${d.tag}</span><span class="no">${i + 1} / ${n}</span></div>`;
@@ -54,6 +63,7 @@ const frame = (c) => `<div class="fr"><img src="${img(c.photo)}">${c.bubble ? `<
 const html = (c, i) => {
   if (c.type === 'cover') return `<body class="cv">${top(i)}<div class="nar"><div>${c.title}</div></div>${frame(c)}<div class="box">${c.sub || '넘겨서 보기 👉'}</div>${foot(c)}</body>`;
   if (c.type === 'end') return `<body class="en">${top(i)}<div class="ttl">${c.title}</div><ul>${c.items.map(x => `<li><small>${x.tag}</small>${x.text}</li>`).join('')}</ul>${c.ask ? `<div class="ask">${c.ask}</div>` : ''}<div class="sr">${c.note || ''}</div>${foot(c)}</body>`;
+  if (c.type === 'grid') return `<body class="gr">${top(i)}${c.title ? `<div class="hd"><div>${c.title}</div></div>` : ''}<div class="ps" style="top:${c.title ? 232 : 110}px">${c.panels.map(x => `<div class="pn"><img src="${img(x.photo)}" style="object-position:${x.pos || '50% 25%'}">${x.no ? `<div class="num">${x.no}</div>` : ''}${x.nar ? `<div class="nb">${x.nar}</div>` : ''}${x.bubble ? `<div class="bb${x.top ? ' t' : ''}">${x.bubble}</div>` : ''}</div>`).join('')}</div><div class="ft"><span>${c.src ? '출처: ' + c.src : 'AI로 만든 이미지'}</span><span>${d.handle}</span></div></body>`;
   if (c.type === 'strip') return `<body class="st">${top(i)}${c.title ? `<div class="hd"><div>${c.title}</div></div>` : ''}<div class="ps" style="top:${c.title ? 270 : 110}px">${c.panels.map(x => `<div class="pn"><img src="${img(x.photo)}" style="object-position:${x.pos || '50% 20%'};${x.zoom ? `transform:scale(${x.zoom});transform-origin:${x.pos || '50% 20%'}` : ''}">${x.bubble ? `<div class="bb${x.right ? ' r' : ''}">${x.bubble}</div>` : ''}${x.nar ? `<div class="nb${x.right ? '' : ' r'}">${x.nar}</div>` : ''}</div>`).join('')}</div><div class="ft"><span>${c.src ? '출처: ' + c.src : 'AI로 만든 이미지'}</span><span>${d.handle}</span></div></body>`;
   return `<body>${top(i)}<div class="nar"><div>${c.text}</div></div>${frame(c)}${c.box ? `<div class="box">${c.box}</div>` : ''}${foot(c)}</body>`;
 };
