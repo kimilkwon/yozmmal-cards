@@ -196,3 +196,4 @@
 - `ai_pen_*.jpg`: 세션에서 직접 생성한 이미지 (SDXL-Lightning 4-step, OpenRAIL++), 2026-12-28 국민연금 보험료율 편.
 - `ai_ins_*.jpg`: 세션에서 직접 생성한 이미지 (SDXL-Lightning 4-step, OpenRAIL++), 2026-12-29 내년 실손보험료 편.
 - `ai_toon_pension_*.jpg`: 세션에서 직접 생성한 만화풍 이미지 (SDXL-Lightning 4-step, OpenRAIL++), 2026-12-29 4컷 만화 샘플.
+- `ai_toon12_*.jpg`: 세션에서 직접 생성한 만화풍 이미지 (SDXL-Lightning 4-step, OpenRAIL++), 2026-12-29 12컷 만화 샘플.
