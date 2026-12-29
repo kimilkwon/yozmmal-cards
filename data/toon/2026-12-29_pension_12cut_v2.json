@@ -1,0 +1,42 @@
+{
+  "handle": "@yozmmal",
+  "tag": "💰 요즘 경제툰",
+  "accent": "#3FE0A5",
+  "cuts": [
+    {"type": "grid", "title": "1월 월급이 <b>줄어든 이유</b>", "src": "직접 계산(월 300만 원 가정) · AI로 만든 이미지", "panels": [
+      {"no": 1, "photo": "data/photos/ai_toon12b_01.jpg", "nar": "1월 월급날 아침", "bubble": "오늘은 월급날!", "pos": "50% 50%"},
+      {"no": 2, "photo": "data/photos/ai_toon12b_02.jpg", "bubble": "어디 보자…", "pos": "50% 30%"},
+      {"no": 3, "photo": "data/photos/ai_toon12b_03.jpg", "bubble": "어?! 왜 줄었지?", "mark": "!!", "pos": "50% 35%"},
+      {"no": 4, "chart": {"type": "slip", "title": "김 대리의 급여명세서", "rows": [
+        {"k": "월급", "v": "300만 원"},
+        {"k": "12월 국민연금", "v": "142,500원"},
+        {"k": "1월 국민연금", "v": "150,000원"},
+        {"k": "차이", "v": "<em>−7,500원</em>", "hl": true}
+      ], "note": "예시 인물 · 다른 공제는 같다고 가정"}}
+    ]},
+    {"type": "grid", "title": "범인은 <b>국민연금</b>", "src": "국민연금공단 안내 · 2025년 개정 국민연금법 · AI로 만든 이미지", "panels": [
+      {"no": 5, "chart": {"type": "bars", "title": "국민연금 보험료율", "base": 8, "items": [
+        {"name": "2026년", "text": "9.5%", "value": 9.5}, {"name": "2027년", "text": "10%", "value": 10, "on": true}
+      ], "note": "직장인은 회사와 절반씩 부담"}},
+      {"no": 6, "photo": "data/photos/ai_toon12b_06.jpg", "nar": "월 300만 원 기준", "bubble": "한 달 7,500원,<br>1년이면 9만 원", "pos": "50% 40%"},
+      {"no": 7, "chart": {"type": "bars", "title": "해마다 0.5%p씩 오른다", "base": 8, "items": [
+        {"name": "'26", "text": "9.5", "value": 9.5}, {"name": "'27", "text": "10", "value": 10, "on": true}, {"name": "'28", "text": "10.5", "value": 10.5}, {"name": "'29", "text": "11", "value": 11}, {"name": "'30", "text": "11.5", "value": 11.5}, {"name": "'31", "text": "12", "value": 12}, {"name": "'32", "text": "12.5", "value": 12.5}, {"name": "'33", "text": "13%", "value": 13, "on": true}
+      ], "note": "보험료율(%) · 2033년 13%"}},
+      {"no": 8, "photo": "data/photos/ai_toon12b_08.jpg", "nar": "2033년까지", "bubble": "13%까지 간다고?!", "pos": "50% 60%"}
+    ]},
+    {"type": "grid", "title": "그런데 <b>받는 돈도</b> 오른다", "src": "국민연금공단 안내 · AI로 만든 이미지", "panels": [
+      {"no": 9, "photo": "data/photos/ai_toon12b_09.jpg", "bubble": "근데 왜 올리는 거야?", "pos": "50% 35%"},
+      {"no": 10, "chart": {"type": "bars", "title": "소득대체율 (받는 기준)", "base": 38, "items": [
+        {"name": "2025년", "text": "41.5%", "value": 41.5}, {"name": "2026년~", "text": "43%", "value": 43, "on": true}
+      ], "note": "2026년 이후 가입 기간에 적용"}},
+      {"no": 11, "photo": "data/photos/ai_toon12b_11.jpg", "nar": "더 내고, 더 받고", "bubble": "나중에 받는 연금도<br>늘어나는 거구나", "pos": "50% 45%"},
+      {"no": 12, "photo": "data/photos/ai_toon12b_12.jpg", "bubble": "명세서는 꼭 확인!", "mark": "✔", "pos": "50% 45%"}
+    ]},
+    {"type": "end", "title": "<b>한 장 정리</b>", "items": [
+      {"tag": "2027년 1월부터", "text": "보험료율 9.5% → 10%"},
+      {"tag": "월 300만 원 직장인", "text": "본인 부담 월 7,500원 더"},
+      {"tag": "앞으로", "text": "해마다 0.5%p씩, 2033년 13%"}
+    ], "ask": "급여명세서, 챙겨 보시나요? 👇", "note": "금액은 기준소득월액 300만 원으로 가정한 예시입니다. 실제 금액은 급여명세서에서 확인하세요. 소득대체율 43%는 2026년 이후 가입 기간에 적용됩니다. '김 대리'는 지어낸 인물입니다.", "src": "국민연금공단"}
+  ],
+  "note": "운영자 요청(2026-12-29): 인물 위주·같은 자세라 딱딱하다는 지적 → 구도와 장면을 바꾸고(전경, 뒷모습, 눈 클로즈업, 소품, 두 사람 대화, 노부부), 이해를 돕는 자료 칸(명세서 표, 막대그래프 3개)을 넣은 12컷 v2. 소득대체율 2025년 41.5%는 검색 요약 기준."
+}

@@ -58,16 +58,37 @@ body{width:1080px;height:1350px;background:#FFFDF7;font-family:P;color:#151515;p
 .gr .pn.gloom img{filter:saturate(.35) brightness(.72) hue-rotate(200deg)}
 .gr .pn.gloom::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,#0b1a4455 0 6px,transparent 6px 26px);height:45%}
 .gr .pn.shock::before{content:'';position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 32%,#ffe66d88 0 4deg,transparent 4deg 12deg);z-index:0;mix-blend-mode:multiply}
+.gr .pn.ch{background:#fff;display:flex;flex-direction:column;padding:54px 22px 20px}
+.gr .ch .ct{font-size:32px;font-weight:900;margin-bottom:8px;text-align:center}
+.gr .ch .cs{font-size:22px;font-weight:700;color:#888;text-align:center;margin-top:auto}
+.gr .ch .bars{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:34px;padding:6px 0 0}
+.gr .ch .bars.many{gap:8px}
+.gr .ch .col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;flex:1;max-width:150px}
+.gr .ch .col i{display:block;width:100%;background:#cfd6dd;border:5px solid #151515;border-bottom:0;border-radius:12px 12px 0 0}
+.gr .ch .col.on i{background:${A}}
+.gr .ch .col b{font-size:38px;font-weight:900;margin-bottom:6px;white-space:nowrap}
+.gr .ch .many .col b{font-size:22px}
+.gr .ch .many .col i{border-width:4px;border-radius:8px 8px 0 0}
+.gr .ch .col span{font-size:26px;font-weight:800;border-top:5px solid #151515;width:118%;text-align:center;padding-top:6px;white-space:nowrap}
+.gr .ch .many .col span{font-size:19px;border-top-width:4px}
+.gr .ch .slip{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.gr .ch .row{display:flex;justify-content:space-between;align-items:center;font-size:30px;font-weight:800;border-bottom:3px dashed #bbb;padding:8px 6px}
+.gr .ch .row.hl{background:#FFE66D;border:5px solid #151515;border-radius:14px;font-size:34px;font-weight:900;padding:10px 12px}
+.gr .ch .row em{font-style:normal;color:#E0312B}
 .gr .pn .nb{position:absolute;right:0;top:0;background:#FFE66D;border-left:5px solid #151515;border-bottom:5px solid #151515;border-radius:0 0 0 16px;padding:6px 16px;font-size:28px;font-weight:900;max-width:86%}
 .st .pn .nb.r{left:auto;right:0;border-right:0;border-left:6px solid #151515;border-radius:20px 0 0 0}`;
 
 const top = (i) => `<div class="top"><span class="tg">${d.tag}</span><span class="no">${i + 1} / ${n}</span></div>`;
 const foot = (c) => `<div class="ft"><span>${c.src ? '출처: ' + c.src : ''}</span><span>${d.handle}</span></div>`;
 const frame = (c) => `<div class="fr"><img src="${img(c.photo)}">${c.bubble ? `<div class="bb${c.right ? ' r' : ''}">${c.bubble}</div>` : ''}<div class="ai">AI로 만든 이미지</div></div>`;
+const chart = (x) => { const c = x.chart; const tag = `${x.no ? `<div class="num">${x.no}</div>` : ''}`;
+  if (c.type === 'slip') return `<div class="pn ch">${tag}<div class="ct">${c.title}</div><div class="slip">${c.rows.map(r => `<div class="row${r.hl ? ' hl' : ''}"><span>${r.k}</span><span>${r.v}</span></div>`).join('')}</div>${c.note ? `<div class="cs">${c.note}</div>` : ''}</div>`;
+  const mx = Math.max(...c.items.map(v => v.value)), mn = c.base || 0;
+  return `<div class="pn ch">${tag}<div class="ct">${c.title}</div><div class="bars${c.items.length > 4 ? ' many' : ''}">${c.items.map(v => `<div class="col${v.on ? ' on' : ''}"><b>${v.text}</b><i style="height:${Math.round(20 + 62 * (v.value - mn) / (mx - mn))}%"></i><span>${v.name}</span></div>`).join('')}</div>${c.note ? `<div class="cs">${c.note}</div>` : ''}</div>`; };
 const html = (c, i) => {
   if (c.type === 'cover') return `<body class="cv">${top(i)}<div class="nar"><div>${c.title}</div></div>${frame(c)}<div class="box">${c.sub || '넘겨서 보기 👉'}</div>${foot(c)}</body>`;
   if (c.type === 'end') return `<body class="en">${top(i)}<div class="ttl">${c.title}</div><ul>${c.items.map(x => `<li><small>${x.tag}</small>${x.text}</li>`).join('')}</ul>${c.ask ? `<div class="ask">${c.ask}</div>` : ''}<div class="sr">${c.note || ''}</div>${foot(c)}</body>`;
-  if (c.type === 'grid') return `<body class="gr">${top(i)}${c.title ? `<div class="hd"><div>${c.title}</div></div>` : ''}<div class="ps" style="top:${c.title ? 232 : 110}px">${c.panels.map(x => `<div class="pn ${x.fx || ''}"><img src="${img(x.photo)}" style="object-position:${x.pos || '50% 25%'}">${x.mark ? `<div class="mk">${x.mark}</div>` : ''}${x.no ? `<div class="num">${x.no}</div>` : ''}${x.nar ? `<div class="nb">${x.nar}</div>` : ''}${x.bubble ? `<div class="bb${x.top ? ' t' : ''}">${x.bubble}</div>` : ''}</div>`).join('')}</div><div class="ft"><span>${c.src ? '출처: ' + c.src : 'AI로 만든 이미지'}</span><span>${d.handle}</span></div></body>`;
+  if (c.type === 'grid') return `<body class="gr">${top(i)}${c.title ? `<div class="hd"><div>${c.title}</div></div>` : ''}<div class="ps" style="top:${c.title ? 232 : 110}px">${c.panels.map(x => x.chart ? chart(x) : `<div class="pn ${x.fx || ''}"><img src="${img(x.photo)}" style="object-position:${x.pos || '50% 25%'}">${x.mark ? `<div class="mk">${x.mark}</div>` : ''}${x.no ? `<div class="num">${x.no}</div>` : ''}${x.nar ? `<div class="nb">${x.nar}</div>` : ''}${x.bubble ? `<div class="bb${x.top ? ' t' : ''}">${x.bubble}</div>` : ''}</div>`).join('')}</div><div class="ft"><span>${c.src ? '출처: ' + c.src : 'AI로 만든 이미지'}</span><span>${d.handle}</span></div></body>`;
   if (c.type === 'strip') return `<body class="st">${top(i)}${c.title ? `<div class="hd"><div>${c.title}</div></div>` : ''}<div class="ps" style="top:${c.title ? 270 : 110}px">${c.panels.map(x => `<div class="pn"><img src="${img(x.photo)}" style="object-position:${x.pos || '50% 20%'};${x.zoom ? `transform:scale(${x.zoom});transform-origin:${x.pos || '50% 20%'}` : ''}">${x.bubble ? `<div class="bb${x.right ? ' r' : ''}">${x.bubble}</div>` : ''}${x.nar ? `<div class="nb${x.right ? '' : ' r'}">${x.nar}</div>` : ''}</div>`).join('')}</div><div class="ft"><span>${c.src ? '출처: ' + c.src : 'AI로 만든 이미지'}</span><span>${d.handle}</span></div></body>`;
   return `<body>${top(i)}<div class="nar"><div>${c.text}</div></div>${frame(c)}${c.box ? `<div class="box">${c.box}</div>` : ''}${foot(c)}</body>`;
 };
