@@ -198,3 +198,4 @@
 - `ai_toon_pension_*.jpg`: 세션에서 직접 생성한 만화풍 이미지 (SDXL-Lightning 4-step, OpenRAIL++), 2026-12-29 4컷 만화 샘플.
 - `ai_toon12_*.jpg`: 세션에서 직접 생성한 만화풍 이미지 (SDXL-Lightning 4-step, OpenRAIL++), 2026-12-29 12컷 만화 샘플.
 - `ai_toon12b_*.jpg`: 세션에서 직접 생성한 만화풍 이미지 (SDXL-Lightning 4-step, OpenRAIL++), 2026-12-29 12컷 만화 샘플 v2.
+- `ai_wed_*.jpg`: 세션에서 직접 생성한 만화풍 이미지 (SDXL-Lightning 4-step, OpenRAIL++), 2026-12-30 혼인지원금 12컷 만화.
