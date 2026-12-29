@@ -1,0 +1,62 @@
+// 인스타 넘겨 보는 게시물용 만화 컷(1080x1350)을 만듭니다.
+// 사용법: node toon.js data/toon/파일.json  → data/toon/파일_01.jpg, _02.jpg ...
+// 컷 종류: cover(표지), panel(그림 + 말풍선 + 해설), end(정리)
+const { chromium } = require('playwright');
+const fs = require('fs');
+const path = require('path');
+
+const src = path.resolve(process.argv[2]);
+const d = JSON.parse(fs.readFileSync(src, 'utf8'));
+const base = path.join(path.dirname(src), path.basename(src, '.json'));
+const font = fs.readFileSync(path.join(__dirname, 'fonts/PretendardVariable.woff2')).toString('base64');
+const img = (p) => 'data:image/jpeg;base64,' + fs.readFileSync(path.join(__dirname, p)).toString('base64');
+const A = d.accent || '#3FE0A5';
+const n = d.cuts.length;
+
+const css = `@font-face{font-family:P;src:url(data:font/woff2;base64,${font})}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;background:#FFFDF7;font-family:P;color:#151515;position:relative;overflow:hidden;letter-spacing:-1px}
+.top{position:absolute;left:54px;right:54px;top:44px;display:flex;justify-content:space-between;align-items:center;font-size:30px;font-weight:800}
+.top .tg{background:#151515;color:#fff;border-radius:999px;padding:8px 22px}
+.top .no{color:#888}
+.nar{position:absolute;left:54px;right:54px;top:118px;height:230px;display:flex;align-items:center;font-size:58px;font-weight:900;line-height:1.3;text-wrap:balance}
+.nar b{background:linear-gradient(transparent 58%,${A} 58%)}
+.fr{position:absolute;left:54px;top:372px;width:972px;height:729px;border:7px solid #151515;border-radius:26px;overflow:hidden;background:#eee}
+.fr img{width:100%;height:100%;object-fit:cover;display:block}
+.bb{position:absolute;left:26px;top:26px;max-width:560px;background:#fff;border:6px solid #151515;border-radius:46px 46px 46px 10px;padding:18px 34px;font-size:52px;font-weight:900;line-height:1.25}
+.bb.r{left:auto;right:26px;border-radius:46px 46px 10px 46px}
+.ai{position:absolute;right:16px;bottom:14px;background:#000a;color:#fff;font-size:22px;font-weight:700;border-radius:999px;padding:4px 14px}
+.box{position:absolute;left:54px;right:54px;top:1128px;height:130px;background:${A};border:6px solid #151515;border-radius:24px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:48px;font-weight:900;padding:0 24px}
+.ft{position:absolute;left:54px;right:54px;bottom:34px;display:flex;justify-content:space-between;font-size:24px;font-weight:600;color:#888}
+.cv .nar{top:110px;height:300px;font-size:92px;line-height:1.18}
+.cv .fr{top:440px;height:690px}
+.cv .box{top:1160px;height:100px;font-size:40px;background:#151515;color:#fff}
+.en .ttl{position:absolute;left:54px;right:54px;top:130px;font-size:76px;font-weight:900;line-height:1.2}
+.en .ttl b{background:linear-gradient(transparent 58%,${A} 58%)}
+.en ul{position:absolute;left:54px;right:54px;top:360px;list-style:none}
+.en li{border:6px solid #151515;border-radius:24px;padding:26px 32px;margin-bottom:24px;font-size:46px;font-weight:800;line-height:1.3;background:#fff}
+.en li small{display:block;font-size:28px;color:${'#0a8f63'};font-weight:800;margin-bottom:4px}
+.en .ask{position:absolute;left:54px;right:54px;top:1010px;background:${A};border:6px solid #151515;border-radius:24px;padding:24px;text-align:center;font-size:46px;font-weight:900}
+.en .sr{position:absolute;left:54px;right:54px;top:1150px;font-size:26px;line-height:1.45;color:#666;font-weight:600}`;
+
+const top = (i) => `<div class="top"><span class="tg">${d.tag}</span><span class="no">${i + 1} / ${n}</span></div>`;
+const foot = (c) => `<div class="ft"><span>${c.src ? '출처: ' + c.src : ''}</span><span>${d.handle}</span></div>`;
+const frame = (c) => `<div class="fr"><img src="${img(c.photo)}">${c.bubble ? `<div class="bb${c.right ? ' r' : ''}">${c.bubble}</div>` : ''}<div class="ai">AI로 만든 이미지</div></div>`;
+const html = (c, i) => {
+  if (c.type === 'cover') return `<body class="cv">${top(i)}<div class="nar"><div>${c.title}</div></div>${frame(c)}<div class="box">${c.sub || '넘겨서 보기 👉'}</div>${foot(c)}</body>`;
+  if (c.type === 'end') return `<body class="en">${top(i)}<div class="ttl">${c.title}</div><ul>${c.items.map(x => `<li><small>${x.tag}</small>${x.text}</li>`).join('')}</ul>${c.ask ? `<div class="ask">${c.ask}</div>` : ''}<div class="sr">${c.note || ''}</div>${foot(c)}</body>`;
+  return `<body>${top(i)}<div class="nar"><div>${c.text}</div></div>${frame(c)}${c.box ? `<div class="box">${c.box}</div>` : ''}${foot(c)}</body>`;
+};
+
+(async () => {
+  const b = await chromium.launch();
+  const p = await b.newPage({ viewport: { width: 1080, height: 1350 } });
+  for (let i = 0; i < n; i++) {
+    await p.setContent(`<html><head><style>${css}</style></head>${html(d.cuts[i], i)}</html>`);
+    await p.evaluate(() => document.fonts.ready);
+    const out = `${base}_${String(i + 1).padStart(2, '0')}.jpg`;
+    await p.screenshot({ path: out, type: 'jpeg', quality: 92 });
+    console.log(out);
+  }
+  await b.close();
+})();
