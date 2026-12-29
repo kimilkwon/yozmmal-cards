@@ -125,6 +125,7 @@ body{width:1080px;height:1920px;font-family:P,'Noto Color Emoji',sans-serif;colo
 .frame .pc{position:absolute;right:22px;top:20px;background:#000a;color:#fffd;font-size:28px;font-weight:700;border-radius:999px;padding:6px 18px}
 .kick{position:absolute;left:48px;top:990px;max-width:960px;background:var(--a);color:#111;font-size:54px;font-weight:900;line-height:1.25;border-radius:22px;padding:14px 30px;box-shadow:0 12px 30px #0008;transform-origin:left center}
 .hook .frame img{filter:brightness(.5)}
+.frame .bb{position:absolute;left:30px;top:30px;max-width:600px;background:#fff;color:#111;border:6px solid #111;border-radius:44px 44px 44px 10px;padding:18px 34px;font-size:52px;font-weight:900;line-height:1.25;letter-spacing:-1px;box-shadow:0 10px 0 #0003}
 .hook .ti{position:absolute;left:48px;top:330px;width:984px;height:720px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:${d.title_size || 128}px;font-weight:900;line-height:1.18;letter-spacing:-4px;text-shadow:0 8px 30px #000c}
 .hook .ti b{color:var(--a)}
 .heat{position:absolute;left:48px;top:1080px;width:984px;text-align:center;font-size:36px;font-weight:800;color:#fffc}
@@ -163,7 +164,7 @@ const body = (s, i) => {
   const L = s.t1 - s.t0;
   if (s.type === 'hook') return `${back(s)}<div class="frame" style="animation:rise .4s ${s.t0}s both"><img src="${img(s.photo)}" style="animation:kb0 ${L}s ${s.t0}s linear both"></div>
     <div class="ti" style="animation:pop .4s ${s.t0 + 0.1}s both"><div>${s.title}</div></div>${s.heat ? `<div class="heat" style="animation:rise .35s ${s.t0 + 0.5}s both"><span>${s.heat}</span></div>` : ''}`;
-  if (s.type === 'photo') return `${back(s)}<div class="frame" style="animation:rise .35s ${s.t0}s both"><img src="${img(s.photo)}" style="animation:kb${i % 2} ${L}s ${s.t0}s linear both">${s.cap ? `<div class="pc">${s.cap}</div>` : ''}</div>
+  if (s.type === 'photo') return `${back(s)}<div class="frame" style="animation:rise .35s ${s.t0}s both"><img src="${img(s.photo)}" style="animation:kb${i % 2} ${L}s ${s.t0}s linear both">${s.cap ? `<div class="pc">${s.cap}</div>` : ''}${s.bubble ? `<div class="bb" style="animation:pop .35s ${s.t0 + 0.5}s both">${s.bubble}</div>` : ''}</div>
     <div class="kick" style="animation:slide .3s ${s.t0 + 0.25}s both">${s.label}</div>`;
   if (s.type === 'bars') { const mx = Math.max(...s.bars.map(b => b.value));
     return `${back(s)}<div class="panel" style="animation:rise .35s ${s.t0}s both"><div class="pt">${s.label}</div>${s.bars.map((b, k) => { const a = when(s, b.on, s.t0 + 0.4 + k * L / (s.bars.length + 1));
