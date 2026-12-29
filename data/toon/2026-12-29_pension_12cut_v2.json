@@ -6,7 +6,7 @@
     {"type": "grid", "title": "1월 월급이 <b>줄어든 이유</b>", "src": "직접 계산(월 300만 원 가정) · AI로 만든 이미지", "panels": [
       {"no": 1, "photo": "data/photos/ai_toon12b_01.jpg", "nar": "1월 월급날 아침", "bubble": "오늘은 월급날!", "pos": "50% 50%"},
       {"no": 2, "photo": "data/photos/ai_toon12b_02.jpg", "bubble": "어디 보자…", "pos": "50% 30%"},
-      {"no": 3, "photo": "data/photos/ai_toon12b_03.jpg", "bubble": "어?! 왜 줄었지?", "mark": "!!", "pos": "50% 35%"},
+      {"no": 3, "photo": "data/photos/ai_toon12b_03.jpg", "bubble": "어?! 왜 줄었지?", "mark": "!!", "fx": "shock", "pos": "50% 40%"},
       {"no": 4, "chart": {"type": "slip", "title": "김 대리의 급여명세서", "rows": [
         {"k": "월급", "v": "300만 원"},
         {"k": "12월 국민연금", "v": "142,500원"},
