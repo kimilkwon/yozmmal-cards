@@ -6,7 +6,7 @@
 //   mal{x,y,s,eyes,mouth,arms,flip,glasses,color}, notes[{x,y,text,size,color,hl,rot}], bubbles[{x,y,text,size,w}],
 //   props[{type,x,y,s,rot}], list{x,y,head,items[]}, src
 // eyes: dot|happy|sleepy|shock|sad|closed  mouth: smile|open|flat|frown|wavy  arms: down|up|cheek|point|head|think
-// props: coin|bill|spark|heart|sweat|q|ex|ring|house|doc|arrowup|arrowdown|zzz
+// props: bottle|coin|bill|spark|heart|sweat|q|ex|ring|house|doc|arrowup|arrowdown|zzz
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
@@ -87,6 +87,7 @@ const PROP = {
   doc: `<path d="M18 6 H66 L84 24 V94 H18 Z" fill="#fff" stroke="${K}" stroke-width="7" stroke-linejoin="round"/><path d="M30 38 H70 M30 54 H70 M30 70 H56" stroke="${K}" stroke-width="5" stroke-linecap="round"/>`,
   arrowup: `<path d="M50 92 V22 M22 48 L50 14 L78 48" fill="none" stroke="#E0312B" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>`,
   arrowdown: `<path d="M50 8 V78 M22 52 L50 86 L78 52" fill="none" stroke="#2F6BFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>`,
+  bottle: `<path d="M40 24 Q50 0 60 24 Z" fill="#FFD9A8" stroke="${K}" stroke-width="6" stroke-linejoin="round"/><rect x="34" y="22" width="32" height="14" rx="4" fill="#FF9DB5" stroke="${K}" stroke-width="6"/><rect x="28" y="36" width="44" height="58" rx="12" fill="#fff" stroke="${K}" stroke-width="7"/><path d="M30 62 H70" stroke="#8FD3FF" stroke-width="26" opacity=".55"/><path d="M40 52 H52 M40 66 H52 M40 80 H52" stroke="${K}" stroke-width="4" stroke-linecap="round"/>`,
   zzz: `<text x="50" y="70" font-size="60" text-anchor="middle" font-family="G" fill="#555">z Z</text>`,
 };
 const prop = (p) => `<svg class="pr" style="left:${p.x}px;top:${p.y}px;width:${100 * (p.s || 1)}px;height:${100 * (p.s || 1)}px;transform:rotate(${p.rot || 0}deg)" viewBox="0 0 100 100" overflow="visible"><g filter="url(#wob)">${PROP[p.type]}</g></svg>`;
