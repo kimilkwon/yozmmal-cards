@@ -1,0 +1,10 @@
+{
+  "handle": "@yozmmal", "char": "calc", "w": 1080, "h": 1080,
+  "pages": [
+    {"plain": true, "bg": "#FFE066", "mal": {"x": 252, "y": 300, "s": 1.44, "eyes": "dot", "mouth": "smile", "arms": "point"},
+     "props": [{"type": "coin", "x": 700, "y": 190, "s": 1.5, "rot": 10}, {"type": "spark", "x": 230, "y": 220, "s": 1.0}]},
+    {"plain": true, "bg": "#CFE0FF", "mal": {"x": 252, "y": 300, "s": 1.44, "eyes": "happy", "mouth": "open", "arms": "up"},
+     "props": [{"type": "coin", "x": 465, "y": 150, "s": 1.5}]},
+    {"plain": true, "bg": "#FFFDF7", "mal": {"x": 230, "y": 290, "s": 1.55, "eyes": "dot", "mouth": "smile", "arms": "down", "glasses": true}}
+  ]
+}

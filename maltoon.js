@@ -1,6 +1,7 @@
 // 손그림 느낌의 "한 장 한 칸" 만화(1080x1350)를 만듭니다. 캐릭터 '말풍이'를 코드로 그려 표정과 자세를 바꿉니다.
 // 사용법: node maltoon.js data/toon/파일.json  → data/toon/파일_01.jpg, _02.jpg ...
 // 장(page) 항목: bg(pink|gray|blue|yellow|mint|white|night), top, bottom(해설 상자), title(표지 큰 글자, [[강조]]),
+//   맨 위 w,h(크기), 장마다 plain:true(테두리·출처 없음, 프로필용).
 //   맨 위 char(mal 말풍이 | calc 계산이)로 캐릭터를 고릅니다.
 //   mal{x,y,s,eyes,mouth,arms,flip,glasses,color}, notes[{x,y,text,size,color,hl,rot}], bubbles[{x,y,text,size,w}],
 //   props[{type,x,y,s,rot}], list{x,y,head,items[]}, src
@@ -15,6 +16,7 @@ const d = JSON.parse(fs.readFileSync(src, 'utf8'));
 const base = path.join(path.dirname(src), path.basename(src, '.json'));
 const font = fs.readFileSync(path.join(__dirname, 'fonts/Gaegu-Bold.ttf')).toString('base64');
 const n = d.pages.length;
+const W = d.w || 1080, H = d.h || 1350;
 const K = '#1b1b1b';
 
 const BG = {
@@ -45,18 +47,19 @@ const mouth = (t) => {
   if (t === 'wavy') return g(`<path d="M-26 6 q6.5 -12 13 0 t13 0 t13 0 t13 0" ${st}/>`);
   return g(`<path d="M-18 0 Q0 20 18 0" ${st}/>`);
 };
-const arms = (t, c) => {
+const arms = (t, c, ch) => {
   const st = `fill="none" stroke="${K}" stroke-width="9" stroke-linecap="round"`;
   const hand = (x, y) => `<circle cx="${x}" cy="${y}" r="17" fill="${c}" stroke="${K}" stroke-width="8"/>`;
   const L = (dd, hx, hy) => `<path d="${dd}" ${st}/>${hand(hx, hy)}`;
   const left = { down: L('M46 230 Q14 262 30 300', 30, 300), up: L('M50 180 Q4 140 14 86', 14, 86), head: L('M50 170 Q0 110 62 58', 62, 58), cheek: hand(108, 262), think: L('M46 240 Q20 270 30 300', 30, 300), point: L('M46 230 Q14 262 30 300', 30, 300) };
   const right = { down: L('M354 230 Q386 262 370 300', 370, 300), up: L('M350 180 Q396 140 386 86', 386, 86), head: L('M350 170 Q400 110 338 58', 338, 58), cheek: hand(292, 262), think: hand(250, 268), point: L('M352 205 Q410 190 440 140', 440, 140) };
+  if (ch === 'calc') { left.cheek = hand(58, 240); right.cheek = hand(342, 240); right.think = L('M346 200 Q398 150 352 62', 352, 62); }
   return (left[t] || left.down) + (right[t] || right.down);
 };
 const BODY = {
   mal: (c) => `<path d="M215 318 V372 M285 318 V372" stroke="${K}" stroke-width="9" stroke-linecap="round"/><ellipse cx="205" cy="380" rx="26" ry="13" fill="#FFB347" stroke="${K}" stroke-width="7"/><ellipse cx="275" cy="380" rx="26" ry="13" fill="#FFB347" stroke="${K}" stroke-width="7"/>
 <path d="M130 40 H270 Q360 40 360 130 V230 Q360 320 270 320 H168 L96 378 L116 319 Q40 312 40 230 V130 Q40 40 130 40 Z" fill="${c}" stroke="${K}" stroke-width="10" stroke-linejoin="round"/>`,
-  calc: (c) => `<path d="M165 318 V372 M235 318 V372" stroke="${K}" stroke-width="9" stroke-linecap="round"/><ellipse cx="155" cy="380" rx="26" ry="13" fill="#6BBF9B" stroke="${K}" stroke-width="7"/><ellipse cx="245" cy="380" rx="26" ry="13" fill="#6BBF9B" stroke="${K}" stroke-width="7"/><rect x="56" y="30" width="288" height="292" rx="40" fill="${c}" stroke="${K}" stroke-width="10" stroke-linejoin="round"/><rect x="84" y="112" width="232" height="150" rx="20" fill="#fff" stroke="${K}" stroke-width="7"/>${[0, 1, 2, 3, 4].map(i => `<rect x="${92 + i * 46}" y="56" width="32" height="30" rx="8" fill="${i === 4 ? '#FF9A7B' : '#fff'}" stroke="${K}" stroke-width="5"/>`).join('')}<path d="M100 290 H300" stroke="${K}" stroke-width="6" stroke-linecap="round" stroke-dasharray="26 16"/>`,
+  calc: (c) => `<path d="M165 318 V372 M235 318 V372" stroke="${K}" stroke-width="9" stroke-linecap="round"/><ellipse cx="155" cy="380" rx="26" ry="13" fill="#6BBF9B" stroke="${K}" stroke-width="7"/><ellipse cx="245" cy="380" rx="26" ry="13" fill="#6BBF9B" stroke="${K}" stroke-width="7"/><rect x="56" y="30" width="288" height="292" rx="40" fill="${c}" stroke="${K}" stroke-width="10" stroke-linejoin="round"/><rect x="72" y="100" width="256" height="176" rx="22" fill="#fff" stroke="${K}" stroke-width="7"/>${[0, 1, 2, 3, 4].map(i => `<rect x="${92 + i * 46}" y="50" width="32" height="28" rx="8" fill="${i === 4 ? '#FF9A7B' : '#fff'}" stroke="${K}" stroke-width="5"/>`).join('')}<path d="M100 299 H300" stroke="${K}" stroke-width="6" stroke-linecap="round" stroke-dasharray="26 16"/>`,
 };
 const body = (ch, c) => (BODY[ch] || BODY.mal)(c);
 const mal = (m) => {
@@ -68,7 +71,7 @@ ${body(ch, c)}
 <ellipse cx="108" cy="222" rx="24" ry="15" fill="#FF9DB5" opacity=".85"/><ellipse cx="292" cy="222" rx="24" ry="15" fill="#FF9DB5" opacity=".85"/>
 ${eye(m.eyes, 150)}${eye(m.eyes, 250)}${mouth(m.mouth)}
 ${m.glasses ? `<g fill="none" stroke="${K}" stroke-width="8"><rect x="108" y="138" width="80" height="66" rx="16"/><rect x="212" y="138" width="80" height="66" rx="16"/><path d="M188 168 H212"/></g>` : ''}
-${arms(m.arms, c)}</g></svg>`;
+${arms(m.arms, c, ch)}</g></svg>`;
 };
 
 const PROP = {
@@ -90,7 +93,7 @@ const prop = (p) => `<svg class="pr" style="left:${p.x}px;top:${p.y}px;width:${1
 
 const css = `@font-face{font-family:G;src:url(data:font/ttf;base64,${font})}
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:1080px;height:1350px;background:#fff;font-family:G;color:${K};position:relative;overflow:hidden}
+body{width:${W}px;height:${H}px;background:#fff;font-family:G;color:${K};position:relative;overflow:hidden}
 .pg{position:absolute;inset:34px 34px 70px 34px}
 .pg .bgc{position:absolute;inset:0}
 .pg svg.bd{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px)}
@@ -111,8 +114,8 @@ body{width:1080px;height:1350px;background:#fff;font-family:G;color:${K};positio
 
 const defs = `<svg width="0" height="0" style="position:absolute"><filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter></svg>`;
 
-const html = (c, i) => `<body>${defs}<div class="pg"><div class="bgc" style="background:${BG[c.bg] || BG.white}"></div>
-<svg class="bd" viewBox="0 0 1024 1258" preserveAspectRatio="none"><rect x="6" y="6" width="1012" height="1246" fill="none" stroke="${K}" stroke-width="7" filter="url(#wob)"/></svg>
+const html = (c, i) => `<body>${defs}<div class="pg" ${c.plain ? 'style="inset:0"' : ''}><div class="bgc" style="background:${BG[c.bg] || c.bg || BG.white}"></div>
+${c.plain ? '' : `<svg class="bd" viewBox="0 0 1024 1258" preserveAspectRatio="none"><rect x="6" y="6" width="1012" height="1246" fill="none" stroke="${K}" stroke-width="7" filter="url(#wob)"/></svg>`}
 ${c.title ? `<div class="ttl">${c.title.replace(/\[\[(.*?)\]\]/g, '<b>$1</b>')}</div>` : ''}
 ${c.top ? `<div class="nb t">${c.top}</div>` : ''}
 ${(c.props || []).filter(p => p.back).map(prop).join('')}
@@ -122,11 +125,11 @@ ${(c.notes || []).map(t => `<div class="nt${t.hl ? ' hl' : ''}" style="left:${t.
 ${(c.bubbles || []).map(t => `<div class="bb" style="left:${t.x}px;top:${t.y}px;font-size:${t.size || 46}px">${t.text}</div>`).join('')}
 ${c.list ? `<div class="ls" style="left:${c.list.x}px;top:${c.list.y}px"><div class="h"><span>${c.list.head}</span></div>${c.list.items.map(x => `<div>✓ ${x}</div>`).join('')}</div>` : ''}
 ${c.bottom ? `<div class="nb b">${c.bottom}</div>` : ''}
-</div><div class="ft"><span>${c.src ? '출처: ' + c.src : ''}</span><span>${d.handle} · ${i + 1}/${n}</span></div></body>`;
+</div>${c.plain ? '' : `<div class="ft"><span>${c.src ? '출처: ' + c.src : ''}</span><span>${d.handle} · ${i + 1}/${n}</span></div>`}</body>`;
 
 (async () => {
   const b = await chromium.launch();
-  const p = await b.newPage({ viewport: { width: 1080, height: 1350 } });
+  const p = await b.newPage({ viewport: { width: W, height: H } });
   for (let i = 0; i < n; i++) {
     await p.setContent(`<html><head><style>${css}</style></head>${html(d.pages[i], i)}</html>`);
     await p.evaluate(() => document.fonts.ready);
