@@ -50,9 +50,16 @@ for (let i = 0; i < 20; i++) {                      // 컨테이너 준비될 �
   if (s === 'ERROR') throw new Error('컨테이너 처리 실패');
   execFileSync('sleep', ['3']);
 }
-const post = call('POST', `${IG_ID}/media_publish`, { creation_id: carousel });
-let link = '';
-try { link = call('GET', post.id, { fields: 'permalink' }).permalink; } catch (e) {   // 게시는 끝났으니 주소 조회 실패로 멈추지 않음(다시 올리면 중복)
+const t0 = Date.now();
+let post = {}, link = '';
+try { post = call('POST', `${IG_ID}/media_publish`, { creation_id: carousel }); } catch (e) {
+  // 두 번(12/30, 12/31) 게시는 됐는데 여기서 오류가 났음. 다시 올리면 중복이므로, 방금 올라간 글이 있는지만 확인.
+  console.error('media_publish 응답 오류:', String(e.message).split('\n')[0]);
+  const last = call('GET', `${IG_ID}/media`, { fields: 'permalink,timestamp', limit: '1' }).data[0];
+  if (!last || Date.parse(last.timestamp) < t0 - 60000) throw e;   // 올라간 글이 없으면 실패로 처리
+  link = last.permalink;
+}
+if (!link) try { link = call('GET', post.id, { fields: 'permalink' }).permalink; } catch (e) {   // 게시는 끝났으니 주소 조회 실패로 멈추지 않음(다시 올리면 중복)
   try { link = call('GET', `${IG_ID}/media`, { fields: 'permalink', limit: '1' }).data[0].permalink; } catch (e2) { link = '게시됨(주소 조회 실패: ' + e.message + ')'; }
 }
 d.posted = link;
