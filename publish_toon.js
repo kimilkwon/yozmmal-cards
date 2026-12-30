@@ -51,7 +51,10 @@ for (let i = 0; i < 20; i++) {                      // 컨테이너 준비될 �
   execFileSync('sleep', ['3']);
 }
 const post = call('POST', `${IG_ID}/media_publish`, { creation_id: carousel });
-const link = call('GET', post.id, { fields: 'permalink' }).permalink;
+let link = '';
+try { link = call('GET', post.id, { fields: 'permalink' }).permalink; } catch (e) {   // 게시는 끝났으니 주소 조회 실패로 멈추지 않음(다시 올리면 중복)
+  try { link = call('GET', `${IG_ID}/media`, { fields: 'permalink', limit: '1' }).data[0].permalink; } catch (e2) { link = '게시됨(주소 조회 실패: ' + e.message + ')'; }
+}
 d.posted = link;
 fs.writeFileSync(src, JSON.stringify(d, null, 2) + '\n');
 console.log('게시 완료:', link);
