@@ -38,8 +38,18 @@ for (let i = 0; i < 60; i++) {                      // 영상 처리 대기 (최
   execFileSync('sleep', ['5']);
 }
 if (status !== 'FINISHED') throw new Error('영상 처리가 끝나지 않았습니다: ' + status);
-const post = call('POST', `${IG_ID}/media_publish`, { creation_id: container });
-const link = call('GET', post.id, { fields: 'permalink' }).permalink;
+const t0 = Date.now();
+let post = {}, link = '';
+try { post = call('POST', `${IG_ID}/media_publish`, { creation_id: container }); } catch (e) {
+  // 게시는 됐는데 응답만 오류(요청 한도 등)로 오는 일이 있음. 다시 올리면 중복이므로 방금 올라간 글이 있는지만 확인.
+  console.error('media_publish 응답 오류:', String(e.message).split('\n')[0]);
+  const last = call('GET', `${IG_ID}/media`, { fields: 'permalink,timestamp', limit: '1' }).data[0];
+  if (!last || Date.parse(last.timestamp) < t0 - 60000) throw e;
+  link = last.permalink;
+}
+if (!link) try { link = call('GET', post.id, { fields: 'permalink' }).permalink; } catch (e) {
+  try { link = call('GET', `${IG_ID}/media`, { fields: 'permalink', limit: '1' }).data[0].permalink; } catch (e2) { link = '게시됨(주소 조회 실패)'; }
+}
 d.posted = link;
 fs.writeFileSync(file, JSON.stringify(d, null, 2));
 console.log('게시 완료:', link);
